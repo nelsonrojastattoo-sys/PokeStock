@@ -1,0 +1,56 @@
+/* Tarjeta de producto */
+.producto {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+/* Nombre del producto */
+.producto h3 {
+  color: #333333;
+  margin-top: 0;
+}
+
+/* Estado general del inventario */
+.estado-stock {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* Producto disponible */
+.estado-disponible {
+  background-color: #e8f5e9;
+  color: #256029;
+}
+
+/* Producto con stock bajo */
+.estado-bajo {
+  background-color: #fff3cd;
+  color: #805500;
+}
+
+/* Producto agotado */
+.estado-agotado {
+  background-color: #ffebee;
+  color: #b71c1c;
+}
+
+/* Botón de eliminación */
+.producto button {
+  background-color: #ef5350;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Botón deshabilitado */
+.producto button:disabled {
+  background-color: #aaaaaa;
+  cursor: not-allowed;
+}

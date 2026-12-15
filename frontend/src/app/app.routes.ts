@@ -34,5 +34,12 @@ export const routes: Routes = [
       import('./components/producto-detalle/producto-detalle')
         .then(m => m.ProductoDetalle),
     title: 'Detalle del producto - PokeStock'
+  },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./components/pagina-no-encontrada/pagina-no-encontrada')
+        .then(m => m.PaginaNoEncontrada),
+    title: 'Página no encontrada - PokeStock'
   }
 ];

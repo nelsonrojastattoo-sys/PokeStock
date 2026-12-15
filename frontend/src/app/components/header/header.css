@@ -4,3 +4,39 @@ header {
   text-align: center;
   padding: 20px;
 }
+
+/* Menú de navegación */
+.menu-navegacion {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+/* Enlaces del menú */
+.menu-navegacion a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+/* Efecto al pasar el cursor */
+.menu-navegacion a:hover {
+  background-color: #d32f2f;
+}
+
+/* Página activa */
+.menu-navegacion a.activo {
+  background-color: white;
+  color: #c62828;
+}
+
+/* Accesibilidad al navegar con teclado */
+.menu-navegacion a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}

@@ -14,33 +14,27 @@
 
   @if (!cargando() && !error()) {
 
+    <div class="resumen-inventario">
+
+      <h3>Resumen del inventario</h3>
+
+      <p>Total de productos: {{ totalProductos() }}</p>
+
+      <p>Productos con stock bajo: {{ productosStockBajo() }}</p>
+
+      <p>Productos agotados: {{ productosAgotados() }}</p>
+
+    </div>
+
     <div class="lista-productos">
 
       @for (producto of productos(); track producto.id) {
 
-        <article class="producto">
-
-          <h3>{{ producto.nombre }}</h3>
-
-          <p>Descripción: {{ producto.descripcion }}</p>
-
-          <p>Rareza: {{ producto.rareza }}</p>
-
-          <p>Tipo: {{ producto.tipoProducto }}</p>
-
-          <p>Precio: ₡{{ producto.precio }}</p>
-
-          <p>Stock disponible: {{ producto.stock }}</p>
-
-          <button
-            type="button"
-            (click)="eliminarProducto(producto)"
-            [disabled]="eliminando()"
-          >
-            {{ eliminando() ? 'Procesando...' : 'Eliminar producto' }}
-          </button>
-
-        </article>
+        <app-producto-tarjeta
+          [producto]="producto"
+          [eliminando]="eliminando()"
+          (solicitarEliminacion)="eliminarProducto($event)"
+        />
 
       } @empty {
 

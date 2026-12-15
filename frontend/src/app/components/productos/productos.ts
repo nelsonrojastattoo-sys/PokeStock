@@ -1,5 +1,6 @@
 import {
   Component,
+  computed,
   inject,
   OnInit,
   signal
@@ -7,10 +8,11 @@ import {
 
 import { ProductoService } from '../../services/producto';
 import { Producto } from '../../models/Producto';
+import { ProductoTarjeta } from '../producto-tarjeta/producto-tarjeta';
 
 @Component({
   selector: 'app-productos',
-  imports: [],
+  imports: [ProductoTarjeta],
   templateUrl: './productos.html',
   styleUrl: './productos.css'
 })
@@ -22,6 +24,21 @@ export class Productos implements OnInit {
   cargando = signal(false);
   eliminando = signal(false);
   error = signal('');
+
+  // Indicadores calculados automáticamente
+  totalProductos = computed(() => this.productos().length);
+
+  productosStockBajo = computed(() =>
+    this.productos().filter(
+      producto => producto.stock > 0 && producto.stock <= 5
+    ).length
+  );
+
+  productosAgotados = computed(() =>
+    this.productos().filter(
+      producto => producto.stock <= 0
+    ).length
+  );
 
   ngOnInit(): void {
     this.cargarProductos();

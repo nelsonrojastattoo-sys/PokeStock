@@ -1,0 +1,39 @@
+<article class="producto">
+
+  <h3>{{ producto().nombre }}</h3>
+
+  <p>Descripción: {{ producto().descripcion }}</p>
+
+  <p>Rareza: {{ producto().rareza }}</p>
+
+  <p>Tipo: {{ producto().tipoProducto }}</p>
+
+  <p>
+    Precio: {{ producto().precio | currency:'CRC':'symbol':'1.0-0':'es-CR' }}
+  </p>
+
+  <p>Stock disponible: {{ producto().stock }}</p>
+
+  <p>
+    Estado del inventario:
+
+    <span
+      class="estado-stock"
+      [class.estado-disponible]="producto().stock > 5"
+      [class.estado-bajo]="producto().stock > 0 && producto().stock <= 5"
+      [class.estado-agotado]="producto().stock <= 0"
+    >
+      {{ producto().stock | estadoStock }}
+    </span>
+
+  </p>
+
+  <button
+    type="button"
+    (click)="eliminar()"
+    [disabled]="eliminando()"
+  >
+    {{ eliminando() ? 'Procesando...' : 'Eliminar producto' }}
+  </button>
+
+</article>
