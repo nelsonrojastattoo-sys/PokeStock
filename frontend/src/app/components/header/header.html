@@ -1,3 +1,33 @@
-<header>
+<header class="encabezado">
+
   <h1>POKESTOCK</h1>
+
+  <nav class="menu-navegacion" aria-label="Menú principal">
+
+    <a
+      routerLink="/"
+      routerLinkActive="activo"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Inicio
+    </a>
+
+    <a
+      routerLink="/productos"
+      routerLinkActive="activo"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Productos
+    </a>
+
+    <a
+      routerLink="/productos/nuevo"
+      routerLinkActive="activo"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Registrar producto
+    </a>
+
+  </nav>
+
 </header>

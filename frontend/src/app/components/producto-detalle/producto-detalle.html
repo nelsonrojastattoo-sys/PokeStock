@@ -1,0 +1,58 @@
+<section class="detalle-producto">
+
+  <h2>Detalle del producto</h2>
+
+  @if (cargando()) {
+    <p>Cargando información del producto...</p>
+  }
+
+  @if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+  }
+
+  @if (!cargando() && !error() && producto(); as productoActual) {
+
+    <article class="producto">
+
+      <h3>{{ productoActual.nombre }}</h3>
+
+      <p>
+        <strong>Código:</strong>
+        {{ productoActual.id }}
+      </p>
+
+      <p>
+        <strong>Descripción:</strong>
+        {{ productoActual.descripcion || 'Sin descripción' }}
+      </p>
+
+      <p>
+        <strong>Precio:</strong>
+        ₡{{ productoActual.precio }}
+      </p>
+
+      <p>
+        <strong>Stock disponible:</strong>
+        {{ productoActual.stock }}
+      </p>
+
+      <p>
+        <strong>Rareza:</strong>
+        {{ productoActual.rareza }}
+      </p>
+
+      <p>
+        <strong>Tipo de producto:</strong>
+        {{ productoActual.tipoProducto }}
+      </p>
+
+      <p>
+        <strong>Categoría:</strong>
+        {{ productoActual.categoriaId }}
+      </p>
+
+    </article>
+
+  }
+
+</section>

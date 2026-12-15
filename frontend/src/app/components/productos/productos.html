@@ -1,0 +1,55 @@
+<section class="catalogo">
+
+  <h2>Catálogo de Productos Pokémon TCG</h2>
+
+  <p>Explora los productos disponibles en PokeStock.</p>
+
+  @if (cargando()) {
+    <p>Cargando productos...</p>
+  }
+
+  @if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+  }
+
+  @if (!cargando() && !error()) {
+
+    <div class="lista-productos">
+
+      @for (producto of productos(); track producto.id) {
+
+        <article class="producto">
+
+          <h3>{{ producto.nombre }}</h3>
+
+          <p>Descripción: {{ producto.descripcion }}</p>
+
+          <p>Rareza: {{ producto.rareza }}</p>
+
+          <p>Tipo: {{ producto.tipoProducto }}</p>
+
+          <p>Precio: ₡{{ producto.precio }}</p>
+
+          <p>Stock disponible: {{ producto.stock }}</p>
+
+          <button
+            type="button"
+            (click)="eliminarProducto(producto)"
+            [disabled]="eliminando()"
+          >
+            {{ eliminando() ? 'Procesando...' : 'Eliminar producto' }}
+          </button>
+
+        </article>
+
+      } @empty {
+
+        <p>No hay productos disponibles actualmente.</p>
+
+      }
+
+    </div>
+
+  }
+
+</section>

@@ -1,0 +1,132 @@
+<section class="formulario-producto">
+
+  <h2>
+    {{ modoEdicion() ? 'Editar producto' : 'Registrar nuevo producto' }}
+  </h2>
+
+  <p>
+    {{ modoEdicion()
+      ? 'Modifique la información del producto Pokémon TCG.'
+      : 'Complete la información del nuevo producto Pokémon TCG.'
+    }}
+  </p>
+
+  @if (cargando()) {
+    <p>Cargando información del producto...</p>
+  }
+
+  @if (!cargando()) {
+
+    <form (ngSubmit)="guardarProducto()" #formulario="ngForm">
+
+      <div>
+        <label for="nombre">Nombre del producto:</label>
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          [(ngModel)]="producto.nombre"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="descripcion">Descripción:</label>
+        <textarea
+          id="descripcion"
+          name="descripcion"
+          [(ngModel)]="producto.descripcion"
+        ></textarea>
+      </div>
+
+      <div>
+        <label for="precio">Precio en colones:</label>
+        <input
+          id="precio"
+          type="number"
+          name="precio"
+          [(ngModel)]="producto.precio"
+          min="1"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="stock">Stock disponible:</label>
+        <input
+          id="stock"
+          type="number"
+          name="stock"
+          [(ngModel)]="producto.stock"
+          min="0"
+          step="1"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="rareza">Rareza:</label>
+        <select
+          id="rareza"
+          name="rareza"
+          [(ngModel)]="producto.rareza"
+        >
+          @for (rareza of rarezas; track rareza) {
+            <option [ngValue]="rareza">
+              {{ rareza }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div>
+        <label for="tipoProducto">Tipo de producto:</label>
+        <select
+          id="tipoProducto"
+          name="tipoProducto"
+          [(ngModel)]="producto.tipoProducto"
+        >
+          @for (tipo of tiposProducto; track tipo) {
+            <option [ngValue]="tipo">
+              {{ tipo }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div>
+        <label for="categoria">Categoría:</label>
+        <select
+          id="categoria"
+          name="categoria"
+          [(ngModel)]="producto.categoriaId"
+        >
+          <option value="CAT001">Cartas</option>
+          <option value="CAT002">Sobres</option>
+          <option value="CAT003">Elite Trainer Box</option>
+          <option value="CAT004">Booster Box</option>
+        </select>
+      </div>
+
+      @if (error()) {
+        <p class="mensaje-error">{{ error() }}</p>
+      }
+
+      <button
+        type="submit"
+        [disabled]="formulario.invalid || guardando()"
+      >
+        {{
+          guardando()
+            ? 'Guardando...'
+            : modoEdicion()
+              ? 'Actualizar producto'
+              : 'Registrar producto'
+        }}
+      </button>
+
+    </form>
+
+  }
+
+</section>
