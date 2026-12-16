@@ -14,11 +14,11 @@ El modelo conserva las tres entidades principales desarrolladas durante el Avanc
 - Categoría
 - Pedido
 
-La base de datos se llamará `pokestock`.
+La base de datos se llama `pokestock`.
 
 ## 2. Colecciones
 
-La base de datos estará organizada en tres colecciones:
+La base de datos está organizada en tres colecciones:
 
 1. `categorias`
 2. `productos`
@@ -28,7 +28,7 @@ Estas colecciones representan las principales entidades del sistema.
 
 Los identificadores utilizados en los ejemplos son cadenas de texto para conservar la compatibilidad con los modelos TypeScript existentes.
 
-MongoDB también generará automáticamente su identificador interno `_id` para cada documento.
+MongoDB también genera automáticamente su identificador interno `_id` para cada documento.
 
 ## 3. Colección categorias
 
@@ -58,7 +58,7 @@ Una categoría puede estar relacionada con varios productos.
 }
 ```
 
-La fecha se representa mediante una cadena ISO 8601 en el ejemplo JSON. En MongoDB se almacenará como tipo Date.
+La fecha se representa mediante una cadena ISO 8601 en el ejemplo JSON. En MongoDB se almacena como tipo Date.
 
 ## 4. Colección productos
 
@@ -197,20 +197,41 @@ Su aplicación automática mediante esquemas de Mongoose corresponde a una etapa
 
 ## 8. Script de inicialización
 
-El archivo:
+El archivo `datos/semilla.js` permite inicializar la base de datos MongoDB `pokestock`.
 
-`datos/semilla.js`
+El script realiza las siguientes operaciones:
 
-Permitirá:
+1. Selecciona la base de datos `pokestock`.
+2. Crea las colecciones `categorias`, `productos` y `pedidos`.
+3. Elimina los documentos existentes en esas tres colecciones.
+4. Inserta cinco categorías.
+5. Inserta cinco productos.
+6. Inserta cinco pedidos.
+7. Mantiene referencias coherentes entre las colecciones.
+8. Muestra las cantidades de documentos insertados.
 
-1. Seleccionar la base de datos `pokestock`.
-2. Crear las colecciones necesarias.
-3. Insertar al menos cinco categorías.
-4. Insertar al menos cinco productos.
-5. Insertar al menos cinco pedidos.
-6. Mantener referencias coherentes entre las colecciones.
+### Ejecución del script
 
-El script estará preparado para ejecutarse mediante `mongosh`.
+Desde la carpeta principal del proyecto, ejecutar:
+
+```bash
+mongosh "mongodb://127.0.0.1:27017" datos/semilla.js
+```
+
+### Validación realizada
+
+El script fue ejecutado y probado durante el Avance 2.
+
+Se verificó la existencia de 15 documentos en MongoDB Compass, distribuidos en tres colecciones:
+
+| Colección | Documentos |
+|---|---:|
+| categorias | 5 |
+| productos | 5 |
+| pedidos | 5 |
+| **Total** | **15** |
+
+**Advertencia:** El script elimina los documentos existentes antes de insertar los datos de prueba. Debe ejecutarse únicamente en un entorno de desarrollo o pruebas.
 
 ## 9. Relación con Angular
 
@@ -226,8 +247,8 @@ Por lo tanto, la implementación del modelo MongoDB no requiere modificar el CRU
 
 ## 10. Conclusión
 
-El modelo de datos de PokeStock utiliza tres colecciones relacionadas: categorias, productos y pedidos.
+El modelo de datos de PokeStock utiliza tres colecciones relacionadas: `categorias`, `productos` y `pedidos`.
 
 Las relaciones por referencia permiten conservar la estructura de las entidades desarrolladas durante el Avance 1, reducir la duplicación de información y facilitar la evolución del sistema.
 
-El diseño cumple el objetivo de documentar las colecciones, sus documentos de ejemplo y las decisiones de modelado necesarias para preparar la implementación de MongoDB.
+El diseño documenta las colecciones, sus documentos de ejemplo, las relaciones y las decisiones de modelado necesarias para preparar la implementación de MongoDB.
