@@ -1,27 +1,39 @@
+/* Encabezado principal */
 header {
   background-color: #ef5350;
-  color: white;
+  color: #ffffff;
   text-align: center;
-  padding: 20px;
+  padding: 25px 20px;
+  border-bottom: 4px solid #263b63;
+  box-sizing: border-box;
+}
+
+/* Nombre PokeStock */
+header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
 }
 
 /* Menú de navegación */
 .menu-navegacion {
   display: flex;
   justify-content: center;
-  gap: 15px;
-  margin-top: 15px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
   flex-wrap: wrap;
 }
 
-/* Enlaces del menú */
+/* Enlaces */
 .menu-navegacion a {
-  color: white;
+  color: #ffffff;
   text-decoration: none;
-  padding: 10px 15px;
-  border-radius: 5px;
-  font-weight: bold;
-  transition: background-color 0.2s;
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
 }
 
 /* Efecto al pasar el cursor */
@@ -31,12 +43,33 @@ header {
 
 /* Página activa */
 .menu-navegacion a.activo {
-  background-color: white;
+  background-color: #ffffff;
   color: #c62828;
 }
 
-/* Accesibilidad al navegar con teclado */
+/* Accesibilidad */
 .menu-navegacion a:focus-visible {
-  outline: 3px solid white;
+  outline: 3px solid #263b63;
   outline-offset: 3px;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+  header {
+    padding: 20px 12px;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  .menu-navegacion {
+    gap: 8px;
+    margin-top: 15px;
+  }
+
+  .menu-navegacion a {
+    padding: 9px 12px;
+    font-size: 0.9rem;
+  }
 }

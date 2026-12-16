@@ -1,56 +1,144 @@
 /* Tarjeta de producto */
 .producto {
   background-color: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 15px;
+  border: 1px solid #e0e5ef;
+  border-radius: 12px;
+  padding: 22px;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.producto:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 /* Nombre del producto */
 .producto h3 {
-  color: #333333;
-  margin-top: 0;
+  color: #263b63;
+  font-size: 1.3rem;
+  margin: 0 0 15px;
 }
 
-/* Estado general del inventario */
+/* Información */
+.producto p {
+  color: #414b5d;
+  line-height: 1.5;
+  margin: 7px 0;
+}
+
+/* Estado del inventario */
 .estado-stock {
   display: inline-block;
   padding: 6px 12px;
   border-radius: 6px;
   font-weight: bold;
+  font-size: 0.85rem;
 }
 
-/* Producto disponible */
+/* Disponible */
 .estado-disponible {
   background-color: #e8f5e9;
   color: #256029;
 }
 
-/* Producto con stock bajo */
+/* Stock bajo */
 .estado-bajo {
   background-color: #fff3cd;
   color: #805500;
 }
 
-/* Producto agotado */
+/* Agotado */
 .estado-agotado {
   background-color: #ffebee;
   color: #b71c1c;
 }
 
-/* Botón de eliminación */
-.producto button {
+/* Contenedor de acciones */
+.acciones-producto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+/* Estilo común de enlaces y botones */
+.acciones-producto a,
+.acciones-producto button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+/* Ver detalle */
+.acciones-producto a:first-child {
+  background-color: #263b63;
+  color: white;
+}
+
+.acciones-producto a:first-child:hover {
+  background-color: #182744;
+}
+
+/* Editar */
+.acciones-producto a:nth-child(2) {
+  background-color: #e9eef8;
+  color: #263b63;
+}
+
+.acciones-producto a:nth-child(2):hover {
+  background-color: #d4e0f5;
+}
+
+/* Eliminar */
+.acciones-producto button {
   background-color: #ef5350;
   color: white;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 5px;
-  cursor: pointer;
+}
+
+.acciones-producto button:hover:not(:disabled) {
+  background-color: #d32f2f;
 }
 
 /* Botón deshabilitado */
-.producto button:disabled {
+.acciones-producto button:disabled {
   background-color: #aaaaaa;
   cursor: not-allowed;
+}
+
+/* Accesibilidad */
+.acciones-producto a:focus-visible,
+.acciones-producto button:focus-visible {
+  outline: 3px solid #ffca28;
+  outline-offset: 3px;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 600px) {
+  .producto {
+    padding: 18px;
+  }
+
+  .acciones-producto {
+    flex-direction: column;
+  }
+
+  .acciones-producto a,
+  .acciones-producto button {
+    width: 100%;
+  }
 }

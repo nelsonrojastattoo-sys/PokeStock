@@ -1,0 +1,127 @@
+/* Contenedor principal */
+.formulario-producto {
+  max-width: 720px;
+  margin: 35px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border: 1px solid #e0e5ef;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+/* Título */
+.formulario-producto h2 {
+  color: #263b63;
+  font-size: 1.8rem;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+/* Descripción */
+.formulario-producto > p {
+  color: #555e70;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+/* Formulario */
+.formulario-producto form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Contenedor de cada campo */
+.formulario-producto form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Etiquetas */
+.formulario-producto label {
+  color: #263b63;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Campos de entrada */
+.formulario-producto input,
+.formulario-producto textarea,
+.formulario-producto select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd3df;
+  border-radius: 7px;
+  background-color: #ffffff;
+  color: #263238;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+/* Descripción */
+.formulario-producto textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Campos seleccionados */
+.formulario-producto input:focus,
+.formulario-producto textarea:focus,
+.formulario-producto select:focus {
+  outline: 2px solid #263b63;
+  outline-offset: 1px;
+  border-color: #263b63;
+}
+
+/* Campos inválidos */
+.formulario-producto input.ng-invalid.ng-touched {
+  border-color: #d32f2f;
+}
+
+/* Botón principal */
+.formulario-producto button[type="submit"] {
+  background-color: #ef5350;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.formulario-producto button[type="submit"]:hover:not(:disabled) {
+  background-color: #d32f2f;
+}
+
+/* Botón deshabilitado */
+.formulario-producto button[type="submit"]:disabled {
+  background-color: #aaaaaa;
+  cursor: not-allowed;
+}
+
+/* Mensajes de error */
+.formulario-producto .mensaje-error {
+  background-color: #ffebee;
+  color: #b71c1c;
+  border: 1px solid #ef9a9a;
+  border-radius: 7px;
+  padding: 12px;
+  margin: 0;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 600px) {
+  .formulario-producto {
+    margin: 20px 12px;
+    padding: 20px 16px;
+  }
+
+  .formulario-producto h2 {
+    font-size: 1.5rem;
+  }
+}

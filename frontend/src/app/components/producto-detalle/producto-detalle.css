@@ -1,0 +1,85 @@
+/* Contenedor principal */
+.detalle-producto {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* Título de la página */
+.detalle-producto h2 {
+  color: #263b63;
+  text-align: center;
+  font-size: 1.9rem;
+  margin: 0 0 28px;
+}
+
+/* Tarjeta de información */
+.detalle-producto .producto {
+  background-color: #ffffff;
+  border: 1px solid #e0e5ef;
+  border-top: 5px solid #ef5350;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Nombre del producto */
+.detalle-producto .producto h3 {
+  color: #263b63;
+  font-size: 1.7rem;
+  margin: 0 0 22px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e5ef;
+}
+
+/* Información del producto */
+.detalle-producto .producto p {
+  color: #414b5d;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+/* Etiquetas */
+.detalle-producto .producto strong {
+  color: #263b63;
+  font-weight: 700;
+}
+
+/* Mensaje de error */
+.detalle-producto .mensaje-error {
+  background-color: #ffebee;
+  color: #b71c1c;
+  border: 1px solid #ef9a9a;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+}
+
+/* Mensaje de carga */
+.detalle-producto > p {
+  text-align: center;
+  color: #555e70;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+  .detalle-producto {
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  .detalle-producto h2 {
+    font-size: 1.5rem;
+  }
+
+  .detalle-producto .producto {
+    padding: 20px;
+  }
+
+  .detalle-producto .producto h3 {
+    font-size: 1.4rem;
+  }
+}

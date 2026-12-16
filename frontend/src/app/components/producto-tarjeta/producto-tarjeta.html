@@ -25,15 +25,26 @@
     >
       {{ producto().stock | estadoStock }}
     </span>
-
   </p>
 
-  <button
-    type="button"
-    (click)="eliminar()"
-    [disabled]="eliminando()"
-  >
-    {{ eliminando() ? 'Procesando...' : 'Eliminar producto' }}
-  </button>
+  <div class="acciones-producto">
+
+    <a [routerLink]="['/productos', producto().id]">
+      Ver detalle
+    </a>
+
+    <a [routerLink]="['/productos/editar', producto().id]">
+      Editar
+    </a>
+
+    <button
+      type="button"
+      (click)="eliminar()"
+      [disabled]="eliminando()"
+    >
+      {{ eliminando() ? 'Procesando...' : 'Eliminar producto' }}
+    </button>
+
+  </div>
 
 </article>

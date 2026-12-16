@@ -1,7 +1,30 @@
+/* Pie de página */
 footer {
-  margin-top: 30px;
-  background-color: #333;
-  color: white;
+  background-color: #263b63;
+  color: #ffffff;
   text-align: center;
-  padding: 15px;
+  padding: 22px 15px;
+  margin-top: 35px;
+  border-top: 4px solid #ef5350;
+  box-sizing: border-box;
+}
+
+/* Texto */
+footer p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+  footer {
+    padding: 18px 12px;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+  }
 }
