@@ -159,10 +159,10 @@ PokeStock/
 |-- frontend/
 |   |-- src/
 |   |   |-- app/
-|   |   |   |-- components/
-|   |   |   |-- models/
-|   |   |   |-- pipes/
-|   |   |   |-- services/
+|   |       |-- components/
+|   |       |-- models/
+|   |       |-- pipes/
+|   |       |-- services/
 |   |
 |   |-- db.json
 |   |-- package.json
@@ -266,7 +266,29 @@ Implementación desarrollada:
 
 La API definitiva con Express y MongoDB corresponde a una etapa posterior del proyecto.
 
-## 16. Autor
+## 16. Video de demostración del Avance 2
+
+Se preparó una demostración del funcionamiento de PokeStock correspondiente al segundo avance del proyecto.
+
+El video presenta:
+
+- Navegación por las páginas de la aplicación.
+- Consulta del catálogo y detalle de productos.
+- Registro de productos.
+- Edición y eliminación de productos.
+- Comunicación de Angular con json-server.
+- Manejo de errores.
+- Explicación general del modelo de datos MongoDB.
+
+**Video de demostración:**
+
+[Nelson Rojas - Avance 02 (YouTube)](https://youtu.be/f6HoHNWMoMs)
+
+**Repositorio del Avance 2:**
+
+https://github.com/nelsonrojastattoo-sys/PokeStock/tree/avance-2
+
+## 17. Autor
 
 Nelson Gerardo Rojas Arrieta
 
