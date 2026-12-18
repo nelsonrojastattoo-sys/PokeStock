@@ -5,7 +5,7 @@
 **Curso:** ECN-24 - Desarrollo Web en Entorno Servidor  
 **Estudiante:** Nelson Gerardo Rojas Arrieta  
 **Repositorio:** https://github.com/nelsonrojastattoo-sys/PokeStock  
-**Rama de desarrollo:** avance-2
+**Rama de desarrollo:** `avance-2`
 
 ## 1. Descripción
 
@@ -28,7 +28,7 @@ El proyecto comenzó durante el Avance 1 y continúa desarrollándose en el Avan
 - MongoDB Shell (mongosh)
 - Git y GitHub
 
-**Nota:** Durante el Avance 2, Angular utiliza json-server como API REST temporal. MongoDB se utiliza para desarrollar y probar el modelo de datos. La integración mediante Express y Mongoose corresponde a una etapa posterior.
+**Nota:** Durante el Avance 2, Angular utiliza `json-server` como API REST temporal. MongoDB se utiliza para desarrollar y probar el modelo de datos. La integración mediante Express y Mongoose corresponde a una etapa posterior.
 
 ## 3. Funcionalidades implementadas
 
@@ -42,7 +42,7 @@ La aplicación permite realizar las cinco operaciones principales del CRUD:
 4. Editar productos.
 5. Eliminar productos.
 
-Las operaciones se realizan mediante HTTP utilizando ProductoService.
+Las operaciones se realizan mediante HTTP utilizando `ProductoService`.
 
 ### Navegación
 
@@ -55,16 +55,16 @@ La aplicación incluye:
 - Detalle de productos.
 - Página de error 404.
 
-Se utiliza Angular Router con routerLink, routerLinkActive y carga diferida mediante loadComponent.
+Se utiliza Angular Router con `routerLink`, `routerLinkActive` y carga diferida mediante `loadComponent`.
 
 ### Características Angular
 
-- Componentes reutilizables con input() y output().
+- Componentes reutilizables con `input()` y `output()`.
 - Signals para administrar el estado.
-- computed() para calcular indicadores del inventario.
-- Directivas @if, @for con track y @empty.
-- CurrencyPipe para mostrar precios en colones costarricenses.
-- Pipe personalizado estadoStock.
+- `computed()` para calcular indicadores del inventario.
+- Directivas `@if`, `@for` con `track` y `@empty`.
+- `CurrencyPipe` para mostrar precios en colones costarricenses.
+- Pipe personalizado `estadoStock`.
 - Clases CSS dinámicas según la disponibilidad.
 - Formularios con validaciones.
 - Estados de carga y manejo de errores HTTP.
@@ -127,7 +127,7 @@ Este servidor proporciona los datos utilizados por el catálogo y las operacione
 
 ## 8. Iniciar Angular
 
-Mantener json-server funcionando.
+Mantener `json-server` funcionando.
 
 Abrir una segunda terminal dentro de `frontend` y ejecutar:
 
@@ -166,6 +166,7 @@ PokeStock/
 |   |
 |   |-- db.json
 |   |-- package.json
+|   |-- README.md
 |
 |-- prototipo-ts/
 |-- bocetos/
@@ -183,9 +184,9 @@ PokeStock/
 
 El modelo de datos utiliza tres colecciones:
 
-- categorias
-- productos
-- pedidos
+- `categorias`
+- `productos`
+- `pedidos`
 
 Cada producto contiene una referencia a su categoría mediante `categoriaId`.
 
@@ -207,7 +208,7 @@ mongosh "mongodb://127.0.0.1:27017" datos/semilla.js
 
 El script:
 
-1. Selecciona la base de datos pokestock.
+1. Selecciona la base de datos `pokestock`.
 2. Crea las colecciones necesarias.
 3. Elimina los documentos anteriores de las tres colecciones.
 4. Inserta cinco categorías.
@@ -215,7 +216,7 @@ El script:
 6. Inserta cinco pedidos.
 7. Muestra las cantidades insertadas.
 
-**Advertencia:** El script reemplaza los datos existentes en las colecciones categorias, productos y pedidos de la base pokestock. Debe ejecutarse únicamente en un entorno de prueba.
+**Advertencia:** El script reemplaza los datos existentes en las colecciones `categorias`, `productos` y `pedidos` de la base `pokestock`. Debe ejecutarse únicamente en un entorno de prueba.
 
 El script fue probado con MongoDB Shell y se verificaron los 15 documentos mediante MongoDB Compass.
 
@@ -223,7 +224,7 @@ El script fue probado con MongoDB Shell y se verificaron los 15 documentos media
 
 La aplicación muestra mensajes de carga durante las consultas HTTP.
 
-Si json-server no está disponible, el catálogo muestra un mensaje indicando que no se pudieron cargar los productos.
+Si `json-server` no está disponible, el catálogo muestra un mensaje indicando que no se pudieron cargar los productos.
 
 Las operaciones de registro, edición y eliminación también contemplan el manejo de errores.
 
@@ -255,11 +256,11 @@ Incluye propuesta, requerimientos, modelos TypeScript, prototipo, bocetos y apli
 Implementación desarrollada:
 
 - Frontend Angular navegable.
-- CRUD completo con json-server.
+- CRUD completo con `json-server`.
 - Servicio HTTP.
 - Componentes reutilizables.
 - Pipes.
-- Signals y computed.
+- Signals y `computed`.
 - Manejo de errores.
 - Modelo MongoDB documentado.
 - Script de semilla probado.
@@ -276,13 +277,13 @@ El video presenta:
 - Consulta del catálogo y detalle de productos.
 - Registro de productos.
 - Edición y eliminación de productos.
-- Comunicación de Angular con json-server.
+- Comunicación de Angular con `json-server`.
 - Manejo de errores.
 - Explicación general del modelo de datos MongoDB.
 
 **Video de demostración:**
 
-[Nelson Rojas - Avance 02 (YouTube)](https://youtu.be/f6HoHNWMoMs)
+[Nelson Rojas - Avance 02 (YouTube)](https://youtu.be/-hRk69ktFe8)
 
 **Repositorio del Avance 2:**
 

@@ -4,8 +4,8 @@
       "id": "PROD001",
       "nombre": "Charizard ex",
       "descripcion": "Carta Pokémon TCG Charizard ex",
-      "precio": 18000,
-      "stock": 7,
+      "precio": 15000,
+      "stock": 12,
       "rareza": "UltraRara",
       "tipoProducto": "Carta",
       "categoriaId": "CAT001"
@@ -50,6 +50,5 @@
       "tipoProducto": "BoosterBox",
       "categoriaId": "CAT004"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
