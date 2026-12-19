@@ -18,7 +18,9 @@ export interface DetallePedido {
 
 export interface Pedido extends Identificable {
   readonly id: string;
+  codigoPedido?: string;
   cliente: string;
+  whatsapp?: string;
   fecha: string;
   productos: DetallePedido[];
   total: number;

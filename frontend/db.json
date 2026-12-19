@@ -51,39 +51,6 @@
       "categoriaId": "CAT004"
     }
   ],
-  "pedidos": [
-    {
-      "id": "uX3sfePuzLI",
-      "cliente": "Nelson",
-      "fecha": "2026-12-19T18:40:40.696Z",
-      "productos": [
-        {
-          "productoId": "PROD001",
-          "nombre": "Charizard ex",
-          "precio": 15000,
-          "cantidad": 1,
-          "subtotal": 15000
-        }
-      ],
-      "total": 15000,
-      "estado": "Enviado"
-    },
-    {
-      "id": "Dytik9-H56w",
-      "cliente": "Nelson",
-      "fecha": "2026-12-19T18:57:38.407Z",
-      "productos": [
-        {
-          "productoId": "PROD001",
-          "nombre": "Charizard ex",
-          "precio": 15000,
-          "cantidad": 1,
-          "subtotal": 15000
-        }
-      ],
-      "total": 15000,
-      "estado": "Pendiente"
-    }
-  ],
+  "pedidos": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

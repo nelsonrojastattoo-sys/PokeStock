@@ -83,7 +83,29 @@
         (input)="nombreCliente = campoNombre.value"
         [disabled]="procesando()"
         placeholder="Ingrese su nombre"
+        required
       >
+
+      <label for="whatsappCliente">
+        Número de WhatsApp:
+      </label>
+
+      <input
+        id="whatsappCliente"
+        type="tel"
+        #campoWhatsapp
+        [value]="whatsappCliente"
+        (input)="whatsappCliente = campoWhatsapp.value"
+        [disabled]="procesando()"
+        placeholder="Ejemplo: 8888-8888"
+        autocomplete="tel"
+        required
+      >
+
+      <p>
+        Utilizaremos tu número de WhatsApp únicamente para
+        coordinar el pago y confirmar los detalles de tu pedido.
+      </p>
 
       <button
         type="button"

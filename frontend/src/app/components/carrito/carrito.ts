@@ -28,6 +28,7 @@ export class Carrito {
   mensaje = signal('');
 
   nombreCliente = '';
+  whatsappCliente = '';
 
   eliminarProducto(id: string): void {
     this.carritoService.eliminarProducto(id);
@@ -62,6 +63,28 @@ export class Carrito {
       this.mensaje.set('Ingrese su nombre para continuar.');
       return;
     }
+
+    const whatsapp = this.whatsappCliente.trim();
+
+    if (!whatsapp) {
+      this.mensaje.set(
+        'Ingrese su número de WhatsApp para coordinar el pago.'
+      );
+      return;
+    }
+
+    // Acepta números de Costa Rica con o sin código +506.
+    const numeroLimpio = whatsapp.replace(/[\s()-]/g, '');
+
+    if (!/^(?:\+506|506)?[2-9]\d{7}$/.test(numeroLimpio)) {
+      this.mensaje.set(
+        'Ingrese un número válido de Costa Rica, por ejemplo 8888-8888.'
+      );
+      return;
+    }
+
+    const numeroNacional = numeroLimpio.slice(-8);
+    const whatsappNormalizado = `+506${numeroNacional}`;
 
     const itemsCompra = [...this.items()];
 
@@ -103,9 +126,15 @@ export class Carrito {
         return;
       }
 
+      const codigoPedido = await firstValueFrom(
+        this.pedidoService.generarCodigoPedido()
+      );
+
       const pedido: Pedido = {
         id: `PED${Date.now()}`,
+        codigoPedido,
         cliente: this.nombreCliente.trim(),
+        whatsapp: whatsappNormalizado,
         fecha: new Date().toISOString(),
 
         productos: itemsCompra.map((item, indice) => {
@@ -153,9 +182,10 @@ export class Carrito {
 
       this.carritoService.vaciarCarrito();
       this.nombreCliente = '';
+      this.whatsappCliente = '';
 
       this.mensaje.set(
-        'Pedido registrado correctamente. Inventario actualizado.'
+        `Pedido ${codigoPedido} registrado correctamente. Inventario actualizado. Nos comunicaremos por WhatsApp para coordinar el pago.`
       );
 
     } catch {

@@ -1,4 +1,6 @@
-/* POKESTOCK - GESTION DE PEDIDOS */
+/* ========================================
+   POKESTOCK - GESTION DE PEDIDOS
+======================================== */
 
 :host {
   display: block;
@@ -11,9 +13,13 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 24px;
+  box-sizing: border-box;
 }
 
-/* Encabezado */
+/* ========================================
+   ENCABEZADO
+======================================== */
+
 .admin-pedidos h2 {
   color: #263b63;
   font-size: 2rem;
@@ -29,7 +35,10 @@
   margin-bottom: 30px;
 }
 
-/* Filtros */
+/* ========================================
+   FILTROS
+======================================== */
+
 .filtros-pedidos {
   display: flex;
   justify-content: center;
@@ -64,7 +73,10 @@
   border-color: #263b63;
 }
 
-/* Lista de pedidos */
+/* ========================================
+   LISTA DE PEDIDOS
+======================================== */
+
 .lista-pedidos {
   display: grid;
   grid-template-columns: repeat(
@@ -75,7 +87,10 @@
   align-items: start;
 }
 
-/* Tarjeta de pedido */
+/* ========================================
+   TARJETA DE PEDIDO
+======================================== */
+
 .pedido {
   min-width: 0;
   padding: 28px;
@@ -117,7 +132,56 @@
   color: #263b63;
 }
 
-/* Total del pedido */
+/* ========================================
+   CONTACTO POR WHATSAPP
+======================================== */
+
+/* Recuadro del numero de contacto */
+.pedido p:has(a[href^="https://wa.me/"]) {
+  margin: 15px 0 20px;
+}
+
+/* Enlace con apariencia de boton */
+.pedido a[href^="https://wa.me/"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+
+  background-color: #128c4a;
+  color: #ffffff;
+
+  border: 1px solid #128c4a;
+  border-radius: 8px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pedido a[href^="https://wa.me/"]:hover {
+  background-color: #075e34;
+  border-color: #075e34;
+  box-shadow: 0 4px 12px rgba(18, 140, 74, 0.2);
+}
+
+.pedido a[href^="https://wa.me/"]:focus-visible {
+  outline: 3px solid #263b63;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   TOTAL DEL PEDIDO
+======================================== */
+
 .pedido > p:last-of-type {
   margin-top: 20px;
   padding: 15px;
@@ -128,7 +192,10 @@
   font-size: 1.1rem;
 }
 
-/* Boton para marcar como enviado */
+/* ========================================
+   BOTON MARCAR COMO ENVIADO
+======================================== */
+
 .pedido button {
   width: 100%;
   min-height: 46px;
@@ -158,7 +225,10 @@
   cursor: not-allowed;
 }
 
-/* Mensajes */
+/* ========================================
+   MENSAJES
+======================================== */
+
 .mensaje-error {
   padding: 16px 20px;
   margin-bottom: 25px;
@@ -173,13 +243,19 @@
   text-align: center;
 }
 
-/* Accesibilidad */
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
 .admin-pedidos button:focus-visible {
   outline: 3px solid #ef5350;
   outline-offset: 3px;
 }
 
-/* Tabletas */
+/* ========================================
+   TABLETAS
+======================================== */
+
 @media (max-width: 768px) {
   .admin-pedidos {
     padding: 30px 20px;
@@ -194,7 +270,10 @@
   }
 }
 
-/* Celulares */
+/* ========================================
+   CELULARES
+======================================== */
+
 @media (max-width: 480px) {
   .admin-pedidos {
     padding: 25px 14px;
@@ -222,11 +301,20 @@
   .pedido {
     padding: 20px;
   }
+
+  .pedido a[href^="https://wa.me/"] {
+    display: flex;
+    width: 100%;
+  }
 }
 
-/* Movimiento reducido */
+/* ========================================
+   MOVIMIENTO REDUCIDO
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
-  .admin-pedidos button {
+  .admin-pedidos button,
+  .pedido a {
     transition: none;
   }
 }
