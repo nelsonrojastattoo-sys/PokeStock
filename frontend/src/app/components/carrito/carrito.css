@@ -1,0 +1,326 @@
+/* ========================================
+   POKESTOCK - CARRITO DE COMPRAS
+======================================== */
+
+:host {
+  display: block;
+  background-color: #f5f7fb;
+  min-height: 70vh;
+}
+
+/* Contenedor principal */
+.carrito {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* Titulo principal */
+.carrito h2 {
+  color: #263b63;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 35px;
+}
+
+/* Subtitulos */
+.carrito h3 {
+  color: #263b63;
+  font-size: 1.3rem;
+  margin: 25px 0 18px;
+}
+
+/* Mensajes */
+.carrito > p[role="status"] {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #a5d6a7;
+  border-left: 5px solid #43a047;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* ========================================
+   CARRITO VACIO
+======================================== */
+
+.carrito-vacio {
+  background-color: #ffffff;
+  border: 1px solid #e0e5ef;
+  border-radius: 14px;
+
+  padding: 45px 25px;
+  text-align: center;
+
+  box-shadow: 0 5px 18px rgba(38, 59, 99, 0.07);
+}
+
+.carrito-vacio p {
+  color: #555e70;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.carrito-vacio p:first-child {
+  color: #263b63;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* ========================================
+   PRODUCTOS DEL CARRITO
+======================================== */
+
+.producto-carrito {
+  background-color: #ffffff;
+  border: 1px solid #e0e5ef;
+  border-radius: 14px;
+
+  padding: 25px;
+  margin-bottom: 20px;
+
+  box-shadow: 0 4px 14px rgba(38, 59, 99, 0.07);
+}
+
+.producto-carrito h4 {
+  color: #263b63;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 15px;
+}
+
+.producto-carrito p {
+  color: #414b5d;
+  font-size: 0.95rem;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.producto-carrito p:nth-last-of-type(1) {
+  color: #263b63;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* Cantidad */
+.producto-carrito label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  color: #414b5d;
+  font-weight: 600;
+  margin: 18px 0;
+}
+
+.producto-carrito input[type="number"] {
+  width: 90px;
+  padding: 10px 12px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  background-color: #ffffff;
+  color: #263b63;
+}
+
+.producto-carrito input:focus {
+  border-color: #263b63;
+}
+
+/* Boton eliminar */
+.producto-carrito button {
+  background-color: #fff0f0;
+  color: #b71c1c;
+
+  border: 1px solid #ef9a9a;
+  border-radius: 8px;
+
+  padding: 11px 18px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.producto-carrito button:hover:not(:disabled) {
+  background-color: #ffcdd2;
+}
+
+/* ========================================
+   RESUMEN DE COMPRA
+======================================== */
+
+.resumen-carrito {
+  background-color: #ffffff;
+
+  border: 1px solid #e0e5ef;
+  border-top: 5px solid #ef5350;
+  border-radius: 14px;
+
+  padding: 30px;
+  margin-top: 35px;
+
+  box-shadow: 0 6px 22px rgba(38, 59, 99, 0.09);
+}
+
+.resumen-carrito h3 {
+  color: #263b63;
+  margin: 0 0 20px;
+}
+
+.resumen-carrito p {
+  color: #414b5d;
+  font-size: 1rem;
+  margin: 12px 0;
+}
+
+.resumen-carrito p strong {
+  color: #263b63;
+  font-size: 1.4rem;
+}
+
+/* ========================================
+   FINALIZAR COMPRA
+======================================== */
+
+.resumen-carrito h3:nth-of-type(2) {
+  border-top: 1px solid #e0e5ef;
+  padding-top: 28px;
+  margin-top: 30px;
+}
+
+.resumen-carrito label {
+  display: block;
+  color: #263b63;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.resumen-carrito input[type="text"] {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+
+  padding: 13px 15px;
+  margin-bottom: 20px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  background-color: #ffffff;
+  color: #263b63;
+}
+
+.resumen-carrito input[type="text"]:focus {
+  border-color: #263b63;
+}
+
+/* ========================================
+   BOTONES DEL RESUMEN
+======================================== */
+
+.resumen-carrito button {
+  padding: 13px 22px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Vaciar carrito */
+.resumen-carrito button:first-of-type {
+  background-color: #e9eef8;
+  color: #263b63;
+}
+
+.resumen-carrito button:first-of-type:hover:not(:disabled) {
+  background-color: #d4e0f5;
+}
+
+/* Confirmar pedido */
+.resumen-carrito button:last-of-type {
+  background-color: #ef5350;
+  color: #ffffff;
+}
+
+.resumen-carrito button:last-of-type:hover:not(:disabled) {
+  background-color: #c62828;
+}
+
+/* Botones deshabilitados */
+.carrito button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   TABLETAS
+======================================== */
+
+@media (max-width: 768px) {
+  .carrito {
+    padding: 30px 20px;
+  }
+
+  .carrito h2 {
+    font-size: 1.8rem;
+  }
+
+  .resumen-carrito {
+    padding: 24px;
+  }
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 480px) {
+  .carrito {
+    padding: 25px 14px;
+  }
+
+  .carrito h2 {
+    font-size: 1.5rem;
+  }
+
+  .producto-carrito {
+    padding: 20px;
+  }
+
+  .resumen-carrito {
+    padding: 20px;
+  }
+
+  .producto-carrito button,
+  .resumen-carrito button {
+    width: 100%;
+  }
+
+  .resumen-carrito p strong {
+    font-size: 1.2rem;
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .producto-carrito button,
+  .resumen-carrito button {
+    transition: none;
+  }
+}

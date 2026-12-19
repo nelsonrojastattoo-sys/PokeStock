@@ -1,30 +1,45 @@
-/* Pie de página */
-footer {
+/* POKESTOCK - PIE DE PAGINA */
+
+:host {
+  display: block;
+}
+
+footer,
+.pie-pagina {
   background-color: #263b63;
   color: #ffffff;
   text-align: center;
-  padding: 22px 15px;
-  margin-top: 35px;
+  padding: 24px 20px;
   border-top: 4px solid #ef5350;
-  box-sizing: border-box;
 }
 
-/* Texto */
-footer p {
-  margin: 0;
-  font-size: 0.95rem;
+footer p,
+.pie-pagina p {
+  margin: 6px 0;
+  font-size: 0.9rem;
   line-height: 1.6;
-  font-weight: 500;
-  letter-spacing: 0.3px;
 }
 
-/* Adaptación a celulares */
+footer a,
+.pie-pagina a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer a:hover,
+.pie-pagina a:hover {
+  color: #ffb4b2;
+}
+
 @media (max-width: 600px) {
-  footer {
-    padding: 18px 12px;
+  footer,
+  .pie-pagina {
+    padding: 20px 14px;
   }
 
-  footer p {
+  footer p,
+  .pie-pagina p {
     font-size: 0.85rem;
   }
 }

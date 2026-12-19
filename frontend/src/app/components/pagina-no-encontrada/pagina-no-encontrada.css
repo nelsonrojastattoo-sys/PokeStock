@@ -1,72 +1,139 @@
+/* ========================================
+   POKESTOCK - PAGINA 404
+======================================== */
+
+:host {
+  display: block;
+  min-height: 70vh;
+  padding: 50px 16px;
+  background-color: #f5f7fb;
+}
+
 /* Contenedor principal */
 .pagina-no-encontrada {
-  max-width: 650px;
-  margin: 60px auto;
-  padding: 45px 30px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 50px 35px;
+
   background-color: #ffffff;
   border: 1px solid #e0e5ef;
+  border-top: 5px solid #ef5350;
   border-radius: 14px;
+
   text-align: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-  box-sizing: border-box;
+
+  box-shadow: 0 8px 28px rgba(38, 59, 99, 0.09);
 }
 
-/* Código de error */
+/* Codigo de error */
 .pagina-no-encontrada h1 {
   color: #ef5350;
-  font-size: 5rem;
+  font-size: 5.5rem;
   font-weight: 800;
-  margin: 0 0 10px;
+  line-height: 1.1;
+  margin: 0 0 15px;
 }
 
-/* Título */
+/* Titulo */
 .pagina-no-encontrada h2 {
   color: #263b63;
-  font-size: 1.8rem;
+  font-size: 1.9rem;
+  font-weight: 700;
   margin: 0 0 20px;
 }
 
 /* Mensaje */
 .pagina-no-encontrada p {
-  color: #555e70;
+  color: #606b7d;
   font-size: 1.05rem;
-  line-height: 1.6;
-  margin-bottom: 30px;
+  line-height: 1.7;
+  margin: 0 0 35px;
 }
 
-/* Enlace para regresar */
+/* Boton para regresar */
 .pagina-no-encontrada a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+  padding: 13px 25px;
+
   background-color: #ef5350;
   color: #ffffff;
+
+  border-radius: 8px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
   text-decoration: none;
-  padding: 12px 24px;
-  border-radius: 7px;
-  font-weight: 600;
-  transition: background-color 0.2s ease;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .pagina-no-encontrada a:hover {
-  background-color: #d32f2f;
+  background-color: #c62828;
+  transform: translateY(-2px);
 }
 
+/* Accesibilidad */
 .pagina-no-encontrada a:focus-visible {
   outline: 3px solid #263b63;
   outline-offset: 3px;
 }
 
-/* Adaptación a celulares */
-@media (max-width: 600px) {
+/* Tabletas */
+@media (max-width: 768px) {
+  :host {
+    padding: 35px 16px;
+  }
+
   .pagina-no-encontrada {
-    margin: 30px 12px;
-    padding: 30px 18px;
+    padding: 40px 28px;
   }
 
   .pagina-no-encontrada h1 {
-    font-size: 3.8rem;
+    font-size: 4.5rem;
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  :host {
+    padding: 25px 12px;
+  }
+
+  .pagina-no-encontrada {
+    padding: 35px 20px;
+  }
+
+  .pagina-no-encontrada h1 {
+    font-size: 3.5rem;
   }
 
   .pagina-no-encontrada h2 {
     font-size: 1.5rem;
+  }
+
+  .pagina-no-encontrada p {
+    font-size: 0.95rem;
+  }
+
+  .pagina-no-encontrada a {
+    width: 100%;
+  }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .pagina-no-encontrada a {
+    transition: none;
+  }
+
+  .pagina-no-encontrada a:hover {
+    transform: none;
   }
 }

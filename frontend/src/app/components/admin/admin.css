@@ -1,0 +1,201 @@
+/* ========================================
+   POKESTOCK - PANEL DE ADMINISTRACION
+======================================== */
+
+:host {
+  display: block;
+  min-height: 70vh;
+  background-color: #f5f7fb;
+}
+
+/* Contenedor principal */
+.panel-admin {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 24px;
+}
+
+/* Titulo principal */
+.panel-admin h2 {
+  color: #263b63;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 15px;
+}
+
+/* Descripcion principal */
+.panel-admin > p {
+  max-width: 750px;
+  margin: 0 auto 40px;
+
+  color: #606b7d;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ========================================
+   TARJETAS DE ADMINISTRACION
+======================================== */
+
+.opciones-admin {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* Tarjeta individual */
+.opciones-admin article {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 260px;
+  padding: 28px;
+
+  background-color: #ffffff;
+  border: 1px solid #e0e5ef;
+  border-top: 5px solid #ef5350;
+  border-radius: 14px;
+
+  box-shadow: 0 5px 18px rgba(38, 59, 99, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Efecto al pasar el cursor */
+.opciones-admin article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(38, 59, 99, 0.13);
+}
+
+/* Titulos de las tarjetas */
+.opciones-admin h3 {
+  color: #263b63;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+/* Descripciones */
+.opciones-admin p {
+  color: #555e70;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+/* ========================================
+   ENLACES DE ADMINISTRACION
+======================================== */
+
+.opciones-admin a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: auto;
+  padding: 13px 18px;
+  min-height: 44px;
+
+  background-color: #263b63;
+  color: #ffffff;
+
+  border-radius: 8px;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+
+  transition: background-color 0.2s ease;
+}
+
+.opciones-admin a:hover {
+  background-color: #182744;
+}
+
+.opciones-admin a:focus-visible {
+  outline: 3px solid #ef5350;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   TABLETAS
+======================================== */
+
+@media (max-width: 768px) {
+  .panel-admin {
+    padding: 35px 20px;
+  }
+
+  .panel-admin h2 {
+    font-size: 1.8rem;
+  }
+
+  .opciones-admin {
+    gap: 20px;
+  }
+
+  .opciones-admin article {
+    padding: 24px;
+  }
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 480px) {
+  .panel-admin {
+    padding: 25px 14px;
+  }
+
+  .panel-admin h2 {
+    font-size: 1.5rem;
+  }
+
+  .panel-admin > p {
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+  }
+
+  .opciones-admin {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .opciones-admin article {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .opciones-admin h3 {
+    font-size: 1.15rem;
+  }
+
+  .opciones-admin a {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .opciones-admin article,
+  .opciones-admin a {
+    transition: none;
+  }
+
+  .opciones-admin article:hover {
+    transform: none;
+  }
+}

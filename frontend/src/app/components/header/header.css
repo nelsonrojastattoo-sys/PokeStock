@@ -1,75 +1,129 @@
-/* Encabezado principal */
-header {
-  background-color: #ef5350;
+/* ========================================
+   POKESTOCK - ENCABEZADO
+======================================== */
+
+.encabezado {
+  background: linear-gradient(135deg, #263b63, #344f80);
   color: #ffffff;
-  text-align: center;
-  padding: 25px 20px;
-  border-bottom: 4px solid #263b63;
-  box-sizing: border-box;
+  padding: 22px 30px;
+  border-bottom: 4px solid #ef5350;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
-/* Nombre PokeStock */
-header h1 {
+/* Nombre de la tienda */
+.encabezado h1 {
+  margin: 0;
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: 2px;
-  margin: 0;
+  color: #ffffff;
 }
 
-/* Menú de navegación */
+/* Navegación */
 .menu-navegacion {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 12px;
-  margin-top: 20px;
+  justify-content: center;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* Enlaces */
 .menu-navegacion a {
-  color: #ffffff;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   padding: 11px 18px;
-  border-radius: 7px;
+  border-radius: 8px;
+
+  color: #ffffff;
   font-weight: 600;
-  transition: background-color 0.2s ease;
+  font-size: 0.95rem;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 /* Efecto al pasar el cursor */
 .menu-navegacion a:hover {
-  background-color: #d32f2f;
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
 }
 
-/* Página activa */
+/* Página seleccionada */
 .menu-navegacion a.activo {
-  background-color: #ffffff;
-  color: #c62828;
+  background-color: #ef5350;
+  color: #ffffff;
 }
 
 /* Accesibilidad */
 .menu-navegacion a:focus-visible {
-  outline: 3px solid #263b63;
+  outline: 3px solid #ffffff;
   outline-offset: 3px;
 }
 
-/* Adaptación a celulares */
-@media (max-width: 600px) {
-  header {
-    padding: 20px 12px;
+/* ========================================
+   TABLETAS
+======================================== */
+
+@media (max-width: 768px) {
+  .encabezado {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 16px;
+    gap: 16px;
   }
 
-  header h1 {
-    font-size: 1.6rem;
+  .encabezado h1 {
+    font-size: 1.8rem;
   }
 
   .menu-navegacion {
     gap: 8px;
-    margin-top: 15px;
+  }
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 480px) {
+  .encabezado {
+    padding: 18px 12px;
+  }
+
+  .encabezado h1 {
+    font-size: 1.6rem;
+  }
+
+  .menu-navegacion {
+    width: 100%;
+    gap: 6px;
   }
 
   .menu-navegacion a {
-    padding: 9px 12px;
-    font-size: 0.9rem;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .menu-navegacion a {
+    transition: none;
+  }
+
+  .menu-navegacion a:hover {
+    transform: none;
   }
 }

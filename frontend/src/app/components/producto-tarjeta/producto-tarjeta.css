@@ -1,43 +1,68 @@
-/* Tarjeta de producto */
-.producto {
-  background-color: #ffffff;
-  border: 1px solid #e0e5ef;
-  border-radius: 12px;
-  padding: 22px;
+/* ========================================
+   POKESTOCK - TARJETA DE PRODUCTO
+======================================== */
+
+:host {
+  display: block;
   height: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
+/* Contenedor principal */
+.producto {
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+  padding: 24px;
+
+  background-color: #ffffff;
+  border: 1px solid #e0e5ef;
+  border-radius: 14px;
+
+  box-shadow: 0 5px 16px rgba(38, 59, 99, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Efecto visual */
 .producto:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  border-color: #c5d1e5;
+  box-shadow: 0 10px 25px rgba(38, 59, 99, 0.14);
 }
 
 /* Nombre del producto */
 .producto h3 {
   color: #263b63;
   font-size: 1.3rem;
-  margin: 0 0 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 0 0 16px;
 }
 
-/* Información */
+/* Información del producto */
 .producto p {
   color: #414b5d;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.6;
   margin: 7px 0;
 }
 
-/* Estado del inventario */
+/* ========================================
+   ESTADO DEL INVENTARIO
+======================================== */
+
 .estado-stock {
   display: inline-block;
+
   padding: 6px 12px;
-  border-radius: 6px;
-  font-weight: bold;
+  border-radius: 8px;
+
   font-size: 0.85rem;
+  font-weight: 700;
 }
 
 /* Disponible */
@@ -58,65 +83,68 @@
   color: #b71c1c;
 }
 
-/* Contenedor de acciones */
+/* ========================================
+   ACCIONES DEL PRODUCTO
+======================================== */
+
 .acciones-producto {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
+
   margin-top: auto;
-  padding-top: 22px;
+  padding-top: 24px;
 }
 
-/* Estilo común de enlaces y botones */
+/* Estilo compartido */
 .acciones-producto a,
 .acciones-producto button {
   display: inline-flex;
-  justify-content: center;
   align-items: center;
-  padding: 10px 14px;
-  border-radius: 6px;
+  justify-content: center;
+
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 12px 16px;
+
   border: none;
+  border-radius: 8px;
+
   font-size: 0.9rem;
   font-weight: 600;
+  text-align: center;
   text-decoration: none;
-  cursor: pointer;
-  box-sizing: border-box;
-  transition: background-color 0.2s ease;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 /* Ver detalle */
-.acciones-producto a:first-child {
+.acciones-producto a {
   background-color: #263b63;
-  color: white;
+  color: #ffffff;
 }
 
-.acciones-producto a:first-child:hover {
+.acciones-producto a:hover {
   background-color: #182744;
 }
 
-/* Editar */
-.acciones-producto a:nth-child(2) {
-  background-color: #e9eef8;
-  color: #263b63;
-}
-
-.acciones-producto a:nth-child(2):hover {
-  background-color: #d4e0f5;
-}
-
-/* Eliminar */
+/* Agregar al carrito */
 .acciones-producto button {
   background-color: #ef5350;
-  color: white;
+  color: #ffffff;
+  cursor: pointer;
 }
 
 .acciones-producto button:hover:not(:disabled) {
-  background-color: #d32f2f;
+  background-color: #c62828;
 }
 
-/* Botón deshabilitado */
+/* Producto agotado */
 .acciones-producto button:disabled {
-  background-color: #aaaaaa;
+  background-color: #aab2c0;
+  color: #ffffff;
   cursor: not-allowed;
 }
 
@@ -127,18 +155,43 @@
   outline-offset: 3px;
 }
 
-/* Pantallas pequeñas */
+/* ========================================
+   CELULARES
+======================================== */
+
 @media (max-width: 600px) {
   .producto {
-    padding: 18px;
+    padding: 20px;
+  }
+
+  .producto h3 {
+    font-size: 1.2rem;
   }
 
   .acciones-producto {
     flex-direction: column;
+    gap: 10px;
   }
 
   .acciones-producto a,
   .acciones-producto button {
     width: 100%;
+    flex: none;
+  }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .producto,
+  .acciones-producto a,
+  .acciones-producto button {
+    transition: none;
+  }
+
+  .producto:hover {
+    transform: none;
   }
 }
