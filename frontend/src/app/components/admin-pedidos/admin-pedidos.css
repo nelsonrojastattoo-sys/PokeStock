@@ -1,0 +1,232 @@
+/* POKESTOCK - GESTION DE PEDIDOS */
+
+:host {
+  display: block;
+  min-height: 70vh;
+  background-color: #f5f7fb;
+}
+
+.admin-pedidos {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* Encabezado */
+.admin-pedidos h2 {
+  color: #263b63;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.admin-pedidos > p {
+  color: #606b7d;
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* Filtros */
+.filtros-pedidos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.filtros-pedidos button {
+  padding: 12px 22px;
+  min-height: 44px;
+
+  background-color: #ffffff;
+  color: #263b63;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.filtros-pedidos button:hover {
+  background-color: #e9eef8;
+}
+
+.filtros-pedidos button.activo {
+  background-color: #263b63;
+  color: #ffffff;
+  border-color: #263b63;
+}
+
+/* Lista de pedidos */
+.lista-pedidos {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 350px), 1fr)
+  );
+  gap: 24px;
+  align-items: start;
+}
+
+/* Tarjeta de pedido */
+.pedido {
+  min-width: 0;
+  padding: 28px;
+
+  background-color: #ffffff;
+  border: 1px solid #e0e5ef;
+  border-top: 5px solid #ef5350;
+  border-radius: 14px;
+
+  box-shadow: 0 5px 18px rgba(38, 59, 99, 0.08);
+}
+
+.pedido h3 {
+  color: #263b63;
+  font-size: 1.2rem;
+  margin: 0 0 20px;
+  overflow-wrap: anywhere;
+}
+
+.pedido h4 {
+  color: #263b63;
+  font-size: 1.05rem;
+
+  margin: 24px 0 15px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e0e5ef;
+}
+
+.pedido p {
+  color: #414b5d;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.pedido strong {
+  color: #263b63;
+}
+
+/* Total del pedido */
+.pedido > p:last-of-type {
+  margin-top: 20px;
+  padding: 15px;
+
+  background-color: #f5f7fb;
+  border-radius: 8px;
+
+  font-size: 1.1rem;
+}
+
+/* Boton para marcar como enviado */
+.pedido button {
+  width: 100%;
+  min-height: 46px;
+
+  margin-top: 20px;
+  padding: 13px 20px;
+
+  background-color: #ef5350;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.pedido button:hover:not(:disabled) {
+  background-color: #c62828;
+}
+
+.pedido button:disabled {
+  background-color: #aab2c0;
+  cursor: not-allowed;
+}
+
+/* Mensajes */
+.mensaje-error {
+  padding: 16px 20px;
+  margin-bottom: 25px;
+
+  background-color: #ffebee;
+  color: #b71c1c !important;
+
+  border: 1px solid #ef9a9a;
+  border-left: 5px solid #d32f2f;
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+/* Accesibilidad */
+.admin-pedidos button:focus-visible {
+  outline: 3px solid #ef5350;
+  outline-offset: 3px;
+}
+
+/* Tabletas */
+@media (max-width: 768px) {
+  .admin-pedidos {
+    padding: 30px 20px;
+  }
+
+  .admin-pedidos h2 {
+    font-size: 1.8rem;
+  }
+
+  .pedido {
+    padding: 24px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  .admin-pedidos {
+    padding: 25px 14px;
+  }
+
+  .admin-pedidos h2 {
+    font-size: 1.5rem;
+  }
+
+  .filtros-pedidos {
+    gap: 8px;
+  }
+
+  .filtros-pedidos button {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .lista-pedidos {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pedido {
+    padding: 20px;
+  }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .admin-pedidos button {
+    transition: none;
+  }
+}

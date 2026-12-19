@@ -1,0 +1,105 @@
+<section class="admin-pedidos">
+
+  <h2>Gestión de pedidos</h2>
+
+  <p>
+    Consulta los pedidos de PokeStock y administra su estado.
+  </p>
+
+  <div class="filtros-pedidos">
+
+    <button
+      type="button"
+      [class.activo]="filtro() === 'Pendiente'"
+      (click)="cambiarFiltro('Pendiente')"
+    >
+      Pendientes
+    </button>
+
+    <button
+      type="button"
+      [class.activo]="filtro() === 'Enviado'"
+      (click)="cambiarFiltro('Enviado')"
+    >
+      Enviados
+    </button>
+
+    <button
+      type="button"
+      [class.activo]="filtro() === 'Todos'"
+      (click)="cambiarFiltro('Todos')"
+    >
+      Todos
+    </button>
+
+  </div>
+
+  @if (cargando()) {
+    <p>Cargando pedidos...</p>
+  }
+
+  @if (error()) {
+    <p class="mensaje-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (!cargando()) {
+
+    <div class="lista-pedidos">
+
+      @for (pedido of pedidosFiltrados(); track pedido.id) {
+
+        <article class="pedido">
+
+          <h3>Pedido {{ pedido.id }}</h3>
+
+          <p><strong>Cliente:</strong> {{ pedido.cliente }}</p>
+
+          <p><strong>Fecha:</strong> {{ pedido.fecha }}</p>
+
+          <p><strong>Estado:</strong> {{ pedido.estado }}</p>
+
+          <h4>Productos solicitados</h4>
+
+          @for (producto of pedido.productos; track producto.productoId) {
+
+            <p>
+              {{ producto.nombre }}
+              | Cantidad: {{ producto.cantidad }}
+              | Subtotal: ₡{{ producto.subtotal }}
+            </p>
+
+          }
+
+          <p>
+            <strong>Total: ₡{{ pedido.total }}</strong>
+          </p>
+
+          @if (pedido.estado === 'Pendiente') {
+
+            <button
+              type="button"
+              (click)="marcarEnviado(pedido)"
+              [disabled]="actualizandoId() !== null"
+            >
+              {{
+                actualizandoId() === pedido.id
+                  ? 'Actualizando...'
+                  : 'Marcar como enviado'
+              }}
+            </button>
+
+          }
+
+        </article>
+
+      } @empty {
+
+        <p>No hay pedidos para el filtro seleccionado.</p>
+
+      }
+
+    </div>
+
+  }
+
+</section>

@@ -35,6 +35,13 @@ export const routes: Routes = [
     title: 'Gestión de productos - PokeStock'
   },
   {
+    path: 'admin/pedidos',
+    loadComponent: () =>
+      import('./components/admin-pedidos/admin-pedidos')
+        .then(m => m.AdminPedidos),
+    title: 'Gestión de pedidos - PokeStock'
+  },
+  {
     path: 'productos/nuevo',
     loadComponent: () =>
       import('./components/producto-formulario/producto-formulario')
