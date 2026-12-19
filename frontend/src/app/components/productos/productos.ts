@@ -28,6 +28,9 @@ export class Productos implements OnInit, OnDestroy {
 
   notificacion = signal('');
 
+  // Texto ingresado en la barra de busqueda
+  busqueda = signal('');
+
   private temporizador: ReturnType<typeof setTimeout> | null = null;
 
   totalProductos = computed(() => this.productos().length);
@@ -43,6 +46,33 @@ export class Productos implements OnInit, OnDestroy {
       producto => producto.stock <= 0
     ).length
   );
+
+  // Filtra los productos mientras el usuario escribe
+  productosFiltrados = computed(() => {
+
+    const texto = this.busqueda()
+      .trim()
+      .toLocaleLowerCase('es');
+
+    if (!texto) {
+      return this.productos();
+    }
+
+    return this.productos().filter(producto =>
+      producto.nombre
+        .toLocaleLowerCase('es')
+        .includes(texto)
+    );
+  });
+
+  actualizarBusqueda(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.busqueda.set(input.value);
+  }
+
+  limpiarBusqueda(): void {
+    this.busqueda.set('');
+  }
 
   ngOnInit(): void {
     this.cargarProductos();

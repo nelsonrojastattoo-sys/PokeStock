@@ -20,6 +20,42 @@
 
   @if (!cargando() && !error()) {
 
+    <div class="buscador-productos">
+
+      <label for="buscarProducto">
+        Buscar productos
+      </label>
+
+      <div class="campo-busqueda">
+
+        <input
+          id="buscarProducto"
+          type="search"
+          placeholder="Buscar por nombre, por ejemplo Charizard..."
+          [value]="busqueda()"
+          (input)="actualizarBusqueda($event)"
+          autocomplete="off"
+        >
+
+        @if (busqueda()) {
+          <button
+            type="button"
+            (click)="limpiarBusqueda()"
+          >
+            Limpiar
+          </button>
+        }
+
+      </div>
+
+      @if (busqueda().trim()) {
+        <p class="resultado-busqueda">
+          Productos encontrados: {{ productosFiltrados().length }}
+        </p>
+      }
+
+    </div>
+
     <div class="resumen-inventario">
 
       <h3>Resumen del inventario</h3>
@@ -34,7 +70,7 @@
 
     <div class="lista-productos">
 
-      @for (producto of productos(); track producto.id) {
+      @for (producto of productosFiltrados(); track producto.id) {
 
         <app-producto-tarjeta
           [producto]="producto"
@@ -45,7 +81,13 @@
 
       } @empty {
 
-        <p>No hay productos disponibles actualmente.</p>
+        @if (busqueda().trim()) {
+          <p>
+            No se encontraron productos que coincidan con tu búsqueda.
+          </p>
+        } @else {
+          <p>No hay productos disponibles actualmente.</p>
+        }
 
       }
 

@@ -9,6 +9,7 @@
   min-height: 70vh;
   margin: 0 auto;
   padding: 45px 30px;
+  box-sizing: border-box;
   background-color: #f5f7fb;
 }
 
@@ -71,6 +72,109 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ========================================
+   BUSCADOR DE PRODUCTOS
+======================================== */
+
+.buscador-productos {
+  max-width: 850px;
+  margin: 0 auto 35px;
+  padding: 25px 30px;
+
+  background-color: #ffffff;
+  border: 1px solid #e0e5ef;
+  border-radius: 14px;
+
+  box-shadow: 0 5px 18px rgba(38, 59, 99, 0.07);
+}
+
+.buscador-productos label {
+  display: block;
+  margin-bottom: 12px;
+
+  color: #263b63;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Contenedor del campo y boton */
+.campo-busqueda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Campo de busqueda */
+.campo-busqueda input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+
+  padding: 13px 16px;
+
+  background-color: #ffffff;
+  color: #263b63;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  font-size: 1rem;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.campo-busqueda input[type="search"]::placeholder {
+  color: #748094;
+}
+
+/* Campo seleccionado */
+.campo-busqueda input[type="search"]:focus {
+  outline: none;
+  border-color: #263b63;
+  box-shadow: 0 0 0 3px rgba(38, 59, 99, 0.12);
+}
+
+/* Boton limpiar */
+.campo-busqueda button {
+  min-height: 48px;
+  padding: 12px 22px;
+
+  background-color: #263b63;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.campo-busqueda button:hover {
+  background-color: #172a4b;
+}
+
+.campo-busqueda button:focus-visible {
+  outline: 3px solid #ef5350;
+  outline-offset: 3px;
+}
+
+/* Contador de resultados */
+.buscador-productos .resultado-busqueda {
+  margin: 15px 0 0;
+
+  color: #263b63;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 /* ========================================
@@ -157,6 +261,10 @@
     font-size: 1rem;
   }
 
+  .buscador-productos {
+    padding: 22px;
+  }
+
   .resumen-inventario {
     padding: 22px;
   }
@@ -182,6 +290,25 @@
   .catalogo > p {
     font-size: 0.95rem;
     margin-bottom: 25px;
+  }
+
+  .buscador-productos {
+    padding: 18px;
+    margin-bottom: 25px;
+  }
+
+  .campo-busqueda {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .campo-busqueda input[type="search"] {
+    width: 100%;
+  }
+
+  .campo-busqueda button {
+    width: 100%;
   }
 
   .resumen-inventario {
@@ -216,5 +343,10 @@
 @media (prefers-reduced-motion: reduce) {
   .notificacion-carrito {
     animation: none;
+  }
+
+  .campo-busqueda input,
+  .campo-busqueda button {
+    transition: none;
   }
 }
