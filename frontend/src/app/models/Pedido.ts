@@ -1,16 +1,26 @@
-import { Identificable } from "./Identificable";
+import { Identificable } from './Identificable';
+
 export type EstadoPedido =
-  | "Pendiente"
-  | "Confirmado"
-  | "Preparando"
-  | "Enviado"
-  | "Entregado"
-  | "Cancelado";
+  | 'Pendiente'
+  | 'Confirmado'
+  | 'Preparando'
+  | 'Enviado'
+  | 'Entregado'
+  | 'Cancelado';
+
+export interface DetallePedido {
+  productoId: string;
+  nombre: string;
+  precio: number;
+  cantidad: number;
+  subtotal: number;
+}
 
 export interface Pedido extends Identificable {
   readonly id: string;
   cliente: string;
-  productos: string[];
+  fecha: string;
+  productos: DetallePedido[];
   total: number;
   estado: EstadoPedido;
   observaciones?: string;

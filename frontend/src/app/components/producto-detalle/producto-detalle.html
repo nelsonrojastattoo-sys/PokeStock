@@ -2,6 +2,10 @@
 
   <h2>Detalle del producto</h2>
 
+  <a [routerLink]="rutaRegreso()">
+    {{ origenAdmin() ? '← Volver a administrar productos' : '← Volver al catálogo' }}
+  </a>
+
   @if (cargando()) {
     <p>Cargando información del producto...</p>
   }

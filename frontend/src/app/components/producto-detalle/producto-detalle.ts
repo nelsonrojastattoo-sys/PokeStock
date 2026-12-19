@@ -7,28 +7,35 @@ import {
   ChangeDetectorRef
 } from '@angular/core';
 
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductoService } from '../../services/producto';
 import { Producto } from '../../models/Producto';
 
 @Component({
   selector: 'app-producto-detalle',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './producto-detalle.html',
   styleUrl: './producto-detalle.css'
 })
 export class ProductoDetalle implements OnInit {
 
-  // Recibirá el ID desde la ruta de Angular
   id = input.required<string>();
 
   private productoService = inject(ProductoService);
+  private route = inject(ActivatedRoute);
   private cdr = inject(ChangeDetectorRef);
 
   producto = signal<Producto | null>(null);
   cargando = signal(false);
   error = signal('');
 
+  origenAdmin = signal(false);
+
   ngOnInit(): void {
+    const origen = this.route.snapshot.queryParamMap.get('origen');
+
+    this.origenAdmin.set(origen === 'admin');
+
     this.cargarProducto();
   }
 
@@ -50,5 +57,11 @@ export class ProductoDetalle implements OnInit {
         this.cdr.detectChanges();
       }
     });
+  }
+
+  rutaRegreso(): string {
+    return this.origenAdmin()
+      ? '/admin/productos'
+      : '/productos';
   }
 }

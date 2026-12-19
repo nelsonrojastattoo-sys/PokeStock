@@ -32,6 +32,13 @@ export class ProductoService {
     );
   }
 
+  actualizarStock(id: string, nuevoStock: number): Observable<ProductoModel> {
+    return this.http.patch<ProductoModel>(
+      `${this.apiUrl}/${id}`,
+      { stock: nuevoStock }
+    );
+  }
+
   eliminarProducto(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }

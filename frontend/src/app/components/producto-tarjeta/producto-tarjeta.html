@@ -33,16 +33,12 @@
       Ver detalle
     </a>
 
-    <a [routerLink]="['/productos/editar', producto().id]">
-      Editar
-    </a>
-
     <button
       type="button"
-      (click)="eliminar()"
-      [disabled]="eliminando()"
+      (click)="agregarAlCarrito()"
+      [disabled]="producto().stock <= 0"
     >
-      {{ eliminando() ? 'Procesando...' : 'Eliminar producto' }}
+      {{ producto().stock > 0 ? 'Agregar al carrito' : 'Agotado' }}
     </button>
 
   </div>

@@ -3,6 +3,7 @@ import {
   computed,
   inject,
   OnInit,
+  OnDestroy,
   signal
 } from '@angular/core';
 
@@ -16,7 +17,7 @@ import { ProductoTarjeta } from '../producto-tarjeta/producto-tarjeta';
   templateUrl: './productos.html',
   styleUrl: './productos.css'
 })
-export class Productos implements OnInit {
+export class Productos implements OnInit, OnDestroy {
 
   private productoService = inject(ProductoService);
 
@@ -25,7 +26,10 @@ export class Productos implements OnInit {
   eliminando = signal(false);
   error = signal('');
 
-  // Indicadores calculados automáticamente
+  notificacion = signal('');
+
+  private temporizador: ReturnType<typeof setTimeout> | null = null;
+
   totalProductos = computed(() => this.productos().length);
 
   productosStockBajo = computed(() =>
@@ -42,6 +46,26 @@ export class Productos implements OnInit {
 
   ngOnInit(): void {
     this.cargarProductos();
+  }
+
+  ngOnDestroy(): void {
+    if (this.temporizador !== null) {
+      clearTimeout(this.temporizador);
+    }
+  }
+
+  mostrarNotificacion(mensaje: string): void {
+
+    if (this.temporizador !== null) {
+      clearTimeout(this.temporizador);
+    }
+
+    this.notificacion.set(mensaje);
+
+    this.temporizador = setTimeout(() => {
+      this.notificacion.set('');
+      this.temporizador = null;
+    }, 3000);
   }
 
   cargarProductos(): void {

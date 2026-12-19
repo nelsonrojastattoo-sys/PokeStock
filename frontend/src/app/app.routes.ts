@@ -1,11 +1,10 @@
 import { Routes } from '@angular/router';
-import { InicioComponent } from './components/inicio/inicio';
 
 export const routes: Routes = [
   {
     path: '',
-    component: InicioComponent,
-    title: 'Inicio - PokeStock'
+    redirectTo: 'productos',
+    pathMatch: 'full'
   },
   {
     path: 'productos',
@@ -13,6 +12,27 @@ export const routes: Routes = [
       import('./components/productos/productos')
         .then(m => m.Productos),
     title: 'Productos - PokeStock'
+  },
+  {
+    path: 'carrito',
+    loadComponent: () =>
+      import('./components/carrito/carrito')
+        .then(m => m.Carrito),
+    title: 'Carrito - PokeStock'
+  },
+  {
+    path: 'admin',
+    loadComponent: () =>
+      import('./components/admin/admin')
+        .then(m => m.Admin),
+    title: 'Administración - PokeStock'
+  },
+  {
+    path: 'admin/productos',
+    loadComponent: () =>
+      import('./components/admin-productos/admin-productos')
+        .then(m => m.AdminProductos),
+    title: 'Gestión de productos - PokeStock'
   },
   {
     path: 'productos/nuevo',

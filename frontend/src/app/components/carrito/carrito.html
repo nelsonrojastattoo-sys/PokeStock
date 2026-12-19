@@ -1,0 +1,100 @@
+<section class="carrito">
+
+  <h2>Mi carrito de compras</h2>
+
+  @if (mensaje()) {
+    <p role="status">{{ mensaje() }}</p>
+  }
+
+  @if (items().length === 0) {
+
+    <div class="carrito-vacio">
+      <p>Tu carrito está vacío.</p>
+      <p>Explora nuestro catálogo y agrega tus productos favoritos.</p>
+    </div>
+
+  } @else {
+
+    <h3>Productos seleccionados</h3>
+
+    @for (item of items(); track item.producto.id) {
+
+      <article class="producto-carrito">
+
+        <h4>{{ item.producto.nombre }}</h4>
+
+        <p>Precio: ₡{{ item.producto.precio }}</p>
+
+        <p>Stock disponible: {{ item.producto.stock }}</p>
+
+        <label>
+          Cantidad:
+          <input
+            type="number"
+            min="1"
+            [max]="item.producto.stock"
+            [value]="item.cantidad"
+            (change)="cambiarCantidad($event, item.producto.id)"
+            [disabled]="procesando()"
+          >
+        </label>
+
+        <p>
+          Subtotal: ₡{{ item.producto.precio * item.cantidad }}
+        </p>
+
+        <button
+          type="button"
+          (click)="eliminarProducto(item.producto.id)"
+          [disabled]="procesando()"
+        >
+          Eliminar
+        </button>
+
+      </article>
+
+    }
+
+    <div class="resumen-carrito">
+
+      <h3>Resumen de compra</h3>
+
+      <p>Artículos: {{ cantidadTotal() }}</p>
+
+      <p><strong>Total: ₡{{ totalCompra() }}</strong></p>
+
+      <button
+        type="button"
+        (click)="vaciarCarrito()"
+        [disabled]="procesando()"
+      >
+        Vaciar carrito
+      </button>
+
+      <h3>Finalizar compra</h3>
+
+      <label for="nombreCliente">Nombre del cliente:</label>
+
+      <input
+        id="nombreCliente"
+        type="text"
+        #campoNombre
+        [value]="nombreCliente"
+        (input)="nombreCliente = campoNombre.value"
+        [disabled]="procesando()"
+        placeholder="Ingrese su nombre"
+      >
+
+      <button
+        type="button"
+        (click)="finalizarCompra()"
+        [disabled]="procesando()"
+      >
+        {{ procesando() ? 'Registrando pedido...' : 'Confirmar pedido' }}
+      </button>
+
+    </div>
+
+  }
+
+</section>

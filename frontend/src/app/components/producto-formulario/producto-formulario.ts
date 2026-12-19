@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { ProductoService } from '../../services/producto';
 import {
@@ -18,7 +18,7 @@ import {
 
 @Component({
   selector: 'app-producto-formulario',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './producto-formulario.html',
   styleUrl: './producto-formulario.css'
 })
@@ -114,7 +114,7 @@ export class ProductoFormulario implements OnInit {
       this.productoService.actualizarProducto(this.producto).subscribe({
         next: () => {
           this.guardando.set(false);
-          this.router.navigate(['/productos']);
+          this.router.navigate(['/admin/productos']);
         },
         error: () => {
           this.guardando.set(false);
@@ -133,7 +133,7 @@ export class ProductoFormulario implements OnInit {
       this.productoService.crearProducto(nuevoProducto).subscribe({
         next: () => {
           this.guardando.set(false);
-          this.router.navigate(['/productos']);
+          this.router.navigate(['/admin/productos']);
         },
         error: () => {
           this.guardando.set(false);

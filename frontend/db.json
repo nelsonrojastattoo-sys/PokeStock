@@ -5,7 +5,7 @@
       "nombre": "Charizard ex",
       "descripcion": "Carta Pokémon TCG Charizard ex",
       "precio": 15000,
-      "stock": 12,
+      "stock": 11,
       "rareza": "UltraRara",
       "tipoProducto": "Carta",
       "categoriaId": "CAT001"
@@ -24,7 +24,7 @@
       "id": "PROD003",
       "nombre": "Booster Pokémon TCG",
       "descripcion": "Sobre de cartas Pokémon TCG",
-      "precio": 2500,
+      "precio": 2600,
       "stock": 20,
       "rareza": "Comun",
       "tipoProducto": "Sobre",
@@ -50,5 +50,40 @@
       "tipoProducto": "BoosterBox",
       "categoriaId": "CAT004"
     }
-  ]
+  ],
+  "pedidos": [
+    {
+      "id": "uX3sfePuzLI",
+      "cliente": "Nelson",
+      "fecha": "2026-12-19T18:40:40.696Z",
+      "productos": [
+        {
+          "productoId": "PROD001",
+          "nombre": "Charizard ex",
+          "precio": 15000,
+          "cantidad": 1,
+          "subtotal": 15000
+        }
+      ],
+      "total": 15000,
+      "estado": "Pendiente"
+    },
+    {
+      "id": "Dytik9-H56w",
+      "cliente": "Nelson",
+      "fecha": "2026-12-19T18:57:38.407Z",
+      "productos": [
+        {
+          "productoId": "PROD001",
+          "nombre": "Charizard ex",
+          "precio": 15000,
+          "cantidad": 1,
+          "subtotal": 15000
+        }
+      ],
+      "total": 15000,
+      "estado": "Pendiente"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
