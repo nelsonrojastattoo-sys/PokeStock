@@ -10,11 +10,15 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { ProductoService } from '../../services/producto';
+import { CategoriaService } from '../../services/categoria';
+
 import {
   Producto,
   Rareza,
   TipoProducto
 } from '../../models/Producto';
+
+import { Categoria } from '../../models/Categoria';
 
 @Component({
   selector: 'app-producto-formulario',
@@ -25,14 +29,21 @@ import {
 export class ProductoFormulario implements OnInit {
 
   private productoService = inject(ProductoService);
+  private categoriaService = inject(CategoriaService);
+
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private cdr = inject(ChangeDetectorRef);
 
   guardando = signal(false);
   cargando = signal(false);
+  cargandoCategorias = signal(true);
+
   error = signal('');
+  errorCategorias = signal('');
   modoEdicion = signal(false);
+
+  categorias = signal<Categoria[]>([]);
 
   producto: Producto = {
     id: '',
@@ -62,6 +73,9 @@ export class ProductoFormulario implements OnInit {
   ];
 
   ngOnInit(): void {
+
+    this.cargarCategorias();
+
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
@@ -70,18 +84,58 @@ export class ProductoFormulario implements OnInit {
     }
   }
 
+  cargarCategorias(): void {
+
+    this.cargandoCategorias.set(true);
+    this.errorCategorias.set('');
+
+    this.categoriaService.obtenerCategorias().subscribe({
+      next: datos => {
+
+        this.categorias.set(datos);
+
+        if (
+          !this.modoEdicion() &&
+          datos.length > 0 &&
+          !datos.some(
+            categoria => categoria.id === this.producto.categoriaId
+          )
+        ) {
+          this.producto.categoriaId = datos[0].id;
+        }
+
+        this.cargandoCategorias.set(false);
+        this.cdr.detectChanges();
+      },
+      error: () => {
+
+        this.errorCategorias.set(
+          'No se pudieron cargar las categorías.'
+        );
+
+        this.cargandoCategorias.set(false);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   cargarProducto(id: string): void {
+
     this.cargando.set(true);
     this.error.set('');
 
     this.productoService.obtenerProducto(id).subscribe({
-      next: (producto) => {
+      next: producto => {
+
         this.producto = producto;
+
         this.cargando.set(false);
         this.cdr.detectChanges();
       },
       error: () => {
+
         this.error.set('No se pudo cargar el producto.');
+
         this.cargando.set(false);
         this.cdr.detectChanges();
       }
@@ -90,7 +144,11 @@ export class ProductoFormulario implements OnInit {
 
   guardarProducto(): void {
 
-    if (this.cargando() || this.guardando()) {
+    if (
+      this.cargando() ||
+      this.guardando() ||
+      this.cargandoCategorias()
+    ) {
       return;
     }
 
@@ -107,6 +165,17 @@ export class ProductoFormulario implements OnInit {
       return;
     }
 
+    if (
+      !this.categorias().some(
+        categoria => categoria.id === this.producto.categoriaId
+      )
+    ) {
+      this.error.set(
+        'Seleccione una categoría válida.'
+      );
+      return;
+    }
+
     this.guardando.set(true);
     this.error.set('');
 
@@ -114,10 +183,12 @@ export class ProductoFormulario implements OnInit {
 
       this.productoService.actualizarProducto(this.producto).subscribe({
         next: () => {
+
           this.guardando.set(false);
           this.router.navigate(['/admin/productos']);
         },
         error: () => {
+
           this.guardando.set(false);
           this.error.set('No se pudo actualizar el producto.');
           this.cdr.detectChanges();
@@ -133,16 +204,17 @@ export class ProductoFormulario implements OnInit {
 
       this.productoService.crearProducto(nuevoProducto).subscribe({
         next: () => {
+
           this.guardando.set(false);
           this.router.navigate(['/admin/productos']);
         },
         error: () => {
+
           this.guardando.set(false);
           this.error.set('No se pudo registrar el producto.');
           this.cdr.detectChanges();
         }
       });
-
     }
   }
 }

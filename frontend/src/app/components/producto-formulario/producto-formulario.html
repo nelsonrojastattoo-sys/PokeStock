@@ -23,8 +23,6 @@
 
     <div class="contenido-formulario">
 
-      <!-- VISTA PREVIA DE LA IMAGEN -->
-
       <aside class="vista-previa">
 
         <h3>Vista previa del producto</h3>
@@ -69,8 +67,6 @@
         </div>
 
       </aside>
-
-      <!-- FORMULARIO DEL PRODUCTO -->
 
       <form (ngSubmit)="guardarProducto()" #formulario="ngForm">
 
@@ -179,12 +175,30 @@
             id="categoria"
             name="categoria"
             [(ngModel)]="producto.categoriaId"
+            [disabled]="cargandoCategorias() || categorias().length === 0"
+            required
           >
-            <option value="CAT001">Cartas individuales</option>
-            <option value="CAT002">Booster Pack</option>
-            <option value="CAT003">Elite Trainer Box</option>
-            <option value="CAT004">Promo Packs</option>
+
+            @for (categoria of categorias(); track categoria.id) {
+
+              <option [ngValue]="categoria.id">
+                {{ categoria.nombre }}
+              </option>
+
+            }
+
           </select>
+
+          @if (cargandoCategorias()) {
+            <small>Cargando categorías...</small>
+          }
+
+          @if (errorCategorias()) {
+            <p class="mensaje-error">
+              {{ errorCategorias() }}
+            </p>
+          }
+
         </div>
 
         @if (error()) {
@@ -193,7 +207,12 @@
 
         <button
           type="submit"
-          [disabled]="formulario.invalid || guardando()"
+          [disabled]="
+            formulario.invalid ||
+            guardando() ||
+            cargandoCategorias() ||
+            categorias().length === 0
+          "
         >
           {{
             guardando()

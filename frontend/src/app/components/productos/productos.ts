@@ -30,17 +30,12 @@ export class Productos implements OnInit, OnDestroy {
   categorias = signal<Categoria[]>([]);
 
   cargando = signal(false);
-  eliminando = signal(false);
   error = signal('');
-
   errorCategorias = signal('');
 
   notificacion = signal('');
 
-  // Buscador por nombre
   busqueda = signal('');
-
-  // Categoria seleccionada
   categoriaSeleccionada = signal('');
 
   private temporizador: ReturnType<typeof setTimeout> | null = null;
@@ -59,7 +54,6 @@ export class Productos implements OnInit, OnDestroy {
     ).length
   );
 
-  // Filtrar por nombre y categoria simultaneamente
   productosFiltrados = computed(() => {
 
     const texto = this.busqueda()
@@ -131,7 +125,7 @@ export class Productos implements OnInit, OnDestroy {
     this.error.set('');
 
     this.productoService.obtenerProductos().subscribe({
-      next: (datos) => {
+      next: datos => {
         this.productos.set(datos);
         this.cargando.set(false);
       },
@@ -149,50 +143,13 @@ export class Productos implements OnInit, OnDestroy {
     this.errorCategorias.set('');
 
     this.categoriaService.obtenerCategorias().subscribe({
-      next: (datos) => {
+      next: datos => {
         this.categorias.set(datos);
       },
       error: () => {
         this.errorCategorias.set(
           'No se pudieron cargar las categorías.'
         );
-      }
-    });
-  }
-
-  eliminarProducto(producto: Producto): void {
-
-    if (this.eliminando()) {
-      return;
-    }
-
-    const confirmar = window.confirm(
-      `¿Está seguro de eliminar el producto ${producto.nombre}?`
-    );
-
-    if (!confirmar) {
-      return;
-    }
-
-    this.eliminando.set(true);
-    this.error.set('');
-
-    this.productoService.eliminarProducto(producto.id).subscribe({
-      next: () => {
-
-        this.productos.update(lista =>
-          lista.filter(item => item.id !== producto.id)
-        );
-
-        this.eliminando.set(false);
-      },
-      error: () => {
-
-        this.error.set(
-          'No se pudo eliminar el producto. Verifique que json-server esté funcionando.'
-        );
-
-        this.eliminando.set(false);
       }
     });
   }
