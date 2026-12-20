@@ -13,9 +13,9 @@
 .catalogo h2 {
   color: #263b63;
   text-align: center;
-  font-size: 1.7rem;
+  font-size: 1.625rem;
   font-weight: 800;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .catalogo > p {
@@ -23,8 +23,8 @@
   margin: 0 auto 16px;
   color: #606b7d;
   text-align: center;
-  font-size: .9rem;
-  line-height: 1.35;
+  font-size: .9375rem;
+  line-height: 1.5;
 }
 
 /* NOTIFICACIONES */
@@ -41,7 +41,7 @@
   border: 1px solid #a5d6a7;
   border-left: 5px solid #43a047;
   border-radius: 8px;
-  font-size: .88rem;
+  font-size: .875rem;
   font-weight: 600;
   text-align: center;
   box-shadow: 0 4px 12px #0000001a;
@@ -79,7 +79,7 @@
   display: block;
   margin: 0 0 6px;
   color: #263b63;
-  font-size: .9rem;
+  font-size: .875rem;
   font-weight: 700;
 }
 
@@ -94,13 +94,13 @@
   min-width: 0;
   width: 100%;
   min-height: 38px;
-  box-sizing: border-box;
   padding: 8px 12px;
+  box-sizing: border-box;
   background: #fff;
   color: #263b63;
   border: 1px solid #cbd5e1;
   border-radius: 7px;
-  font-size: .9rem;
+  font-size: .9375rem;
 }
 
 .campo-busqueda input::placeholder {
@@ -120,7 +120,7 @@
   color: #fff;
   border: 0;
   border-radius: 7px;
-  font-size: .85rem;
+  font-size: .875rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -153,7 +153,7 @@
   color: #263b63;
   border: 1px solid #cbd5e1;
   border-radius: 20px;
-  font-size: .8rem;
+  font-size: .875rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -173,7 +173,7 @@
 .buscador-productos .resultado-busqueda {
   margin: 10px 0 0;
   color: #263b63;
-  font-size: .85rem;
+  font-size: .8125rem;
   font-weight: 600;
 }
 
@@ -236,11 +236,10 @@
   }
 
   .catalogo h2 {
-    font-size: 1.35rem;
+    font-size: 1.375rem;
   }
 
   .catalogo > p {
-    font-size: .85rem;
     margin-bottom: 12px;
   }
 
@@ -254,21 +253,17 @@
   }
 
   .campo-busqueda input[type="search"] {
-    min-width: 0;
     padding: 8px;
-    font-size: .85rem;
   }
 
   .campo-busqueda button {
     flex-shrink: 0;
     padding: 8px 10px;
-    font-size: .8rem;
   }
 
   .boton-categoria {
     flex: 1 1 auto;
     padding: 7px 9px;
-    font-size: .78rem;
   }
 
   .lista-productos {
@@ -282,11 +277,5 @@
 @media (prefers-reduced-motion: reduce) {
   .notificacion-carrito {
     animation: none;
-  }
-
-  .campo-busqueda input,
-  .campo-busqueda button,
-  .boton-categoria {
-    transition: none;
   }
 }

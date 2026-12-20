@@ -1,6 +1,4 @@
-/* ========================================
-   POKESTOCK - TARJETA DE PRODUCTO
-======================================== */
+/* POKESTOCK - TARJETA DE PRODUCTO */
 
 :host {
   display: block;
@@ -8,87 +6,57 @@
   min-width: 0;
 }
 
-/* ========================================
-   CONTENEDOR DEL PRODUCTO
-======================================== */
-
 .producto {
   display: flex;
   flex-direction: column;
-
   height: 100%;
   min-width: 0;
-  box-sizing: border-box;
-
   padding: 14px;
-
-  background-color: #ffffff;
+  box-sizing: border-box;
+  background: #fff;
   border: 1px solid #e0e5ef;
   border-radius: 12px;
-
-  box-shadow: 0 3px 12px rgba(38, 59, 99, 0.07);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  box-shadow: 0 3px 12px #263b6312;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .producto:hover {
   transform: translateY(-3px);
-  border-color: #c5d1e5;
-  box-shadow: 0 7px 18px rgba(38, 59, 99, 0.12);
+  box-shadow: 0 7px 18px #263b631f;
 }
 
-/* ========================================
-   IMAGEN DEL PRODUCTO
-======================================== */
+/* IMAGEN */
 
 .imagen-producto {
   display: block;
-
   width: 100%;
   height: 145px;
-  max-height: 145px;
-
   object-fit: contain;
   object-position: center;
-
-  box-sizing: border-box;
-
   padding: 8px;
   margin: 0 0 10px;
-
-  background-color: #f5f7fb;
-
+  box-sizing: border-box;
+  background: #f5f7fb;
   border: 1px solid #edf0f5;
   border-radius: 8px;
 }
 
-/* ========================================
-   INFORMACION DEL PRODUCTO
-======================================== */
+/* INFORMACION */
 
 .producto h3 {
   color: #263b63;
-
-  font-size: 1.08rem;
-  font-weight: 800;
-  line-height: 1.25;
-
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
   margin: 0 0 8px;
-
   overflow-wrap: anywhere;
 }
 
 .producto p {
   color: #414b5d;
-
-  font-size: 0.85rem;
-  line-height: 1.25;
-
-  margin: 3px 0;
-
+  font-size: .9375rem;
+  line-height: 1.4;
+  margin: 4px 0;
   overflow-wrap: anywhere;
 }
 
@@ -97,47 +65,38 @@
   font-weight: 700;
 }
 
-/* ========================================
-   ESTADO DEL INVENTARIO
-======================================== */
+/* INVENTARIO */
 
 .estado-stock {
   display: inline-block;
-
   padding: 4px 8px;
-
   border-radius: 6px;
-
-  font-size: 0.78rem;
+  font-size: .8125rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 
 .estado-disponible {
-  background-color: #e8f5e9;
+  background: #e8f5e9;
   color: #256029;
 }
 
 .estado-bajo {
-  background-color: #fff3cd;
+  background: #fff3cd;
   color: #805500;
 }
 
 .estado-agotado {
-  background-color: #ffebee;
+  background: #ffebee;
   color: #b71c1c;
 }
 
-/* ========================================
-   ACCIONES DEL PRODUCTO
-======================================== */
+/* ACCIONES */
 
 .acciones-producto {
   display: flex;
   flex-wrap: wrap;
-
   gap: 8px;
-
   margin-top: auto;
   padding-top: 12px;
 }
@@ -145,65 +104,47 @@
 .acciones-producto a,
 .acciones-producto button {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   flex: 1 1 auto;
-
   min-height: 36px;
-
   padding: 8px 10px;
-
   border: none;
   border-radius: 7px;
-
-  font-size: 0.82rem;
+  font-size: .875rem;
   font-weight: 600;
-  line-height: 1.2;
-
+  line-height: 1.3;
   text-align: center;
   text-decoration: none;
-
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
+  transition: background-color .2s ease;
 }
 
-/* Ver detalles */
-
 .acciones-producto a {
-  background-color: #263b63;
-  color: #ffffff;
+  background: #263b63;
+  color: #fff;
 }
 
 .acciones-producto a:hover {
-  background-color: #182744;
+  background: #182744;
 }
 
-/* Agregar al carrito */
-
 .acciones-producto button {
-  background-color: #ef5350;
-  color: #ffffff;
-
+  background: #ef5350;
+  color: #fff;
   cursor: pointer;
 }
 
 .acciones-producto button:hover:not(:disabled) {
-  background-color: #c62828;
+  background: #c62828;
 }
 
 .acciones-producto button:disabled {
-  background-color: #aab2c0;
-  color: #ffffff;
-
+  background: #aab2c0;
+  color: #fff;
   cursor: not-allowed;
 }
 
-/* ========================================
-   ACCESIBILIDAD
-======================================== */
+/* ACCESIBILIDAD */
 
 .acciones-producto a:focus-visible,
 .acciones-producto button:focus-visible {
@@ -211,56 +152,24 @@
   outline-offset: 3px;
 }
 
-/* ========================================
-   TABLETAS
-======================================== */
+/* TABLETAS */
 
 @media (max-width: 900px) {
-
   .producto {
     padding: 12px;
   }
 
   .imagen-producto {
     height: 130px;
-    max-height: 130px;
   }
-
-  .producto h3 {
-    font-size: 1rem;
-  }
-
-  .producto p {
-    font-size: 0.83rem;
-  }
-
 }
 
-/* ========================================
-   CELULARES
-======================================== */
+/* CELULARES */
 
 @media (max-width: 600px) {
-
-  .producto {
-    padding: 12px;
-  }
-
   .imagen-producto {
     height: 125px;
-    max-height: 125px;
     margin-bottom: 8px;
-  }
-
-  .producto h3 {
-    font-size: 1rem;
-    margin-bottom: 6px;
-  }
-
-  .producto p {
-    font-size: 0.82rem;
-    line-height: 1.25;
-    margin: 3px 0;
   }
 
   .acciones-producto {
@@ -273,19 +182,13 @@
   .acciones-producto button {
     width: 100%;
     flex: none;
-
-    min-height: 36px;
     box-sizing: border-box;
   }
-
 }
 
-/* ========================================
-   MOVIMIENTO REDUCIDO
-======================================== */
+/* MOVIMIENTO REDUCIDO */
 
 @media (prefers-reduced-motion: reduce) {
-
   .producto,
   .acciones-producto a,
   .acciones-producto button {
@@ -295,5 +198,4 @@
   .producto:hover {
     transform: none;
   }
-
 }

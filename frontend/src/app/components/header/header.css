@@ -5,7 +5,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  padding: 8px 24px;
+  padding: 6px 24px;
   background: linear-gradient(135deg, #263b63, #344f80);
   border-bottom: 4px solid #ef5350;
   box-shadow: 0 4px 12px #0002;
@@ -18,16 +18,15 @@
   align-items: center;
   margin: 0;
   padding: 0;
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 .imagen-logo {
   display: block;
-  width: 550px;
-  max-width: 100%;
-  height: 62px;
-  object-fit: contain;
-  object-position: left center;
+  width: 350px;
+  height: 70px;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* NAVEGACION */
@@ -47,10 +46,10 @@
   padding: 10px 16px;
   border-radius: 8px;
   color: white;
-  font-size: .95rem;
+  font-size: .9375rem;
   font-weight: 600;
+  line-height: 1.4;
   text-decoration: none;
-  transition: background-color .2s ease;
 }
 
 .menu-navegacion a:hover {
@@ -71,14 +70,13 @@
 @media (max-width: 900px) {
   .encabezado {
     flex-direction: column;
-    padding: 10px 16px;
+    padding: 8px 16px;
     gap: 8px;
   }
 
   .imagen-logo {
     width: 320px;
-    height: 60px;
-    object-position: center;
+    height: 65px;
   }
 }
 
@@ -91,7 +89,7 @@
 
   .imagen-logo {
     width: 280px;
-    height: 55px;
+    height: 60px;
   }
 
   .menu-navegacion {
@@ -101,12 +99,5 @@
 
   .menu-navegacion a {
     padding: 9px;
-    font-size: .85rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-navegacion a {
-    transition: none;
   }
 }

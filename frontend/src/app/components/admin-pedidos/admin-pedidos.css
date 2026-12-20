@@ -1,3 +1,5 @@
+/* POKESTOCK - ADMINISTRACION DE PEDIDOS */
+
 :host {
   display: block;
   min-height: 70vh;
@@ -13,7 +15,8 @@
 
 .admin-pedidos h2 {
   color: #263b63;
-  font-size: 1.7rem;
+  font-size: 1.625rem;
+  font-weight: 800;
   text-align: center;
   margin: 0 0 6px;
 }
@@ -21,7 +24,8 @@
 .admin-pedidos > p {
   color: #606b7d;
   text-align: center;
-  font-size: .9rem;
+  font-size: .9375rem;
+  line-height: 1.4;
   margin-bottom: 16px;
 }
 
@@ -41,6 +45,7 @@
   color: #263b63;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
+  font-size: .875rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -71,7 +76,8 @@
 
 .pedido h3 {
   color: #263b63;
-  font-size: 1.08rem;
+  font-size: 1.125rem;
+  font-weight: 700;
   margin: 0 0 10px;
   padding-bottom: 8px;
   border-bottom: 1px solid #e0e5ef;
@@ -79,7 +85,8 @@
 
 .pedido h4 {
   color: #263b63;
-  font-size: .95rem;
+  font-size: 1rem;
+  font-weight: 700;
   margin: 12px 0 8px;
   padding-top: 10px;
   border-top: 1px solid #e0e5ef;
@@ -87,7 +94,7 @@
 
 .pedido p {
   color: #414b5d;
-  font-size: .85rem;
+  font-size: .9375rem;
   line-height: 1.4;
   margin: 5px 0;
   overflow-wrap: anywhere;
@@ -95,12 +102,13 @@
 
 .pedido strong {
   color: #263b63;
+  font-weight: 700;
 }
 
 /* ESTADOS DEL PEDIDO */
 
 .pedido p.estado-pedido {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 800;
   padding: 10px 12px;
   margin: 14px 0;
@@ -143,7 +151,7 @@
   background: #128c4a;
   color: white;
   border-radius: 7px;
-  font-size: .85rem;
+  font-size: .875rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -159,7 +167,7 @@
   padding: 10px;
   background: #f5f7fb;
   border-radius: 7px;
-  font-size: .95rem;
+  font-size: .9375rem;
   font-weight: 700;
 }
 
@@ -174,7 +182,7 @@
   color: white;
   border: none;
   border-radius: 7px;
-  font-size: .85rem;
+  font-size: .875rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -196,6 +204,7 @@
   color: #b71c1c;
   border: 1px solid #ef9a9a;
   border-radius: 8px;
+  font-size: .9375rem;
   text-align: center;
 }
 
@@ -215,7 +224,7 @@
   }
 
   .admin-pedidos h2 {
-    font-size: 1.35rem;
+    font-size: 1.4rem;
   }
 
   .lista-pedidos {
@@ -227,12 +236,11 @@
   }
 
   .pedido p.estado-pedido {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
   }
 
   .filtros-pedidos button {
     flex: 1 1 auto;
     padding: 8px;
-    font-size: .8rem;
   }
 }

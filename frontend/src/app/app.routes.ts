@@ -11,62 +11,62 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/productos/productos')
         .then(m => m.Productos),
-    title: 'Productos - PokeStock'
+    title: 'Productos - PokéStock'
   },
   {
     path: 'carrito',
     loadComponent: () =>
       import('./components/carrito/carrito')
         .then(m => m.Carrito),
-    title: 'Carrito - PokeStock'
+    title: 'Carrito - PokéStock'
   },
   {
     path: 'admin',
     loadComponent: () =>
       import('./components/admin/admin')
         .then(m => m.Admin),
-    title: 'Administración - PokeStock'
+    title: 'Administración - PokéStock'
   },
   {
     path: 'admin/productos',
     loadComponent: () =>
       import('./components/admin-productos/admin-productos')
         .then(m => m.AdminProductos),
-    title: 'Gestión de productos - PokeStock'
+    title: 'Gestión de productos - PokéStock'
   },
   {
     path: 'admin/pedidos',
     loadComponent: () =>
       import('./components/admin-pedidos/admin-pedidos')
         .then(m => m.AdminPedidos),
-    title: 'Gestión de pedidos - PokeStock'
+    title: 'Gestión de pedidos - PokéStock'
   },
   {
     path: 'productos/nuevo',
     loadComponent: () =>
       import('./components/producto-formulario/producto-formulario')
         .then(m => m.ProductoFormulario),
-    title: 'Registrar producto - PokeStock'
+    title: 'Registrar producto - PokéStock'
   },
   {
     path: 'productos/editar/:id',
     loadComponent: () =>
       import('./components/producto-formulario/producto-formulario')
         .then(m => m.ProductoFormulario),
-    title: 'Editar producto - PokeStock'
+    title: 'Editar producto - PokéStock'
   },
   {
     path: 'productos/:id',
     loadComponent: () =>
       import('./components/producto-detalle/producto-detalle')
         .then(m => m.ProductoDetalle),
-    title: 'Detalle del producto - PokeStock'
+    title: 'Detalle del producto - PokéStock'
   },
   {
     path: '**',
     loadComponent: () =>
       import('./components/pagina-no-encontrada/pagina-no-encontrada')
         .then(m => m.PaginaNoEncontrada),
-    title: 'Página no encontrada - PokeStock'
+    title: 'Página no encontrada - PokéStock'
   }
 ];

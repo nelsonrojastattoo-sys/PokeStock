@@ -1,3 +1,5 @@
+/* POKESTOCK - FORMULARIO DE PRODUCTOS */
+
 :host {
   display: block;
   min-height: 70vh;
@@ -19,13 +21,15 @@
 
 .formulario-producto h2 {
   color: #263b63;
-  font-size: 1.6rem;
+  font-size: 1.625rem;
+  font-weight: 800;
   margin: 0 0 8px;
 }
 
 .formulario-producto > p {
   color: #606b7d;
-  font-size: .9rem;
+  font-size: .9375rem;
+  line-height: 1.4;
   margin-bottom: 14px;
 }
 
@@ -37,6 +41,7 @@
   color: #263b63;
   border-radius: 8px;
   text-decoration: none;
+  font-size: .875rem;
   font-weight: 600;
 }
 
@@ -66,7 +71,8 @@
 
 .vista-previa h3 {
   color: #263b63;
-  font-size: 1.1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
   text-align: center;
   margin: 0 0 16px;
 }
@@ -95,6 +101,7 @@
   padding: 15px;
   color: #748094;
   text-align: center;
+  font-size: .9375rem;
 }
 
 .sin-imagen small {
@@ -109,13 +116,16 @@
 
 .informacion-previa h4 {
   color: #263b63;
+  font-size: 1.125rem;
+  font-weight: 700;
   margin: 0 0 10px;
   overflow-wrap: anywhere;
 }
 
 .informacion-previa p {
   color: #414b5d;
-  font-size: .9rem;
+  font-size: .9375rem;
+  line-height: 1.4;
   margin: 6px 0;
 }
 
@@ -137,7 +147,7 @@
 
 .formulario-producto label {
   color: #263b63;
-  font-size: .85rem;
+  font-size: .9375rem;
   font-weight: 700;
 }
 
@@ -154,7 +164,7 @@
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   font: inherit;
-  font-size: .9rem;
+  font-size: .9375rem;
 }
 
 .formulario-producto textarea {
@@ -164,7 +174,7 @@
 
 .formulario-producto small {
   color: #606b7d;
-  font-size: .75rem;
+  font-size: .8125rem;
   line-height: 1.4;
 }
 
@@ -189,6 +199,7 @@
   background: #ffebee;
   color: #b71c1c;
   border-radius: 8px;
+  font-size: .9375rem;
 }
 
 /* BOTON GUARDAR */
@@ -202,6 +213,7 @@
   color: white;
   border: none;
   border-radius: 8px;
+  font-size: .875rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -244,7 +256,7 @@
   }
 
   .formulario-producto h2 {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
   }
 
   .formulario-producto form {

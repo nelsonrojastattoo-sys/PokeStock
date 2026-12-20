@@ -16,7 +16,7 @@ footer,
 footer p,
 .pie-pagina p {
   margin: 6px 0;
-  font-size: 0.9rem;
+  font-size: .9375rem;
   line-height: 1.6;
 }
 
@@ -32,14 +32,11 @@ footer a:hover,
   color: #ffb4b2;
 }
 
+/* CELULARES */
+
 @media (max-width: 600px) {
   footer,
   .pie-pagina {
     padding: 20px 14px;
-  }
-
-  footer p,
-  .pie-pagina p {
-    font-size: 0.85rem;
   }
 }

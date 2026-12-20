@@ -1,3 +1,5 @@
+/* POKESTOCK - DETALLE DEL PRODUCTO */
+
 :host {
   display: block;
   min-height: 70vh;
@@ -13,6 +15,8 @@
 .detalle-producto h2 {
   color: #263b63;
   text-align: center;
+  font-size: 1.625rem;
+  font-weight: 800;
   margin-bottom: 15px;
 }
 
@@ -24,6 +28,7 @@
   color: #263b63;
   border-radius: 8px;
   text-decoration: none;
+  font-size: .875rem;
   font-weight: 600;
 }
 
@@ -79,6 +84,7 @@
 .sin-imagen-detalle {
   color: #748094;
   text-align: center;
+  font-size: .9375rem;
 }
 
 /* INFORMACION A LA DERECHA */
@@ -92,6 +98,7 @@
 .informacion-producto h3 {
   color: #263b63;
   font-size: 1.5rem;
+  font-weight: 700;
   margin-bottom: 15px;
   padding-bottom: 12px;
   border-bottom: 1px solid #e0e5ef;
@@ -99,6 +106,7 @@
 
 .informacion-producto p {
   color: #414b5d;
+  font-size: .9375rem;
   line-height: 1.5;
   margin: 10px 0;
   overflow-wrap: anywhere;
@@ -106,6 +114,7 @@
 
 .informacion-producto strong {
   color: #263b63;
+  font-weight: 700;
 }
 
 /* MENSAJES */
@@ -115,10 +124,12 @@
   background: #ffebee;
   color: #b71c1c;
   border-radius: 8px;
+  font-size: .9375rem;
 }
 
 .detalle-producto > p {
   text-align: center;
+  font-size: .9375rem;
 }
 
 /* CELULARES */
@@ -126,6 +137,10 @@
 @media (max-width: 600px) {
   :host {
     padding: 12px;
+  }
+
+  .detalle-producto h2 {
+    font-size: 1.4rem;
   }
 
   .producto {
@@ -153,6 +168,6 @@
   }
 
   .informacion-producto h3 {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
   }
 }

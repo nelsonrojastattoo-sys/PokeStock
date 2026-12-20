@@ -3,7 +3,7 @@
                       {
                           "id":  "PROD001",
                           "nombre":  "Pikachu - 30th Celebration",
-                          "descripcion":  "Carta individual de Pikachu de la colecciÃ³n conmemorativa del 30 aniversario de PokÃ©mon TCG.",
+                          "descripcion":  "Carta individual de Pikachu de la colección conmemorativa del 30 aniversario de Pokémon TCG.",
                           "precio":  12000,
                           "stock":  14,
                           "rareza":  "Rara",
@@ -14,7 +14,7 @@
                       {
                           "id":  "PROD002",
                           "nombre":  "Mewtwo ex - 30th Celebration",
-                          "descripcion":  "Carta individual Mewtwo ex de la expansiÃ³n 30th Celebration.",
+                          "descripcion":  "Carta individual Mewtwo ex de la expansión 30th Celebration.",
                           "precio":  18500,
                           "stock":  2,
                           "rareza":  "UltraRara",
@@ -25,7 +25,7 @@
                       {
                           "id":  "PROD003",
                           "nombre":  "Mew ex - 30th Celebration",
-                          "descripcion":  "Carta individual Mew ex de la colecciÃ³n conmemorativa.",
+                          "descripcion":  "Carta individual Mew ex de la colección conmemorativa.",
                           "precio":  22000,
                           "stock":  2,
                           "rareza":  "UltraRara",
@@ -36,7 +36,7 @@
                       {
                           "id":  "PROD004",
                           "nombre":  "Umbreon ex - 30th Celebration",
-                          "descripcion":  "Carta individual Umbreon ex de la expansiÃ³n del 30 aniversario.",
+                          "descripcion":  "Carta individual Umbreon ex de la expansión del 30 aniversario.",
                           "precio":  28000,
                           "stock":  3,
                           "rareza":  "UltraRara",
@@ -47,7 +47,7 @@
                       {
                           "id":  "PROD005",
                           "nombre":  "Salamence ex - 30th Celebration",
-                          "descripcion":  "Carta individual Salamence ex de la colecciÃ³n 30th Celebration.",
+                          "descripcion":  "Carta individual Salamence ex de la colección 30th Celebration.",
                           "precio":  16000,
                           "stock":  7,
                           "rareza":  "UltraRara",
@@ -58,7 +58,7 @@
                       {
                           "id":  "PROD006",
                           "nombre":  "Greninja ex - 30th Celebration",
-                          "descripcion":  "Carta individual Greninja ex de la colecciÃ³n conmemorativa.",
+                          "descripcion":  "Carta individual Greninja ex de la colección conmemorativa.",
                           "precio":  19500,
                           "stock":  5,
                           "rareza":  "UltraRara",
@@ -69,7 +69,7 @@
                       {
                           "id":  "PROD007",
                           "nombre":  "Nidorina - 30th Celebration Promo",
-                          "descripcion":  "Carta promocional de Nidorina incluida en productos de la colecciÃ³n del 30 aniversario.",
+                          "descripcion":  "Carta promocional de Nidorina incluida en productos de la colección del 30 aniversario.",
                           "precio":  7500,
                           "stock":  12,
                           "rareza":  "Rara",
@@ -80,7 +80,7 @@
                       {
                           "id":  "PROD008",
                           "nombre":  "Articuno - 30th Celebration promo",
-                          "descripcion":  "Carta promocional de Articuno de la colecciÃ³n con pÃ³ster del 30 aniversario.",
+                          "descripcion":  "Carta promocional de Articuno de la colección con póster del 30 aniversario.",
                           "precio":  6500,
                           "stock":  10,
                           "rareza":  "Rara",
@@ -91,7 +91,7 @@
                       {
                           "id":  "PROD009",
                           "nombre":  "Zapdos - 30th Celebration promo",
-                          "descripcion":  "Carta promocional de Zapdos de la colecciÃ³n con pÃ³ster del 30 aniversario.",
+                          "descripcion":  "Carta promocional de Zapdos de la colección con póster del 30 aniversario.",
                           "precio":  6500,
                           "stock":  9,
                           "rareza":  "Rara",
@@ -102,7 +102,7 @@
                       {
                           "id":  "PROD010",
                           "nombre":  "Moltres - 30th Celebration Promo",
-                          "descripcion":  "Carta promocional de Moltres de la colecciÃ³n con pÃ³ster del 30 aniversario.",
+                          "descripcion":  "Carta promocional de Moltres de la colección con póster del 30 aniversario.",
                           "precio":  6500,
                           "stock":  0,
                           "rareza":  "Rara",
@@ -113,7 +113,7 @@
                       {
                           "id":  "PROD011",
                           "nombre":  "30th Celebration Booster Pack",
-                          "descripcion":  "Sobre de refuerzo de PokÃ©mon TCG 30th Celebration con cartas hologrÃ¡ficas.",
+                          "descripcion":  "Sobre de refuerzo de Pokémon TCG 30th Celebration con cartas holográficas.",
                           "precio":  4500,
                           "stock":  33,
                           "rareza":  "Comun",
@@ -124,7 +124,7 @@
                       {
                           "id":  "PROD012",
                           "nombre":  "30th Celebration Booster Bundle",
-                          "descripcion":  "Paquete de seis sobres de refuerzo de la expansiÃ³n 30th Celebration.",
+                          "descripcion":  "Paquete de seis sobres de refuerzo de la expansión 30th Celebration.",
                           "precio":  26000,
                           "stock":  11,
                           "rareza":  "Comun",
@@ -135,7 +135,7 @@
                       {
                           "id":  "PROD013",
                           "nombre":  "30th Celebration Knock Out Collection",
-                          "descripcion":  "ColecciÃ³n con carta promocional de Eevee, moneda y dos sobres de 30th Celebration.",
+                          "descripcion":  "Colección con carta promocional de Eevee, moneda y dos sobres de 30th Celebration.",
                           "precio":  14500,
                           "stock":  8,
                           "rareza":  "Comun",
@@ -146,7 +146,7 @@
                       {
                           "id":  "PROD014",
                           "nombre":  "30th Celebration Elite Trainer Box",
-                          "descripcion":  "Caja de entrenador Ã©lite con nueve sobres, carta promocional de Nidorina y accesorios de juego.",
+                          "descripcion":  "Caja de entrenador élite con nueve sobres, carta promocional de Nidorina y accesorios de juego.",
                           "precio":  48000,
                           "stock":  6,
                           "rareza":  "Rara",
@@ -157,7 +157,7 @@
                       {
                           "id":  "PROD015",
                           "nombre":  "30th Celebration Pokemon Center Elite Trainer Box",
-                          "descripcion":  "EdiciÃ³n especial de PokÃ©mon Center de la Elite Trainer Box del 30 aniversario.",
+                          "descripcion":  "Edición especial de Pokémon Center de la Elite Trainer Box del 30 aniversario.",
                           "precio":  65000,
                           "stock":  3,
                           "rareza":  "UltraRara",
@@ -168,7 +168,7 @@
                       {
                           "id":  "PROD016",
                           "nombre":  "Mega Evolution Delta Reign Elite Trainer Box",
-                          "descripcion":  "Elite Trainer Box de la expansiÃ³n Mega Evolution Delta Reign de 2026.",
+                          "descripcion":  "Elite Trainer Box de la expansión Mega Evolution Delta Reign de 2026.",
                           "precio":  42000,
                           "stock":  7,
                           "rareza":  "Rara",
@@ -179,7 +179,7 @@
                       {
                           "id":  "PROD017",
                           "nombre":  "30th Celebration Poster Collection",
-                          "descripcion":  "ColecciÃ³n con pÃ³ster, tres cartas promocionales de PokÃ©mon legendarios y tres sobres de refuerzo.",
+                          "descripcion":  "Colección con póster, tres cartas promocionales de Pokémon legendarios y tres sobres de refuerzo.",
                           "precio":  24000,
                           "stock":  10,
                           "rareza":  "Rara",
@@ -214,25 +214,25 @@
                        {
                            "id":  "CAT001",
                            "nombre":  "Cartas individuales",
-                           "descripcion":  "Cartas individuales PokÃ©mon TCG",
+                           "descripcion":  "Cartas individuales Pokémon TCG",
                            "fechaLanzamiento":  "2026-01-01"
                        },
                        {
                            "id":  "CAT002",
                            "nombre":  "Booster Pack",
-                           "descripcion":  "Sobres y paquetes de refuerzo PokÃ©mon TCG",
+                           "descripcion":  "Sobres y paquetes de refuerzo Pokémon TCG",
                            "fechaLanzamiento":  "2026-01-01"
                        },
                        {
                            "id":  "CAT003",
                            "nombre":  "Elite Trainer Box",
-                           "descripcion":  "Cajas Elite Trainer Box PokÃ©mon TCG",
+                           "descripcion":  "Cajas Elite Trainer Box Pokémon TCG",
                            "fechaLanzamiento":  "2026-01-01"
                        },
                        {
                            "id":  "CAT004",
                            "nombre":  "Promo Packs",
-                           "descripcion":  "Cajas y colecciones promocionales PokÃ©mon TCG",
+                           "descripcion":  "Cajas y colecciones promocionales Pokémon TCG",
                            "fechaLanzamiento":  "2026-01-01"
                        }
                    ],
