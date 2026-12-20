@@ -22,4 +22,5 @@ export interface Producto extends Identificable {
   rareza: Rareza;
   tipoProducto: TipoProducto;
   categoriaId: string;
+  imagen?: string;
 }

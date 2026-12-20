@@ -1,246 +1,219 @@
-/* ========================================
-   POKESTOCK - ADMINISTRACION DE PRODUCTOS
-======================================== */
+/* POKESTOCK - ADMINISTRACION DE PRODUCTOS */
 
 :host {
   display: block;
   min-height: 70vh;
-  background-color: #f5f7fb;
+  background: #f5f7fb;
 }
 
-/* Contenedor principal */
 .admin-productos {
-  width: 100%;
   max-width: 1250px;
-  margin: 0 auto;
-  padding: 40px 24px;
+  margin: auto;
+  padding: 20px 24px;
+  box-sizing: border-box;
 }
 
-/* Titulo */
 .admin-productos h2 {
   color: #263b63;
-  font-size: 2rem;
+  font-size: 1.7rem;
   font-weight: 800;
   text-align: center;
-  margin: 0 0 12px;
+  margin: 0 0 6px;
 }
 
-/* Descripcion */
 .admin-productos > p {
   color: #606b7d;
   text-align: center;
-  font-size: 1rem;
-  line-height: 1.7;
-  margin: 0 0 25px;
+  font-size: .9rem;
+  line-height: 1.35;
+  margin: 0 0 14px;
 }
 
-/* ========================================
-   REGISTRAR PRODUCTO
-======================================== */
+/* REGISTRAR */
 
 .admin-productos > a {
   display: table;
-  margin: 0 auto 30px;
-  padding: 13px 22px;
-
-  background-color: #263b63;
-  color: #ffffff;
-
-  border-radius: 8px;
-  font-size: 0.95rem;
+  margin: 0 auto 16px;
+  padding: 9px 16px;
+  background: #263b63;
+  color: #fff;
+  border-radius: 7px;
+  font-size: .88rem;
   font-weight: 700;
   text-decoration: none;
   text-align: center;
-
-  transition: background-color 0.2s ease;
 }
 
 .admin-productos > a:hover {
-  background-color: #182744;
+  background: #182744;
 }
 
-/* ========================================
-   RESUMEN DEL INVENTARIO
-======================================== */
+/* RESUMEN */
 
 .resumen-inventario {
-  background-color: #ffffff;
-
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  background: #fff;
   border: 1px solid #e0e5ef;
-  border-left: 5px solid #ef5350;
-  border-radius: 14px;
-
-  padding: 26px 30px;
-  margin-bottom: 35px;
-
-  box-shadow: 0 5px 18px rgba(38, 59, 99, 0.07);
+  border-left: 4px solid #ef5350;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #263b6310;
 }
 
 .resumen-inventario h3 {
   color: #263b63;
-  font-size: 1.3rem;
-  margin: 0 0 18px;
+  font-size: 1.1rem;
+  margin: 0 0 8px;
 }
 
 .resumen-inventario p {
   color: #414b5d;
-  font-size: 0.95rem;
-  font-weight: 500;
-  margin: 10px 0;
+  font-size: .85rem;
+  line-height: 1.25;
+  margin: 4px 0;
 }
 
-/* ========================================
-   LISTA DE PRODUCTOS
-======================================== */
+/* LISTA */
 
 .lista-productos {
   display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
   align-items: stretch;
 }
 
-/* Tarjeta administrativa */
 .producto-admin {
   display: flex;
   flex-direction: column;
-
   min-width: 0;
   height: 100%;
-  padding: 24px;
-
-  background-color: #ffffff;
+  padding: 14px;
+  box-sizing: border-box;
+  background: #fff;
   border: 1px solid #e0e5ef;
-  border-radius: 14px;
-
-  box-shadow: 0 5px 16px rgba(38, 59, 99, 0.08);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #263b6312;
 }
 
-.producto-admin:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(38, 59, 99, 0.13);
+/* IMAGEN */
+
+.imagen-producto-admin {
+  display: block;
+  width: 100%;
+  height: 145px;
+  max-height: 145px;
+  object-fit: contain;
+  object-position: center;
+  box-sizing: border-box;
+  padding: 8px;
+  margin: 0 0 10px;
+  background: #f5f7fb;
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
 }
 
-/* Nombre */
+/* INFORMACION */
+
 .producto-admin h3 {
   color: #263b63;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  line-height: 1.4;
-  margin: 0 0 16px;
-}
-
-/* Informacion */
-.producto-admin p {
-  color: #414b5d;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin: 7px 0;
+  line-height: 1.25;
+  margin: 0 0 8px;
   overflow-wrap: anywhere;
 }
 
-/* ========================================
-   ACCIONES ADMINISTRATIVAS
-======================================== */
+.producto-admin p {
+  color: #414b5d;
+  font-size: .85rem;
+  line-height: 1.25;
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.producto-admin strong {
+  color: #263b63;
+}
+
+/* ACCIONES */
 
 .acciones-producto {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: auto;
-  padding-top: 24px;
+  padding-top: 12px;
 }
 
-/* Estilo compartido */
 .acciones-producto a,
 .acciones-producto button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  width: 100%;
-  min-height: 44px;
-  padding: 12px 16px;
-
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
+  padding: 8px 10px;
+  box-sizing: border-box;
   border: 1px solid transparent;
-  border-radius: 8px;
-
-  font-size: 0.9rem;
+  border-radius: 7px;
+  font-size: .8rem;
   font-weight: 700;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
-
   cursor: pointer;
-
-  transition: background-color 0.2s ease;
 }
 
-/* Ver detalle */
 .acciones-producto a:first-child {
-  background-color: #263b63;
-  color: #ffffff;
+  background: #263b63;
+  color: #fff;
 }
 
 .acciones-producto a:first-child:hover {
-  background-color: #182744;
+  background: #182744;
 }
 
-/* Editar producto */
 .acciones-producto a:nth-child(2) {
-  background-color: #e9eef8;
+  background: #e9eef8;
   color: #263b63;
   border-color: #cbd5e1;
 }
 
 .acciones-producto a:nth-child(2):hover {
-  background-color: #d4e0f5;
+  background: #d4e0f5;
 }
 
-/* Eliminar producto */
 .acciones-producto button {
-  background-color: #fff0f0;
+  background: #fff0f0;
   color: #b71c1c;
   border-color: #ef9a9a;
 }
 
 .acciones-producto button:hover:not(:disabled) {
-  background-color: #ffcdd2;
+  background: #ffcdd2;
 }
 
 .acciones-producto button:disabled {
-  background-color: #eeeeee;
-  color: #777777;
+  background: #eee;
+  color: #777;
   cursor: not-allowed;
 }
 
-/* ========================================
-   MENSAJES DE ERROR
-======================================== */
+/* ERRORES */
 
 .mensaje-error {
-  background-color: #ffebee;
+  padding: 12px 16px;
+  margin: 12px 0;
+  background: #ffebee;
   color: #b71c1c !important;
-
   border: 1px solid #ef9a9a;
   border-left: 5px solid #d32f2f;
-  border-radius: 10px;
-
-  padding: 16px 20px;
-  margin: 20px 0;
-
+  border-radius: 8px;
   text-align: center;
 }
 
-/* ========================================
-   ACCESIBILIDAD
-======================================== */
+/* ACCESIBILIDAD */
 
 .admin-productos a:focus-visible,
 .admin-productos button:focus-visible {
@@ -248,73 +221,69 @@
   outline-offset: 3px;
 }
 
-/* ========================================
-   TABLETAS
-======================================== */
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
   .admin-productos {
-    padding: 30px 20px;
-  }
-
-  .admin-productos h2 {
-    font-size: 1.8rem;
-  }
-
-  .resumen-inventario {
-    padding: 22px;
-  }
-
-  .lista-productos {
-    gap: 20px;
-  }
-}
-
-/* ========================================
-   CELULARES
-======================================== */
-
-@media (max-width: 480px) {
-  .admin-productos {
-    padding: 25px 14px;
+    padding: 18px 16px;
   }
 
   .admin-productos h2 {
     font-size: 1.5rem;
   }
 
+  .resumen-inventario {
+    padding: 12px 14px;
+  }
+
+  .lista-productos {
+    gap: 12px;
+  }
+
+  .imagen-producto-admin {
+    height: 130px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-productos {
+    padding: 14px 10px;
+  }
+
+  .admin-productos h2 {
+    font-size: 1.35rem;
+  }
+
   .admin-productos > a {
     display: block;
     width: 100%;
-  }
-
-  .resumen-inventario {
-    padding: 18px;
+    box-sizing: border-box;
   }
 
   .lista-productos {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 12px;
   }
 
   .producto-admin {
-    padding: 20px;
+    padding: 12px;
+  }
+
+  .imagen-producto-admin {
+    height: 125px;
+  }
+
+  .acciones-producto a,
+  .acciones-producto button {
+    font-size: .78rem;
+    padding: 8px;
   }
 }
-
-/* ========================================
-   MOVIMIENTO REDUCIDO
-======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .producto-admin,
   .acciones-producto a,
-  .acciones-producto button,
-  .admin-productos > a {
+  .acciones-producto button {
     transition: none;
-  }
-
-  .producto-admin:hover {
-    transform: none;
   }
 }

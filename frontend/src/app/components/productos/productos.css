@@ -1,65 +1,51 @@
-/* ========================================
-   POKESTOCK - CATALOGO DE PRODUCTOS
-======================================== */
+/* POKESTOCK - CATALOGO */
 
-/* Contenedor principal */
 .catalogo {
   width: 100%;
   max-width: 1280px;
   min-height: 70vh;
-  margin: 0 auto;
-  padding: 45px 30px;
+  margin: auto;
+  padding: 20px 24px;
   box-sizing: border-box;
-  background-color: #f5f7fb;
+  background: #f5f7fb;
 }
 
-/* Titulo principal */
 .catalogo h2 {
   color: #263b63;
   text-align: center;
-  font-size: 2.2rem;
+  font-size: 1.7rem;
   font-weight: 800;
-  margin: 0 0 12px;
-  letter-spacing: 0.3px;
+  margin: 0 0 6px;
 }
 
-/* Descripcion */
 .catalogo > p {
   max-width: 700px;
-  margin: 0 auto 35px;
+  margin: 0 auto 16px;
   color: #606b7d;
   text-align: center;
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: .9rem;
+  line-height: 1.35;
 }
 
-/* ========================================
-   NOTIFICACION DEL CARRITO
-======================================== */
+/* NOTIFICACIONES */
 
 .notificacion-carrito {
   position: sticky;
-  top: 15px;
+  top: 10px;
   z-index: 100;
-
   max-width: 700px;
-  margin: 0 auto 25px;
-  padding: 16px 22px;
-
-  background-color: #e8f5e9;
+  margin: 0 auto 12px;
+  padding: 10px 14px;
+  background: #e8f5e9;
   color: #1b5e20;
-
   border: 1px solid #a5d6a7;
   border-left: 5px solid #43a047;
-  border-radius: 12px;
-
-  font-size: 0.95rem;
+  border-radius: 8px;
+  font-size: .88rem;
   font-weight: 600;
   text-align: center;
-
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-
-  animation: aparecer 0.25s ease-out;
+  box-shadow: 0 4px 12px #0000001a;
+  animation: aparecer .25s ease-out;
 }
 
 @keyframes aparecer {
@@ -74,271 +60,224 @@
   }
 }
 
-/* ========================================
-   BUSCADOR DE PRODUCTOS
-======================================== */
+/* BUSCADOR */
 
 .buscador-productos {
-  max-width: 850px;
-  margin: 0 auto 35px;
-  padding: 25px 30px;
-
-  background-color: #ffffff;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 16px;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  background: #fff;
   border: 1px solid #e0e5ef;
-  border-radius: 14px;
-
-  box-shadow: 0 5px 18px rgba(38, 59, 99, 0.07);
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #263b6312;
 }
 
-.buscador-productos label {
+.buscador-productos label,
+.titulo-categorias {
   display: block;
-  margin-bottom: 12px;
-
+  margin: 0 0 6px;
   color: #263b63;
-  font-size: 1.05rem;
+  font-size: .9rem;
   font-weight: 700;
 }
 
-/* Contenedor del campo y boton */
 .campo-busqueda {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
-/* Campo de busqueda */
 .campo-busqueda input[type="search"] {
   flex: 1;
   min-width: 0;
   width: 100%;
-  min-height: 48px;
+  min-height: 38px;
   box-sizing: border-box;
-
-  padding: 13px 16px;
-
-  background-color: #ffffff;
+  padding: 8px 12px;
+  background: #fff;
   color: #263b63;
-
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
-
-  font-size: 1rem;
-
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  border-radius: 7px;
+  font-size: .9rem;
 }
 
-.campo-busqueda input[type="search"]::placeholder {
+.campo-busqueda input::placeholder {
   color: #748094;
 }
 
-/* Campo seleccionado */
-.campo-busqueda input[type="search"]:focus {
+.campo-busqueda input:focus {
   outline: none;
   border-color: #263b63;
-  box-shadow: 0 0 0 3px rgba(38, 59, 99, 0.12);
+  box-shadow: 0 0 0 3px #263b631f;
 }
 
-/* Boton limpiar */
 .campo-busqueda button {
-  min-height: 48px;
-  padding: 12px 22px;
-
-  background-color: #263b63;
-  color: #ffffff;
-
-  border: none;
-  border-radius: 8px;
-
-  font-size: 0.95rem;
+  min-height: 38px;
+  padding: 8px 14px;
+  background: #263b63;
+  color: #fff;
+  border: 0;
+  border-radius: 7px;
+  font-size: .85rem;
   font-weight: 700;
-
   cursor: pointer;
-
-  transition: background-color 0.2s ease;
 }
 
 .campo-busqueda button:hover {
-  background-color: #172a4b;
+  background: #172a4b;
 }
 
-.campo-busqueda button:focus-visible {
+/* CATEGORIAS */
+
+.filtro-categoria {
+  margin-top: 12px;
+}
+
+.titulo-categorias {
+  margin-bottom: 8px;
+}
+
+.botones-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.boton-categoria {
+  min-height: 34px;
+  padding: 7px 12px;
+  background: #f5f7fb;
+  color: #263b63;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton-categoria:hover {
+  background: #e8eef8;
+  border-color: #263b63;
+}
+
+.boton-categoria.activo {
+  background: #263b63;
+  color: #fff;
+  border-color: #263b63;
+  box-shadow: 0 3px 8px #263b6333;
+}
+
+.buscador-productos .resultado-busqueda {
+  margin: 10px 0 0;
+  color: #263b63;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+/* PRODUCTOS */
+
+.lista-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* ERRORES */
+
+.mensaje-error {
+  max-width: 700px;
+  margin: 12px auto;
+  padding: 12px 16px;
+  background: #ffebee;
+  color: #b71c1c !important;
+  border: 1px solid #ef9a9a;
+  border-left: 5px solid #d32f2f;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ACCESIBILIDAD */
+
+.campo-busqueda button:focus-visible,
+.boton-categoria:focus-visible {
   outline: 3px solid #ef5350;
   outline-offset: 3px;
 }
 
-/* Contador de resultados */
-.buscador-productos .resultado-busqueda {
-  margin: 15px 0 0;
-
-  color: #263b63;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-/* ========================================
-   RESUMEN DEL INVENTARIO
-======================================== */
-
-.resumen-inventario {
-  background-color: #ffffff;
-
-  border: 1px solid #e0e5ef;
-  border-left: 5px solid #ef5350;
-  border-radius: 14px;
-
-  padding: 26px 30px;
-  margin-bottom: 35px;
-
-  box-shadow: 0 5px 18px rgba(38, 59, 99, 0.07);
-}
-
-.resumen-inventario h3 {
-  color: #263b63;
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 0 0 18px;
-}
-
-.resumen-inventario p {
-  color: #414b5d;
-  font-size: 0.98rem;
-  font-weight: 500;
-  margin: 10px 0;
-  line-height: 1.6;
-}
-
-/* ========================================
-   DISTRIBUCION DE PRODUCTOS
-======================================== */
-
-.lista-productos {
-  display: grid;
-
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-
-  gap: 26px;
-  align-items: stretch;
-}
-
-/* ========================================
-   MENSAJES DE ERROR
-======================================== */
-
-.mensaje-error {
-  max-width: 700px;
-  margin: 20px auto;
-
-  padding: 18px 22px;
-
-  background-color: #ffebee;
-  color: #b71c1c !important;
-
-  border: 1px solid #ef9a9a;
-  border-left: 5px solid #d32f2f;
-  border-radius: 10px;
-
-  font-weight: 500;
-  text-align: center;
-}
-
-/* ========================================
-   TABLETAS
-======================================== */
+/* TABLETAS */
 
 @media (max-width: 768px) {
   .catalogo {
-    padding: 32px 20px;
+    padding: 18px 16px;
   }
 
   .catalogo h2 {
-    font-size: 1.8rem;
-  }
-
-  .catalogo > p {
-    font-size: 1rem;
+    font-size: 1.5rem;
   }
 
   .buscador-productos {
-    padding: 22px;
-  }
-
-  .resumen-inventario {
-    padding: 22px;
+    padding: 12px 14px;
   }
 
   .lista-productos {
-    gap: 20px;
+    gap: 12px;
   }
 }
 
-/* ========================================
-   CELULARES
-======================================== */
+/* CELULARES */
 
 @media (max-width: 480px) {
   .catalogo {
-    padding: 25px 14px;
+    padding: 14px 10px;
   }
 
   .catalogo h2 {
-    font-size: 1.55rem;
+    font-size: 1.35rem;
   }
 
   .catalogo > p {
-    font-size: 0.95rem;
-    margin-bottom: 25px;
+    font-size: .85rem;
+    margin-bottom: 12px;
   }
 
   .buscador-productos {
-    padding: 18px;
-    margin-bottom: 25px;
+    padding: 12px;
+    margin-bottom: 12px;
   }
 
   .campo-busqueda {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+    gap: 6px;
   }
 
   .campo-busqueda input[type="search"] {
-    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    font-size: .85rem;
   }
 
   .campo-busqueda button {
-    width: 100%;
+    flex-shrink: 0;
+    padding: 8px 10px;
+    font-size: .8rem;
   }
 
-  .resumen-inventario {
-    padding: 18px;
-    margin-bottom: 25px;
-  }
-
-  .resumen-inventario h3 {
-    font-size: 1.1rem;
-  }
-
-  .resumen-inventario p {
-    font-size: 0.9rem;
+  .boton-categoria {
+    flex: 1 1 auto;
+    padding: 7px 9px;
+    font-size: .78rem;
   }
 
   .lista-productos {
     grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .notificacion-carrito {
-    top: 10px;
-    padding: 13px 15px;
-    font-size: 0.9rem;
+    gap: 12px;
   }
 }
 
-/* ========================================
-   ACCESIBILIDAD
-======================================== */
+/* MOVIMIENTO REDUCIDO */
 
 @media (prefers-reduced-motion: reduce) {
   .notificacion-carrito {
@@ -346,7 +285,8 @@
   }
 
   .campo-busqueda input,
-  .campo-busqueda button {
+  .campo-busqueda button,
+  .boton-categoria {
     transition: none;
   }
 }

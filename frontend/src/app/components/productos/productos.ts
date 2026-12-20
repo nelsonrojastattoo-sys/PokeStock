@@ -8,7 +8,11 @@ import {
 } from '@angular/core';
 
 import { ProductoService } from '../../services/producto';
+import { CategoriaService } from '../../services/categoria';
+
 import { Producto } from '../../models/Producto';
+import { Categoria } from '../../models/Categoria';
+
 import { ProductoTarjeta } from '../producto-tarjeta/producto-tarjeta';
 
 @Component({
@@ -20,16 +24,24 @@ import { ProductoTarjeta } from '../producto-tarjeta/producto-tarjeta';
 export class Productos implements OnInit, OnDestroy {
 
   private productoService = inject(ProductoService);
+  private categoriaService = inject(CategoriaService);
 
   productos = signal<Producto[]>([]);
+  categorias = signal<Categoria[]>([]);
+
   cargando = signal(false);
   eliminando = signal(false);
   error = signal('');
 
+  errorCategorias = signal('');
+
   notificacion = signal('');
 
-  // Texto ingresado en la barra de busqueda
+  // Buscador por nombre
   busqueda = signal('');
+
+  // Categoria seleccionada
+  categoriaSeleccionada = signal('');
 
   private temporizador: ReturnType<typeof setTimeout> | null = null;
 
@@ -47,22 +59,31 @@ export class Productos implements OnInit, OnDestroy {
     ).length
   );
 
-  // Filtra los productos mientras el usuario escribe
+  // Filtrar por nombre y categoria simultaneamente
   productosFiltrados = computed(() => {
 
     const texto = this.busqueda()
       .trim()
       .toLocaleLowerCase('es');
 
-    if (!texto) {
-      return this.productos();
-    }
+    const categoria = this.categoriaSeleccionada();
 
-    return this.productos().filter(producto =>
-      producto.nombre
-        .toLocaleLowerCase('es')
-        .includes(texto)
-    );
+    return this.productos().filter(producto => {
+
+      const coincideNombre =
+        !texto ||
+        producto.nombre
+          .toLocaleLowerCase('es')
+          .includes(texto);
+
+      const coincideCategoria =
+        !categoria ||
+        producto.categoriaId === categoria;
+
+      return coincideNombre && coincideCategoria;
+
+    });
+
   });
 
   actualizarBusqueda(event: Event): void {
@@ -74,8 +95,14 @@ export class Productos implements OnInit, OnDestroy {
     this.busqueda.set('');
   }
 
+  actualizarCategoria(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    this.categoriaSeleccionada.set(select.value);
+  }
+
   ngOnInit(): void {
     this.cargarProductos();
+    this.cargarCategorias();
   }
 
   ngOnDestroy(): void {
@@ -99,6 +126,7 @@ export class Productos implements OnInit, OnDestroy {
   }
 
   cargarProductos(): void {
+
     this.cargando.set(true);
     this.error.set('');
 
@@ -112,6 +140,22 @@ export class Productos implements OnInit, OnDestroy {
           'No se pudieron cargar los productos. Verifique que json-server esté funcionando.'
         );
         this.cargando.set(false);
+      }
+    });
+  }
+
+  cargarCategorias(): void {
+
+    this.errorCategorias.set('');
+
+    this.categoriaService.obtenerCategorias().subscribe({
+      next: (datos) => {
+        this.categorias.set(datos);
+      },
+      error: () => {
+        this.errorCategorias.set(
+          'No se pudieron cargar las categorías.'
+        );
       }
     });
   }
@@ -135,6 +179,7 @@ export class Productos implements OnInit, OnDestroy {
 
     this.productoService.eliminarProducto(producto.id).subscribe({
       next: () => {
+
         this.productos.update(lista =>
           lista.filter(item => item.id !== producto.id)
         );
@@ -142,6 +187,7 @@ export class Productos implements OnInit, OnDestroy {
         this.eliminando.set(false);
       },
       error: () => {
+
         this.error.set(
           'No se pudo eliminar el producto. Verifique que json-server esté funcionando.'
         );

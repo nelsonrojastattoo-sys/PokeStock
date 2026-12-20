@@ -5,21 +5,28 @@
 :host {
   display: block;
   height: 100%;
+  min-width: 0;
 }
 
-/* Contenedor principal */
+/* ========================================
+   CONTENEDOR DEL PRODUCTO
+======================================== */
+
 .producto {
   display: flex;
   flex-direction: column;
 
   height: 100%;
-  padding: 24px;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 14px;
 
   background-color: #ffffff;
   border: 1px solid #e0e5ef;
-  border-radius: 14px;
+  border-radius: 12px;
 
-  box-shadow: 0 5px 16px rgba(38, 59, 99, 0.08);
+  box-shadow: 0 3px 12px rgba(38, 59, 99, 0.07);
 
   transition:
     transform 0.2s ease,
@@ -27,28 +34,67 @@
     border-color 0.2s ease;
 }
 
-/* Efecto visual */
 .producto:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: #c5d1e5;
-  box-shadow: 0 10px 25px rgba(38, 59, 99, 0.14);
+  box-shadow: 0 7px 18px rgba(38, 59, 99, 0.12);
 }
 
-/* Nombre del producto */
+/* ========================================
+   IMAGEN DEL PRODUCTO
+======================================== */
+
+.imagen-producto {
+  display: block;
+
+  width: 100%;
+  height: 145px;
+  max-height: 145px;
+
+  object-fit: contain;
+  object-position: center;
+
+  box-sizing: border-box;
+
+  padding: 8px;
+  margin: 0 0 10px;
+
+  background-color: #f5f7fb;
+
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
+}
+
+/* ========================================
+   INFORMACION DEL PRODUCTO
+======================================== */
+
 .producto h3 {
   color: #263b63;
-  font-size: 1.3rem;
+
+  font-size: 1.08rem;
   font-weight: 800;
-  line-height: 1.4;
-  margin: 0 0 16px;
+  line-height: 1.25;
+
+  margin: 0 0 8px;
+
+  overflow-wrap: anywhere;
 }
 
-/* Información del producto */
 .producto p {
   color: #414b5d;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin: 7px 0;
+
+  font-size: 0.85rem;
+  line-height: 1.25;
+
+  margin: 3px 0;
+
+  overflow-wrap: anywhere;
+}
+
+.producto strong {
+  color: #263b63;
+  font-weight: 700;
 }
 
 /* ========================================
@@ -58,26 +104,25 @@
 .estado-stock {
   display: inline-block;
 
-  padding: 6px 12px;
-  border-radius: 8px;
+  padding: 4px 8px;
 
-  font-size: 0.85rem;
+  border-radius: 6px;
+
+  font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1.2;
 }
 
-/* Disponible */
 .estado-disponible {
   background-color: #e8f5e9;
   color: #256029;
 }
 
-/* Stock bajo */
 .estado-bajo {
   background-color: #fff3cd;
   color: #805500;
 }
 
-/* Agotado */
 .estado-agotado {
   background-color: #ffebee;
   color: #b71c1c;
@@ -90,28 +135,33 @@
 .acciones-producto {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+
+  gap: 8px;
 
   margin-top: auto;
-  padding-top: 24px;
+  padding-top: 12px;
 }
 
-/* Estilo compartido */
 .acciones-producto a,
 .acciones-producto button {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
   flex: 1 1 auto;
-  min-height: 44px;
-  padding: 12px 16px;
+
+  min-height: 36px;
+
+  padding: 8px 10px;
 
   border: none;
-  border-radius: 8px;
+  border-radius: 7px;
 
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1.2;
+
   text-align: center;
   text-decoration: none;
 
@@ -120,7 +170,8 @@
     transform 0.2s ease;
 }
 
-/* Ver detalle */
+/* Ver detalles */
+
 .acciones-producto a {
   background-color: #263b63;
   color: #ffffff;
@@ -131,9 +182,11 @@
 }
 
 /* Agregar al carrito */
+
 .acciones-producto button {
   background-color: #ef5350;
   color: #ffffff;
+
   cursor: pointer;
 }
 
@@ -141,14 +194,17 @@
   background-color: #c62828;
 }
 
-/* Producto agotado */
 .acciones-producto button:disabled {
   background-color: #aab2c0;
   color: #ffffff;
+
   cursor: not-allowed;
 }
 
-/* Accesibilidad */
+/* ========================================
+   ACCESIBILIDAD
+======================================== */
+
 .acciones-producto a:focus-visible,
 .acciones-producto button:focus-visible {
   outline: 3px solid #ffca28;
@@ -156,35 +212,80 @@
 }
 
 /* ========================================
+   TABLETAS
+======================================== */
+
+@media (max-width: 900px) {
+
+  .producto {
+    padding: 12px;
+  }
+
+  .imagen-producto {
+    height: 130px;
+    max-height: 130px;
+  }
+
+  .producto h3 {
+    font-size: 1rem;
+  }
+
+  .producto p {
+    font-size: 0.83rem;
+  }
+
+}
+
+/* ========================================
    CELULARES
 ======================================== */
 
 @media (max-width: 600px) {
+
   .producto {
-    padding: 20px;
+    padding: 12px;
+  }
+
+  .imagen-producto {
+    height: 125px;
+    max-height: 125px;
+    margin-bottom: 8px;
   }
 
   .producto h3 {
-    font-size: 1.2rem;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .producto p {
+    font-size: 0.82rem;
+    line-height: 1.25;
+    margin: 3px 0;
   }
 
   .acciones-producto {
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
+    padding-top: 10px;
   }
 
   .acciones-producto a,
   .acciones-producto button {
     width: 100%;
     flex: none;
+
+    min-height: 36px;
+    box-sizing: border-box;
   }
+
 }
 
 /* ========================================
-   ACCESIBILIDAD
+   MOVIMIENTO REDUCIDO
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   .producto,
   .acciones-producto a,
   .acciones-producto button {
@@ -194,4 +295,5 @@
   .producto:hover {
     transform: none;
   }
+
 }

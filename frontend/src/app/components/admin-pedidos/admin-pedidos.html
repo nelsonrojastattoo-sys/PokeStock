@@ -2,33 +2,31 @@
 
   <h2>Gestión de pedidos</h2>
 
-  <p>
-    Consulta los pedidos de PokeStock y administra su estado.
-  </p>
+  <p>Consulta los pedidos de PokeStock y administra su estado.</p>
 
   <div class="filtros-pedidos">
 
-    <button
-      type="button"
+    <button type="button"
       [class.activo]="filtro() === 'Pendiente'"
-      (click)="cambiarFiltro('Pendiente')"
-    >
+      (click)="cambiarFiltro('Pendiente')">
       Pendientes
     </button>
 
-    <button
-      type="button"
+    <button type="button"
+      [class.activo]="filtro() === 'Confirmado'"
+      (click)="cambiarFiltro('Confirmado')">
+      Pagados
+    </button>
+
+    <button type="button"
       [class.activo]="filtro() === 'Enviado'"
-      (click)="cambiarFiltro('Enviado')"
-    >
+      (click)="cambiarFiltro('Enviado')">
       Enviados
     </button>
 
-    <button
-      type="button"
+    <button type="button"
       [class.activo]="filtro() === 'Todos'"
-      (click)="cambiarFiltro('Todos')"
-    >
+      (click)="cambiarFiltro('Todos')">
       Todos
     </button>
 
@@ -52,40 +50,36 @@
 
           <h3>{{ pedido.codigoPedido || pedido.id }}</h3>
 
-          <p>
-            <strong>Cliente:</strong> {{ pedido.cliente }}
-          </p>
+          <p><strong>Cliente:</strong> {{ pedido.cliente }}</p>
 
           @if (pedido.whatsapp) {
 
-            <p>
-              <strong>WhatsApp:</strong> {{ pedido.whatsapp }}
-            </p>
+            <p><strong>WhatsApp:</strong> {{ pedido.whatsapp }}</p>
 
             <p>
               <a
                 [href]="'https://wa.me/' + pedido.whatsapp.replaceAll('+', '')"
                 target="_blank"
-                rel="noopener noreferrer"
-              >
+                rel="noopener noreferrer">
                 Contactar por WhatsApp
               </a>
             </p>
 
           } @else {
-
-            <p>
-              <strong>WhatsApp:</strong> No registrado
-            </p>
-
+            <p><strong>WhatsApp:</strong> No registrado</p>
           }
 
-          <p>
-            <strong>Fecha:</strong> {{ pedido.fecha }}
-          </p>
+          <p><strong>Fecha:</strong> {{ pedido.fecha }}</p>
 
-          <p>
-            <strong>Estado:</strong> {{ pedido.estado }}
+          <p class="estado-pedido"
+            [class.estado-pendiente]="pedido.estado === 'Pendiente'"
+            [class.estado-pagado]="pedido.estado === 'Confirmado'"
+            [class.estado-enviado]="pedido.estado === 'Enviado'"
+            [class.estado-cancelado]="pedido.estado === 'Cancelado'">
+
+            <strong>Estado:</strong>
+            {{ pedido.estado === 'Confirmado' ? 'Pago confirmado' : pedido.estado }}
+
           </p>
 
           <h4>Productos solicitados</h4>
@@ -100,17 +94,38 @@
 
           }
 
-          <p>
-            <strong>Total: ₡{{ pedido.total }}</strong>
-          </p>
+          <p><strong>Total: ₡{{ pedido.total }}</strong></p>
 
           @if (pedido.estado === 'Pendiente') {
 
-            <button
-              type="button"
+            <button type="button"
+              (click)="confirmarPago(pedido)"
+              [disabled]="actualizandoId() !== null">
+              {{
+                actualizandoId() === pedido.id
+                  ? 'Procesando...'
+                  : 'Confirmar pago'
+              }}
+            </button>
+
+            <button type="button"
+              class="boton-cancelar"
+              (click)="cancelarPedido(pedido)"
+              [disabled]="actualizandoId() !== null">
+              {{
+                actualizandoId() === pedido.id
+                  ? 'Procesando...'
+                  : 'Cancelar pedido'
+              }}
+            </button>
+
+          }
+
+          @if (pedido.estado === 'Confirmado') {
+
+            <button type="button"
               (click)="marcarEnviado(pedido)"
-              [disabled]="actualizandoId() !== null"
-            >
+              [disabled]="actualizandoId() !== null">
               {{
                 actualizandoId() === pedido.id
                   ? 'Actualizando...'
@@ -123,9 +138,7 @@
         </article>
 
       } @empty {
-
         <p>No hay pedidos para el filtro seleccionado.</p>
-
       }
 
     </div>

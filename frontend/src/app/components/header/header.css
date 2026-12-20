@@ -1,109 +1,97 @@
-/* ========================================
-   POKESTOCK - ENCABEZADO
-======================================== */
+/* POKESTOCK - ENCABEZADO */
 
 .encabezado {
-  background: linear-gradient(135deg, #263b63, #344f80);
-  color: #ffffff;
-  padding: 22px 30px;
-  border-bottom: 4px solid #ef5350;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 24px;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  gap: 20px;
+  padding: 8px 24px;
+  background: linear-gradient(135deg, #263b63, #344f80);
+  border-bottom: 4px solid #ef5350;
+  box-shadow: 0 4px 12px #0002;
 }
 
-/* Nombre de la tienda */
-.encabezado h1 {
+/* LOGO */
+
+.encabezado .logo {
+  display: flex;
+  align-items: center;
   margin: 0;
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #ffffff;
+  padding: 0;
+  min-width: 0;
 }
 
-/* Navegación */
+.imagen-logo {
+  display: block;
+  width: 550px;
+  max-width: 100%;
+  height: 62px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* NAVEGACION */
+
 .menu-navegacion {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
-/* Enlaces */
 .menu-navegacion a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  padding: 11px 18px;
+  padding: 10px 16px;
   border-radius: 8px;
-
-  color: #ffffff;
+  color: white;
+  font-size: .95rem;
   font-weight: 600;
-  font-size: 0.95rem;
   text-decoration: none;
-
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+  transition: background-color .2s ease;
 }
 
-/* Efecto al pasar el cursor */
 .menu-navegacion a:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-2px);
+  background: #ffffff26;
 }
 
-/* Página seleccionada */
 .menu-navegacion a.activo {
-  background-color: #ef5350;
-  color: #ffffff;
+  background: #ef5350;
 }
 
-/* Accesibilidad */
 .menu-navegacion a:focus-visible {
-  outline: 3px solid #ffffff;
+  outline: 3px solid white;
   outline-offset: 3px;
 }
 
-/* ========================================
-   TABLETAS
-======================================== */
+/* TABLETAS */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .encabezado {
     flex-direction: column;
-    text-align: center;
-    padding: 22px 16px;
-    gap: 16px;
-  }
-
-  .encabezado h1 {
-    font-size: 1.8rem;
-  }
-
-  .menu-navegacion {
+    padding: 10px 16px;
     gap: 8px;
+  }
+
+  .imagen-logo {
+    width: 320px;
+    height: 60px;
+    object-position: center;
   }
 }
 
-/* ========================================
-   CELULARES
-======================================== */
+/* CELULARES */
 
 @media (max-width: 480px) {
   .encabezado {
-    padding: 18px 12px;
+    padding: 8px;
   }
 
-  .encabezado h1 {
-    font-size: 1.6rem;
+  .imagen-logo {
+    width: 280px;
+    height: 55px;
   }
 
   .menu-navegacion {
@@ -112,18 +100,13 @@
   }
 
   .menu-navegacion a {
-    padding: 10px 12px;
-    font-size: 0.85rem;
+    padding: 9px;
+    font-size: .85rem;
   }
 }
 
-/* Usuarios que prefieren menos movimiento */
 @media (prefers-reduced-motion: reduce) {
   .menu-navegacion a {
     transition: none;
-  }
-
-  .menu-navegacion a:hover {
-    transform: none;
   }
 }

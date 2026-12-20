@@ -21,115 +21,192 @@
 
   @if (!cargando()) {
 
-    <form (ngSubmit)="guardarProducto()" #formulario="ngForm">
+    <div class="contenido-formulario">
 
-      <div>
-        <label for="nombre">Nombre del producto:</label>
-        <input
-          id="nombre"
-          type="text"
-          name="nombre"
-          [(ngModel)]="producto.nombre"
-          required
-        />
-      </div>
+      <!-- VISTA PREVIA DE LA IMAGEN -->
 
-      <div>
-        <label for="descripcion">Descripción:</label>
-        <textarea
-          id="descripcion"
-          name="descripcion"
-          [(ngModel)]="producto.descripcion"
-        ></textarea>
-      </div>
+      <aside class="vista-previa">
 
-      <div>
-        <label for="precio">Precio en colones:</label>
-        <input
-          id="precio"
-          type="number"
-          name="precio"
-          [(ngModel)]="producto.precio"
-          min="1"
-          required
-        />
-      </div>
+        <h3>Vista previa del producto</h3>
 
-      <div>
-        <label for="stock">Stock disponible:</label>
-        <input
-          id="stock"
-          type="number"
-          name="stock"
-          [(ngModel)]="producto.stock"
-          min="0"
-          step="1"
-          required
-        />
-      </div>
+        <div class="contenedor-imagen-previa">
 
-      <div>
-        <label for="rareza">Rareza:</label>
-        <select
-          id="rareza"
-          name="rareza"
-          [(ngModel)]="producto.rareza"
-        >
-          @for (rareza of rarezas; track rareza) {
-            <option [ngValue]="rareza">
-              {{ rareza }}
-            </option>
+          @if (producto.imagen?.trim()) {
+
+            <img
+              [src]="producto.imagen"
+              [alt]="producto.nombre || 'Imagen del producto'"
+              class="imagen-previa"
+            >
+
+          } @else {
+
+            <div class="sin-imagen">
+              <p>Sin imagen disponible</p>
+              <small>
+                Introduzca una URL para visualizar el producto.
+              </small>
+            </div>
+
           }
-        </select>
-      </div>
 
-      <div>
-        <label for="tipoProducto">Tipo de producto:</label>
-        <select
-          id="tipoProducto"
-          name="tipoProducto"
-          [(ngModel)]="producto.tipoProducto"
+        </div>
+
+        <div class="informacion-previa">
+
+          <h4>
+            {{ producto.nombre || 'Nombre del producto' }}
+          </h4>
+
+          <p>
+            Precio: ₡{{ producto.precio }}
+          </p>
+
+          <p>
+            Stock: {{ producto.stock }}
+          </p>
+
+        </div>
+
+      </aside>
+
+      <!-- FORMULARIO DEL PRODUCTO -->
+
+      <form (ngSubmit)="guardarProducto()" #formulario="ngForm">
+
+        <div>
+          <label for="nombre">Nombre del producto:</label>
+
+          <input
+            id="nombre"
+            type="text"
+            name="nombre"
+            [(ngModel)]="producto.nombre"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="descripcion">Descripción:</label>
+
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            [(ngModel)]="producto.descripcion"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="imagen">URL de imagen:</label>
+
+          <input
+            id="imagen"
+            type="url"
+            name="imagen"
+            [(ngModel)]="producto.imagen"
+            placeholder="https://ejemplo.com/imagen.jpg"
+          >
+
+          <small>
+            Introduzca una URL directa de imagen (JPG, PNG o WebP).
+            Este campo es opcional.
+          </small>
+        </div>
+
+        <div>
+          <label for="precio">Precio en colones:</label>
+
+          <input
+            id="precio"
+            type="number"
+            name="precio"
+            [(ngModel)]="producto.precio"
+            min="1"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="stock">Stock disponible:</label>
+
+          <input
+            id="stock"
+            type="number"
+            name="stock"
+            [(ngModel)]="producto.stock"
+            min="0"
+            step="1"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="rareza">Rareza:</label>
+
+          <select
+            id="rareza"
+            name="rareza"
+            [(ngModel)]="producto.rareza"
+          >
+            @for (rareza of rarezas; track rareza) {
+              <option [ngValue]="rareza">
+                {{ rareza }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div>
+          <label for="tipoProducto">Tipo de producto:</label>
+
+          <select
+            id="tipoProducto"
+            name="tipoProducto"
+            [(ngModel)]="producto.tipoProducto"
+          >
+            @for (tipo of tiposProducto; track tipo) {
+              <option [ngValue]="tipo">
+                {{ tipo }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div>
+          <label for="categoria">Categoría:</label>
+
+          <select
+            id="categoria"
+            name="categoria"
+            [(ngModel)]="producto.categoriaId"
+          >
+            <option value="CAT001">Cartas individuales</option>
+            <option value="CAT002">Booster Pack</option>
+            <option value="CAT003">Elite Trainer Box</option>
+            <option value="CAT004">Promo Packs</option>
+          </select>
+        </div>
+
+        @if (error()) {
+          <p class="mensaje-error">{{ error() }}</p>
+        }
+
+        <button
+          type="submit"
+          [disabled]="formulario.invalid || guardando()"
         >
-          @for (tipo of tiposProducto; track tipo) {
-            <option [ngValue]="tipo">
-              {{ tipo }}
-            </option>
-          }
-        </select>
-      </div>
+          {{
+            guardando()
+              ? 'Guardando...'
+              : modoEdicion()
+                ? 'Actualizar producto'
+                : 'Registrar producto'
+          }}
+        </button>
 
-      <div>
-        <label for="categoria">Categoría:</label>
-        <select
-          id="categoria"
-          name="categoria"
-          [(ngModel)]="producto.categoriaId"
-        >
-          <option value="CAT001">Cartas</option>
-          <option value="CAT002">Sobres</option>
-          <option value="CAT003">Elite Trainer Box</option>
-          <option value="CAT004">Booster Box</option>
-        </select>
-      </div>
+      </form>
 
-      @if (error()) {
-        <p class="mensaje-error">{{ error() }}</p>
-      }
-
-      <button
-        type="submit"
-        [disabled]="formulario.invalid || guardando()"
-      >
-        {{
-          guardando()
-            ? 'Guardando...'
-            : modoEdicion()
-              ? 'Actualizar producto'
-              : 'Registrar producto'
-        }}
-      </button>
-
-    </form>
+    </div>
 
   }
 

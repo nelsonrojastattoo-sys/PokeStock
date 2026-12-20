@@ -1,5 +1,15 @@
 <article class="producto">
 
+  <!-- Imagen del producto -->
+  @if (producto().imagen) {
+    <img
+      class="imagen-producto"
+      [src]="producto().imagen"
+      [alt]="producto().nombre"
+      loading="lazy"
+    />
+  }
+
   <h3>{{ producto().nombre }}</h3>
 
   <p>Descripción: {{ producto().descripcion }}</p>

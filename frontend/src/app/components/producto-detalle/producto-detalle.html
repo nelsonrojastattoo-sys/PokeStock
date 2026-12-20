@@ -18,42 +18,74 @@
 
     <article class="producto">
 
-      <h3>{{ productoActual.nombre }}</h3>
+      <div class="contenido-detalle">
 
-      <p>
-        <strong>Código:</strong>
-        {{ productoActual.id }}
-      </p>
+        <!-- INFORMACION DEL PRODUCTO -->
 
-      <p>
-        <strong>Descripción:</strong>
-        {{ productoActual.descripcion || 'Sin descripción' }}
-      </p>
+        <div class="informacion-producto">
 
-      <p>
-        <strong>Precio:</strong>
-        ₡{{ productoActual.precio }}
-      </p>
+          <h3>{{ productoActual.nombre }}</h3>
 
-      <p>
-        <strong>Stock disponible:</strong>
-        {{ productoActual.stock }}
-      </p>
+          <p>
+            <strong>Código:</strong>
+            {{ productoActual.id }}
+          </p>
 
-      <p>
-        <strong>Rareza:</strong>
-        {{ productoActual.rareza }}
-      </p>
+          <p>
+            <strong>Descripción:</strong>
+            {{ productoActual.descripcion || 'Sin descripción' }}
+          </p>
 
-      <p>
-        <strong>Tipo de producto:</strong>
-        {{ productoActual.tipoProducto }}
-      </p>
+          <p>
+            <strong>Precio:</strong>
+            ₡{{ productoActual.precio }}
+          </p>
 
-      <p>
-        <strong>Categoría:</strong>
-        {{ productoActual.categoriaId }}
-      </p>
+          <p>
+            <strong>Stock disponible:</strong>
+            {{ productoActual.stock }}
+          </p>
+
+          <p>
+            <strong>Rareza:</strong>
+            {{ productoActual.rareza }}
+          </p>
+
+          <p>
+            <strong>Tipo de producto:</strong>
+            {{ productoActual.tipoProducto }}
+          </p>
+
+          <p>
+            <strong>Categoría:</strong>
+            {{ productoActual.categoriaId }}
+          </p>
+
+        </div>
+
+        <!-- IMAGEN DEL PRODUCTO -->
+
+        <div class="contenedor-imagen-detalle">
+
+          @if (productoActual.imagen) {
+
+            <img
+              class="imagen-detalle"
+              [src]="productoActual.imagen"
+              [alt]="productoActual.nombre"
+            >
+
+          } @else {
+
+            <div class="sin-imagen-detalle">
+              <p>Imagen no disponible</p>
+            </div>
+
+          }
+
+        </div>
+
+      </div>
 
     </article>
 

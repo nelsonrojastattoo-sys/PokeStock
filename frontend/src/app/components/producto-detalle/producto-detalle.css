@@ -1,200 +1,158 @@
-/* ========================================
-   POKESTOCK - DETALLE DEL PRODUCTO
-======================================== */
-
 :host {
   display: block;
   min-height: 70vh;
-  padding: 35px 16px;
-  background-color: #f5f7fb;
+  padding: 18px;
+  background: #f5f7fb;
 }
 
-/* Contenedor principal */
 .detalle-producto {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
+  max-width: 1100px;
+  margin: auto;
 }
 
-/* Titulo principal */
 .detalle-producto h2 {
   color: #263b63;
   text-align: center;
-  font-size: 2rem;
-  font-weight: 800;
-  margin: 0 0 25px;
+  margin-bottom: 15px;
 }
 
-/* ========================================
-   ENLACE PARA REGRESAR
-======================================== */
-
 .detalle-producto > a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 12px 18px;
-  margin-bottom: 28px;
-
-  background-color: #e9eef8;
+  display: inline-block;
+  padding: 9px 14px;
+  margin-bottom: 18px;
+  background: #e9eef8;
   color: #263b63;
-
-  border: 1px solid #d4e0f5;
   border-radius: 8px;
-
-  font-size: 0.95rem;
-  font-weight: 600;
   text-decoration: none;
-
-  transition: background-color 0.2s ease;
+  font-weight: 600;
 }
 
 .detalle-producto > a:hover {
-  background-color: #d4e0f5;
+  background: #d4e0f5;
 }
 
-/* ========================================
-   TARJETA DEL PRODUCTO
-======================================== */
-
-.detalle-producto .producto {
-  padding: 35px;
-
-  background-color: #ffffff;
+.producto {
+  padding: 24px;
+  background: white;
   border: 1px solid #e0e5ef;
   border-top: 5px solid #ef5350;
   border-radius: 14px;
-
-  box-shadow: 0 8px 28px rgba(38, 59, 99, 0.09);
+  box-shadow: 0 6px 20px #263b6317;
 }
 
-/* Nombre del producto */
-.detalle-producto .producto h3 {
+/* DOS COLUMNAS */
+
+.contenido-detalle {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  align-items: center;
+  gap: 30px;
+}
+
+/* IMAGEN A LA IZQUIERDA */
+
+.contenedor-imagen-detalle {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 380px;
+  min-width: 0;
+  padding: 18px;
+  background: #f8f9fc;
+  border: 1px solid #e0e5ef;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.imagen-detalle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 350px;
+  max-height: 350px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.sin-imagen-detalle {
+  color: #748094;
+  text-align: center;
+}
+
+/* INFORMACION A LA DERECHA */
+
+.informacion-producto {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.informacion-producto h3 {
   color: #263b63;
-  font-size: 1.8rem;
-  font-weight: 800;
-  line-height: 1.4;
-
-  margin: 0 0 25px;
-  padding-bottom: 20px;
-
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  padding-bottom: 12px;
   border-bottom: 1px solid #e0e5ef;
 }
 
-/* Informacion */
-.detalle-producto .producto p {
+.informacion-producto p {
   color: #414b5d;
-  font-size: 1rem;
-  line-height: 1.8;
-
-  margin: 14px 0;
+  line-height: 1.5;
+  margin: 10px 0;
   overflow-wrap: anywhere;
 }
 
-/* Etiquetas */
-.detalle-producto .producto strong {
+.informacion-producto strong {
   color: #263b63;
-  font-weight: 700;
 }
 
-/* ========================================
-   MENSAJES
-======================================== */
+/* MENSAJES */
 
-/* Error */
-.detalle-producto .mensaje-error {
-  padding: 18px 22px;
-  margin: 20px 0;
-
-  background-color: #ffebee;
+.mensaje-error {
+  padding: 12px;
+  background: #ffebee;
   color: #b71c1c;
+  border-radius: 8px;
+}
 
-  border: 1px solid #ef9a9a;
-  border-left: 5px solid #d32f2f;
-  border-radius: 10px;
-
-  font-weight: 500;
+.detalle-producto > p {
   text-align: center;
 }
 
-/* Cargando */
-.detalle-producto > p:not(.mensaje-error) {
-  color: #606b7d;
-  font-size: 1rem;
-  text-align: center;
-  margin: 25px 0;
-}
+/* CELULARES */
 
-/* ========================================
-   ACCESIBILIDAD
-======================================== */
-
-.detalle-producto > a:focus-visible {
-  outline: 3px solid #ef5350;
-  outline-offset: 3px;
-}
-
-/* ========================================
-   TABLETAS
-======================================== */
-
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   :host {
-    padding: 25px 16px;
+    padding: 12px;
   }
 
-  .detalle-producto h2 {
-    font-size: 1.8rem;
+  .producto {
+    padding: 16px;
   }
 
-  .detalle-producto .producto {
-    padding: 28px;
+  .contenido-detalle {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .detalle-producto .producto h3 {
-    font-size: 1.5rem;
-  }
-}
-
-/* ========================================
-   CELULARES
-======================================== */
-
-@media (max-width: 480px) {
-  :host {
-    padding: 20px 12px;
+  .contenedor-imagen-detalle {
+    grid-column: 1;
+    grid-row: 1;
+    height: 280px;
   }
 
-  .detalle-producto h2 {
-    font-size: 1.5rem;
+  .informacion-producto {
+    grid-column: 1;
+    grid-row: 2;
   }
 
-  .detalle-producto > a {
-    width: 100%;
-    text-align: center;
+  .imagen-detalle {
+    max-height: 250px;
   }
 
-  .detalle-producto .producto {
-    padding: 22px 18px;
-  }
-
-  .detalle-producto .producto h3 {
-    font-size: 1.3rem;
-  }
-
-  .detalle-producto .producto p {
-    font-size: 0.95rem;
-    line-height: 1.7;
-  }
-}
-
-/* ========================================
-   MOVIMIENTO REDUCIDO
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .detalle-producto > a {
-    transition: none;
+  .informacion-producto h3 {
+    font-size: 1.2rem;
   }
 }

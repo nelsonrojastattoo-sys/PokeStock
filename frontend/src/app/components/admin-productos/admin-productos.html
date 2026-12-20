@@ -19,11 +19,15 @@
   @if (!cargando() && !error()) {
 
     <div class="resumen-inventario">
+
       <h3>Resumen del inventario</h3>
 
       <p>Total de productos: {{ totalProductos() }}</p>
+
       <p>Productos con stock bajo: {{ productosStockBajo() }}</p>
+
       <p>Productos agotados: {{ productosAgotados() }}</p>
+
     </div>
 
     <div class="lista-productos">
@@ -32,11 +36,25 @@
 
         <article class="producto-admin">
 
+          @if (producto.imagen) {
+
+            <img
+              class="imagen-producto-admin"
+              [src]="producto.imagen"
+              [alt]="producto.nombre"
+              loading="lazy"
+            >
+
+          }
+
           <h3>{{ producto.nombre }}</h3>
 
           <p>Precio: ₡{{ producto.precio }}</p>
+
           <p>Stock disponible: {{ producto.stock }}</p>
+
           <p>Rareza: {{ producto.rareza }}</p>
+
           <p>Tipo: {{ producto.tipoProducto }}</p>
 
           <div class="acciones-producto">
@@ -65,7 +83,9 @@
         </article>
 
       } @empty {
+
         <p>No hay productos registrados.</p>
+
       }
 
     </div>

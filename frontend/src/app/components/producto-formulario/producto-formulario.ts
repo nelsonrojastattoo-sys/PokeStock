@@ -38,6 +38,7 @@ export class ProductoFormulario implements OnInit {
     id: '',
     nombre: '',
     descripcion: '',
+    imagen: '',
     precio: 0,
     stock: 0,
     rareza: 'Comun',

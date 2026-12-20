@@ -1,130 +1,95 @@
-/* ========================================
-   POKESTOCK - GESTION DE PEDIDOS
-======================================== */
-
 :host {
   display: block;
   min-height: 70vh;
-  background-color: #f5f7fb;
+  background: #f5f7fb;
 }
 
 .admin-pedidos {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 24px;
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px 24px;
   box-sizing: border-box;
 }
 
-/* ========================================
-   ENCABEZADO
-======================================== */
-
 .admin-pedidos h2 {
   color: #263b63;
-  font-size: 2rem;
-  font-weight: 800;
+  font-size: 1.7rem;
   text-align: center;
-  margin: 0 0 12px;
+  margin: 0 0 6px;
 }
 
 .admin-pedidos > p {
   color: #606b7d;
   text-align: center;
-  line-height: 1.7;
-  margin-bottom: 30px;
+  font-size: .9rem;
+  margin-bottom: 16px;
 }
 
-/* ========================================
-   FILTROS
-======================================== */
+/* FILTROS */
 
 .filtros-pedidos {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 35px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 .filtros-pedidos button {
-  padding: 12px 22px;
-  min-height: 44px;
-
-  background-color: #ffffff;
+  padding: 9px 16px;
+  background: white;
   color: #263b63;
-
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-
   font-weight: 700;
   cursor: pointer;
-
-  transition: background-color 0.2s ease;
-}
-
-.filtros-pedidos button:hover {
-  background-color: #e9eef8;
 }
 
 .filtros-pedidos button.activo {
-  background-color: #263b63;
-  color: #ffffff;
-  border-color: #263b63;
+  background: #263b63;
+  color: white;
 }
 
-/* ========================================
-   LISTA DE PEDIDOS
-======================================== */
+/* TARJETAS */
 
 .lista-pedidos {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(min(100%, 350px), 1fr)
-  );
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
   align-items: start;
 }
 
-/* ========================================
-   TARJETA DE PEDIDO
-======================================== */
-
 .pedido {
+  padding: 16px;
   min-width: 0;
-  padding: 28px;
-
-  background-color: #ffffff;
+  background: white;
   border: 1px solid #e0e5ef;
-  border-top: 5px solid #ef5350;
-  border-radius: 14px;
-
-  box-shadow: 0 5px 18px rgba(38, 59, 99, 0.08);
+  border-top: 4px solid #ef5350;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #263b6312;
 }
 
 .pedido h3 {
   color: #263b63;
-  font-size: 1.2rem;
-  margin: 0 0 20px;
-  overflow-wrap: anywhere;
+  font-size: 1.08rem;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e5ef;
 }
 
 .pedido h4 {
   color: #263b63;
-  font-size: 1.05rem;
-
-  margin: 24px 0 15px;
-  padding-top: 20px;
-
+  font-size: .95rem;
+  margin: 12px 0 8px;
+  padding-top: 10px;
   border-top: 1px solid #e0e5ef;
 }
 
 .pedido p {
   color: #414b5d;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  margin: 10px 0;
+  font-size: .85rem;
+  line-height: 1.4;
+  margin: 5px 0;
   overflow-wrap: anywhere;
 }
 
@@ -132,189 +97,142 @@
   color: #263b63;
 }
 
-/* ========================================
-   CONTACTO POR WHATSAPP
-======================================== */
+/* ESTADOS DEL PEDIDO */
 
-/* Recuadro del numero de contacto */
-.pedido p:has(a[href^="https://wa.me/"]) {
-  margin: 15px 0 20px;
+.pedido p.estado-pedido {
+  font-size: 1.2rem;
+  font-weight: 800;
+  padding: 10px 12px;
+  margin: 14px 0;
+  border-radius: 8px;
+  text-align: center;
 }
 
-/* Enlace con apariencia de boton */
+.pedido .estado-pedido strong {
+  color: inherit;
+}
+
+.pedido p.estado-pendiente {
+  color: #234e91;
+  background: #e8f0ff;
+}
+
+.pedido p.estado-pagado {
+  color: #946200;
+  background: #fff3cd;
+}
+
+.pedido p.estado-enviado {
+  color: #176b35;
+  background: #dcfce7;
+}
+
+.pedido p.estado-cancelado {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+/* WHATSAPP */
+
 .pedido a[href^="https://wa.me/"] {
   display: inline-flex;
-  align-items: center;
   justify-content: center;
-
-  min-height: 44px;
-  padding: 12px 20px;
-  box-sizing: border-box;
-
-  background-color: #128c4a;
-  color: #ffffff;
-
-  border: 1px solid #128c4a;
-  border-radius: 8px;
-
-  font-size: 0.95rem;
+  align-items: center;
+  padding: 9px 14px;
+  margin: 6px 0;
+  background: #128c4a;
+  color: white;
+  border-radius: 7px;
+  font-size: .85rem;
   font-weight: 700;
   text-decoration: none;
-  text-align: center;
-
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
 .pedido a[href^="https://wa.me/"]:hover {
-  background-color: #075e34;
-  border-color: #075e34;
-  box-shadow: 0 4px 12px rgba(18, 140, 74, 0.2);
+  background: #075e34;
 }
 
-.pedido a[href^="https://wa.me/"]:focus-visible {
-  outline: 3px solid #263b63;
-  outline-offset: 3px;
-}
-
-/* ========================================
-   TOTAL DEL PEDIDO
-======================================== */
+/* TOTAL */
 
 .pedido > p:last-of-type {
-  margin-top: 20px;
-  padding: 15px;
-
-  background-color: #f5f7fb;
-  border-radius: 8px;
-
-  font-size: 1.1rem;
+  margin-top: 12px;
+  padding: 10px;
+  background: #f5f7fb;
+  border-radius: 7px;
+  font-size: .95rem;
+  font-weight: 700;
 }
 
-/* ========================================
-   BOTON MARCAR COMO ENVIADO
-======================================== */
+/* BOTONES */
 
 .pedido button {
   width: 100%;
-  min-height: 46px;
-
-  margin-top: 20px;
-  padding: 13px 20px;
-
-  background-color: #ef5350;
-  color: #ffffff;
-
+  min-height: 38px;
+  margin-top: 10px;
+  padding: 9px 14px;
+  background: #ef5350;
+  color: white;
   border: none;
-  border-radius: 8px;
-
-  font-size: 0.95rem;
+  border-radius: 7px;
+  font-size: .85rem;
   font-weight: 700;
   cursor: pointer;
-
-  transition: background-color 0.2s ease;
 }
 
 .pedido button:hover:not(:disabled) {
-  background-color: #c62828;
+  background: #c62828;
 }
 
 .pedido button:disabled {
-  background-color: #aab2c0;
+  background: #aab2c0;
   cursor: not-allowed;
 }
 
-/* ========================================
-   MENSAJES
-======================================== */
+/* ERRORES */
 
 .mensaje-error {
-  padding: 16px 20px;
-  margin-bottom: 25px;
-
-  background-color: #ffebee;
-  color: #b71c1c !important;
-
+  padding: 12px;
+  background: #ffebee;
+  color: #b71c1c;
   border: 1px solid #ef9a9a;
-  border-left: 5px solid #d32f2f;
-  border-radius: 10px;
-
+  border-radius: 8px;
   text-align: center;
 }
 
-/* ========================================
-   ACCESIBILIDAD
-======================================== */
+/* ACCESIBILIDAD */
 
-.admin-pedidos button:focus-visible {
+.admin-pedidos button:focus-visible,
+.pedido a:focus-visible {
   outline: 3px solid #ef5350;
   outline-offset: 3px;
 }
 
-/* ========================================
-   TABLETAS
-======================================== */
+/* CELULARES */
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
   .admin-pedidos {
-    padding: 30px 20px;
+    padding: 14px 10px;
   }
 
   .admin-pedidos h2 {
-    font-size: 1.8rem;
-  }
-
-  .pedido {
-    padding: 24px;
-  }
-}
-
-/* ========================================
-   CELULARES
-======================================== */
-
-@media (max-width: 480px) {
-  .admin-pedidos {
-    padding: 25px 14px;
-  }
-
-  .admin-pedidos h2 {
-    font-size: 1.5rem;
-  }
-
-  .filtros-pedidos {
-    gap: 8px;
-  }
-
-  .filtros-pedidos button {
-    flex: 1 1 auto;
-    padding: 10px 12px;
-    font-size: 0.85rem;
+    font-size: 1.35rem;
   }
 
   .lista-pedidos {
     grid-template-columns: 1fr;
-    gap: 18px;
   }
 
   .pedido {
-    padding: 20px;
+    padding: 12px;
   }
 
-  .pedido a[href^="https://wa.me/"] {
-    display: flex;
-    width: 100%;
+  .pedido p.estado-pedido {
+    font-size: 1.1rem;
   }
-}
 
-/* ========================================
-   MOVIMIENTO REDUCIDO
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .admin-pedidos button,
-  .pedido a {
-    transition: none;
+  .filtros-pedidos button {
+    flex: 1 1 auto;
+    padding: 8px;
+    font-size: .8rem;
   }
 }

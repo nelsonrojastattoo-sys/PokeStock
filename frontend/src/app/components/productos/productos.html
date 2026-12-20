@@ -48,23 +48,55 @@
 
       </div>
 
-      @if (busqueda().trim()) {
+      <div class="filtro-categoria">
+
+        <p class="titulo-categorias">
+          Filtrar por categoría
+        </p>
+
+        <div
+          class="botones-categorias"
+          role="group"
+          aria-label="Filtrar productos por categoría"
+        >
+
+          <button
+            type="button"
+            class="boton-categoria"
+            [class.activo]="categoriaSeleccionada() === ''"
+            [attr.aria-pressed]="categoriaSeleccionada() === ''"
+            (click)="categoriaSeleccionada.set('')"
+          >
+            Todos
+          </button>
+
+          @for (categoria of categorias(); track categoria.id) {
+
+            <button
+              type="button"
+              class="boton-categoria"
+              [class.activo]="categoriaSeleccionada() === categoria.id"
+              [attr.aria-pressed]="categoriaSeleccionada() === categoria.id"
+              (click)="categoriaSeleccionada.set(categoria.id)"
+            >
+              {{ categoria.nombre }}
+            </button>
+
+          }
+
+        </div>
+
+      </div>
+
+      @if (errorCategorias()) {
+        <p class="mensaje-error">{{ errorCategorias() }}</p>
+      }
+
+      @if (busqueda().trim() || categoriaSeleccionada()) {
         <p class="resultado-busqueda">
           Productos encontrados: {{ productosFiltrados().length }}
         </p>
       }
-
-    </div>
-
-    <div class="resumen-inventario">
-
-      <h3>Resumen del inventario</h3>
-
-      <p>Total de productos: {{ totalProductos() }}</p>
-
-      <p>Productos con stock bajo: {{ productosStockBajo() }}</p>
-
-      <p>Productos agotados: {{ productosAgotados() }}</p>
 
     </div>
 
@@ -81,9 +113,9 @@
 
       } @empty {
 
-        @if (busqueda().trim()) {
+        @if (busqueda().trim() || categoriaSeleccionada()) {
           <p>
-            No se encontraron productos que coincidan con tu búsqueda.
+            No se encontraron productos que coincidan con los filtros seleccionados.
           </p>
         } @else {
           <p>No hay productos disponibles actualmente.</p>
