@@ -1,0 +1,81 @@
+{
+  "productos": [
+    {
+      "id": "PROD001",
+      "nombre": "Charizard ex",
+      "descripcion": "Carta Pokémon TCG Charizard ex",
+      "precio": 15000,
+      "stock": 11,
+      "rareza": "UltraRara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001"
+    },
+    {
+      "id": "PROD002",
+      "nombre": "Pikachu",
+      "descripcion": "Carta Pokémon TCG Pikachu",
+      "precio": 3500,
+      "stock": 10,
+      "rareza": "Comun",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001"
+    },
+    {
+      "id": "PROD003",
+      "nombre": "Booster Pokémon TCG",
+      "descripcion": "Sobre de cartas Pokémon TCG",
+      "precio": 2600,
+      "stock": 20,
+      "rareza": "Comun",
+      "tipoProducto": "Sobre",
+      "categoriaId": "CAT002"
+    },
+    {
+      "id": "PROD004",
+      "nombre": "Elite Trainer Box",
+      "descripcion": "Caja Elite Trainer Box Pokémon TCG",
+      "precio": 35000,
+      "stock": 5,
+      "rareza": "Rara",
+      "tipoProducto": "ETB",
+      "categoriaId": "CAT003"
+    },
+    {
+      "id": "PROD005",
+      "nombre": "Booster Box Pokémon TCG",
+      "descripcion": "Caja de sobres Pokémon TCG",
+      "precio": 75000,
+      "stock": 2,
+      "rareza": "UltraRara",
+      "tipoProducto": "BoosterBox",
+      "categoriaId": "CAT004"
+    }
+  ],
+  "categorias": [
+    {
+      "id": "CAT001",
+      "nombre": "Cartas individuales",
+      "descripcion": "Cartas individuales Pokémon TCG",
+      "fechaLanzamiento": "2026-01-01"
+    },
+    {
+      "id": "CAT002",
+      "nombre": "Sobres",
+      "descripcion": "Sobres de cartas Pokémon TCG",
+      "fechaLanzamiento": "2026-01-01"
+    },
+    {
+      "id": "CAT003",
+      "nombre": "Elite Trainer Box",
+      "descripcion": "Cajas Elite Trainer Box Pokémon TCG",
+      "fechaLanzamiento": "2026-01-01"
+    },
+    {
+      "id": "CAT004",
+      "nombre": "Booster Box",
+      "descripcion": "Cajas de sobres Pokémon TCG",
+      "fechaLanzamiento": "2026-01-01"
+    }
+  ],
+  "pedidos": []
+}
