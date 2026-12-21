@@ -11,7 +11,7 @@ export class CategoriaService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/categorias';
+  private apiUrl = 'http://localhost:3001/api/categorias';
 
   obtenerCategorias(): Observable<CategoriaModel[]> {
     return this.http.get<CategoriaModel[]>(this.apiUrl);
