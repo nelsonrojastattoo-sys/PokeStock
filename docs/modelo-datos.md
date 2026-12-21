@@ -1,102 +1,139 @@
-# PokeStock - Modelo de Datos MongoDB
+# PokéStock - Modelo de Datos MongoDB
 
 ## 1. Descripción general
 
-PokeStock es una aplicación web para la administración y venta de productos Pokémon Trading Card Game (TCG).
+PokéStock es una aplicación web para la administración y venta de productos Pokémon Trading Card Game (TCG).
 
-El sistema permite gestionar productos, organizar categorías y registrar pedidos de clientes.
+El sistema está desarrollado con:
 
-Para el almacenamiento de información se propone utilizar MongoDB, una base de datos NoSQL orientada a documentos.
+- Angular: interfaz de usuario.
+- Node.js y Express: API REST.
+- Mongoose: modelos y validaciones.
+- MongoDB: almacenamiento de información.
 
-El modelo conserva las tres entidades principales desarrolladas durante el Avance 1:
+La aplicación permite administrar productos, categorías, inventario y pedidos.
 
-- Producto
-- Categoría
-- Pedido
+La base de datos principal se llama `pokestock_final`.
 
-La base de datos se llama `pokestock`.
+La base `pokestock_semilla` se utiliza exclusivamente para pruebas académicas.
 
-## 2. Colecciones
+## 2. Colecciones principales
 
-La base de datos está organizada en tres colecciones:
+MongoDB utiliza tres colecciones:
 
 1. `categorias`
 2. `productos`
 3. `pedidos`
 
-Estas colecciones representan las principales entidades del sistema.
+Los documentos utilizan identificadores propios de tipo String mediante el campo `id`.
 
-Los identificadores utilizados en los ejemplos son cadenas de texto para conservar la compatibilidad con los modelos TypeScript existentes.
+MongoDB también genera automáticamente un identificador interno `_id`.
 
-MongoDB también genera automáticamente su identificador interno `_id` para cada documento.
+Los modelos utilizan `timestamps: true`, por lo que registran automáticamente:
+
+- `createdAt`: fecha de creación.
+- `updatedAt`: fecha de última modificación.
 
 ## 3. Colección categorias
 
 ### Descripción
 
-Almacena las categorías o expansiones utilizadas para organizar los productos Pokémon TCG.
+Almacena las categorías o expansiones Pokémon TCG.
 
 Una categoría puede estar relacionada con varios productos.
 
 ### Campos
 
-| Campo | Tipo | Descripción |
+| Campo | Tipo | Validación |
 |---|---|---|
-| id | String | Identificador único de la categoría |
-| nombre | String | Nombre de la categoría |
-| descripcion | String | Descripción opcional |
-| fechaLanzamiento | Date | Fecha de lanzamiento |
+| id | String | Obligatorio, único |
+| nombre | String | Obligatorio |
+| descripcion | String | Opcional |
+| fechaLanzamiento | Date | Obligatorio |
+| createdAt | Date | Automático |
+| updatedAt | Date | Automático |
 
-### Documento JSON de ejemplo
+### Ejemplo
 
-```json
 {
   "id": "CAT001",
   "nombre": "Scarlet & Violet",
-  "descripcion": "Expansión de Pokémon Trading Card Game",
+  "descripcion": "Expansión Pokémon TCG",
   "fechaLanzamiento": "2023-03-31T00:00:00.000Z"
 }
-```
 
-La fecha se representa mediante una cadena ISO 8601 en el ejemplo JSON. En MongoDB se almacena como tipo Date.
+### Operaciones disponibles
+
+- Consultar categorías.
+- Consultar una categoría por ID.
+- Crear categorías.
+- Actualizar categorías.
+- Eliminar categorías sin productos asociados.
+
+La API impide eliminar una categoría que tenga productos relacionados.
 
 ## 4. Colección productos
 
 ### Descripción
 
-Almacena los artículos disponibles para la venta en PokeStock.
+Almacena los artículos disponibles para la venta.
 
-Incluye cartas individuales, sobres, Elite Trainer Box y Booster Box.
+Incluye cartas, sobres, Elite Trainer Box y Booster Box.
 
 ### Campos
 
-| Campo | Tipo | Descripción |
+| Campo | Tipo | Validación |
 |---|---|---|
-| id | String | Identificador único |
-| nombre | String | Nombre del producto |
-| descripcion | String | Descripción opcional |
-| precio | Number | Precio en colones costarricenses |
-| stock | Number | Cantidad disponible |
-| rareza | String | Rareza del producto |
-| tipoProducto | String | Tipo de producto |
-| categoriaId | String | Referencia a una categoría |
+| id | String | Obligatorio, único |
+| nombre | String | Obligatorio |
+| descripcion | String | Opcional |
+| precio | Number | Obligatorio, mínimo 0 |
+| stock | Number | Entero, mínimo 0 |
+| rareza | String | Enum |
+| tipoProducto | String | Enum |
+| categoriaId | String | Obligatorio |
+| imagen | String | Opcional |
+| createdAt | Date | Automático |
+| updatedAt | Date | Automático |
 
-### Documento JSON de ejemplo
+### Valores permitidos de rareza
 
-```json
+- Comun
+- Infrecuente
+- Rara
+- UltraRara
+- Secreta
+
+### Tipos de producto
+
+- Carta
+- Sobre
+- ETB
+- BoosterBox
+
+### Ejemplo
+
 {
   "id": "PROD001",
   "nombre": "Charizard ex",
-  "descripcion": "Carta Pokémon TCG Charizard ex",
+  "descripcion": "Carta Pokémon TCG",
   "precio": 18000,
   "stock": 7,
   "rareza": "UltraRara",
   "tipoProducto": "Carta",
-  "categoriaId": "CAT001"
+  "categoriaId": "CAT001",
+  "imagen": ""
 }
-```
 
-El campo `categoriaId` relaciona el producto con un documento de la colección `categorias`.
+### Operaciones disponibles
+
+- Listar productos.
+- Consultar por ID.
+- Crear productos.
+- Actualizar productos.
+- Eliminar productos.
+- Filtrar por categoría.
+- Consultar estadísticas del inventario.
 
 ## 5. Colección pedidos
 
@@ -104,18 +141,33 @@ El campo `categoriaId` relaciona el producto con un documento de la colección `
 
 Almacena los pedidos realizados por los clientes.
 
-Cada pedido contiene información del cliente, los productos solicitados, el importe total y su estado.
+Cada pedido contiene información del cliente y una lista de productos con cantidades y precios.
 
-### Campos
+### Campos principales
 
-| Campo | Tipo | Descripción |
+| Campo | Tipo | Validación |
 |---|---|---|
-| id | String | Identificador único |
-| cliente | String | Nombre del cliente |
-| productos | Array de String | Identificadores de productos |
-| total | Number | Importe total del pedido |
-| estado | String | Estado actual |
-| observaciones | String | Comentarios opcionales |
+| id | String | Obligatorio, único |
+| codigoPedido | String | Opcional |
+| cliente | String | Obligatorio |
+| whatsapp | String | Opcional |
+| fecha | String | Obligatorio |
+| productos | Array | Al menos un producto |
+| total | Number | Mínimo 0 |
+| estado | String | Enum |
+| observaciones | String | Opcional |
+| createdAt | Date | Automático |
+| updatedAt | Date | Automático |
+
+### Detalle de cada producto del pedido
+
+| Campo | Tipo | Validación |
+|---|---|---|
+| productoId | String | Obligatorio |
+| nombre | String | Obligatorio |
+| precio | Number | Mínimo 0 |
+| cantidad | Number | Entero, mínimo 1 |
+| subtotal | Number | Mínimo 0 |
 
 ### Estados permitidos
 
@@ -126,129 +178,236 @@ Cada pedido contiene información del cliente, los productos solicitados, el imp
 - Entregado
 - Cancelado
 
-### Documento JSON de ejemplo
+### Ejemplo
 
-```json
 {
   "id": "PED001",
+  "codigoPedido": "Pedido-00001AAA",
   "cliente": "Cliente de ejemplo",
+  "whatsapp": "88888888",
+  "fecha": "2026-12-21",
   "productos": [
-    "PROD001"
+    {
+      "productoId": "PROD001",
+      "nombre": "Charizard ex",
+      "precio": 18000,
+      "cantidad": 2,
+      "subtotal": 36000
+    }
   ],
-  "total": 18000,
+  "total": 36000,
   "estado": "Pendiente",
-  "observaciones": "Pedido de prueba"
+  "observaciones": "Pedido de ejemplo"
 }
-```
 
-El arreglo `productos` contiene referencias a los identificadores de los artículos registrados en la colección `productos`.
+## 6. Relaciones entre entidades
 
-## 6. Relaciones entre colecciones
+### 6.1 Categoría y producto
 
-### 6.1 Categoría y Producto
+Relación: uno a muchos (1:N).
 
-**Relación:** Uno a muchos (1:N).
+Una categoría puede contener varios productos.
 
-Una categoría puede contener varios productos, pero cada producto pertenece a una sola categoría.
+Cada producto pertenece a una categoría.
 
-**Tipo de relación:** Por referencia.
+Implementación:
 
-**Implementación:** El campo `categoriaId` del producto almacena el identificador `id` de la categoría.
+El campo `categoriaId` del producto almacena el identificador `id` de la categoría.
 
-**Justificación:** Se utiliza una referencia para evitar duplicar la información de las categorías y permitir que varios productos compartan una misma categoría.
+Tipo de relación: referencia lógica mediante String.
 
-### 6.2 Pedido y Producto
+Justificación:
 
-**Relación:** Muchos a muchos (N:M).
+Evita duplicar los datos de las categorías y permite que varios productos compartan la misma información.
 
-Un pedido puede contener varios productos y un mismo producto puede aparecer en diferentes pedidos.
+### 6.2 Pedido y producto
 
-**Tipo de relación:** Por referencia.
+Relación: muchos a muchos (N:M).
 
-**Implementación:** El arreglo `productos` del pedido contiene los identificadores `id` de los productos relacionados.
+Un pedido puede contener varios productos.
 
-**Justificación:** Se utilizan referencias para reutilizar los productos del catálogo sin duplicar sus documentos completos dentro de cada pedido.
+Un producto puede aparecer en diferentes pedidos.
 
-### 6.3 Datos embebidos
+Implementación:
 
-En el modelo actual no se utilizan documentos completos de otras colecciones embebidos dentro de productos o pedidos.
+Cada pedido contiene un arreglo `productos` con documentos embebidos.
 
-El arreglo `productos` contiene identificadores y no documentos completos de productos.
+Cada detalle almacena:
 
-Esta decisión permite conservar la estructura de las interfaces TypeScript existentes.
+- Identificador del producto.
+- Nombre.
+- Precio.
+- Cantidad.
+- Subtotal.
 
-Para una versión posterior del sistema podría incorporarse un detalle de pedido con cantidades y precios históricos.
+Tipo de relación: documentos embebidos con referencia lógica al producto original.
 
-## 7. Integridad de los datos
+Justificación:
 
-Se establecen las siguientes reglas:
+Permite conservar los datos comerciales del producto en el momento de registrar el pedido.
 
-1. Cada documento debe tener un identificador `id` único dentro de su colección.
-2. El precio de un producto no puede ser negativo.
-3. El stock de un producto no puede ser negativo.
-4. Cada producto debe hacer referencia a una categoría existente.
-5. Los identificadores incluidos en un pedido deben corresponder a productos existentes.
-6. El total de un pedido no puede ser negativo.
-7. El estado del pedido debe corresponder a uno de los valores permitidos.
+Si posteriormente cambia el precio o el nombre del producto en el catálogo, el detalle histórico del pedido conserva los valores registrados.
 
-Estas reglas representan las validaciones previstas para el modelo.
+Además, facilita consultar pedidos sin recuperar individualmente cada producto.
 
-Su aplicación automática mediante esquemas de Mongoose corresponde a una etapa posterior del proyecto.
+### 6.3 Integridad referencial
 
-## 8. Script de inicialización
+MongoDB no aplica automáticamente claves foráneas entre estos identificadores String.
 
-El archivo `datos/semilla.js` permite inicializar la base de datos MongoDB `pokestock`.
+La integridad se controla mediante la lógica de la API.
 
-El script realiza las siguientes operaciones:
+Por ejemplo, el controlador de categorías impide eliminar categorías que tengan productos asociados.
 
-1. Selecciona la base de datos `pokestock`.
-2. Crea las colecciones `categorias`, `productos` y `pedidos`.
-3. Elimina los documentos existentes en esas tres colecciones.
-4. Inserta cinco categorías.
-5. Inserta cinco productos.
-6. Inserta cinco pedidos.
-7. Mantiene referencias coherentes entre las colecciones.
-8. Muestra las cantidades de documentos insertados.
+## 7. Control transaccional del inventario
 
-### Ejecución del script
+El inventario se administra desde el backend.
 
-Desde la carpeta principal del proyecto, ejecutar:
+Angular no debe descontar existencias directamente al registrar pedidos.
 
-```bash
-mongosh "mongodb://127.0.0.1:27017" datos/semilla.js
-```
+### Creación de pedidos
 
-### Validación realizada
+1. Angular envía la solicitud a Express.
+2. El controlador consulta los productos en MongoDB.
+3. Comprueba que existan unidades suficientes.
+4. Calcula los importes utilizando los precios almacenados.
+5. Descuenta las cantidades correspondientes.
+6. Registra el pedido.
+7. Confirma la transacción.
 
-El script fue ejecutado y probado durante el Avance 2.
+Si ocurre un error, la transacción se revierte.
 
-Se verificó la existencia de 15 documentos en MongoDB Compass, distribuidos en tres colecciones:
+### Cancelación de pedidos
+
+Cuando se cancela un pedido pendiente:
+
+1. Se comprueba su estado.
+2. Se restauran las existencias.
+3. Se actualiza el pedido a Cancelado.
+4. Se confirma la transacción.
+
+El sistema evita restaurar dos veces el inventario de un mismo pedido cancelado.
+
+### Configuración de MongoDB
+
+MongoDB funciona mediante un replica set de un nodo:
+
+`rs0`
+
+Esto permite utilizar transacciones de Mongoose.
+
+## 8. Validaciones
+
+Los esquemas Mongoose incluyen:
+
+- Campos obligatorios.
+- Identificadores únicos.
+- Enumeraciones.
+- Valores numéricos mínimos.
+- Validación de números enteros.
+- Eliminación de espacios innecesarios mediante trim.
+- Fechas automáticas de creación y modificación.
+
+La API utiliza códigos HTTP para comunicar resultados:
+
+- 200: operación correcta.
+- 201: registro creado.
+- 204: operación completada sin contenido.
+- 400: datos incorrectos.
+- 404: recurso inexistente.
+- 500: error interno.
+
+Los errores se gestionan mediante un middleware centralizado.
+
+## 9. Script de semilla
+
+Archivo:
+
+`backend/datos/semilla.js`
+
+La semilla utiliza exclusivamente la base:
+
+`pokestock_semilla`
+
+No modifica la base principal `pokestock_final`.
+
+### Datos generados
 
 | Colección | Documentos |
 |---|---:|
-| categorias | 5 |
-| productos | 5 |
-| pedidos | 5 |
-| **Total** | **15** |
+| categorias | 10 |
+| productos | 20 |
+| pedidos | 10 |
+| Total | 40 |
 
-**Advertencia:** El script elimina los documentos existentes antes de insertar los datos de prueba. Debe ejecutarse únicamente en un entorno de desarrollo o pruebas.
+### Casos límite
 
-## 9. Relación con Angular
+- Productos sin existencias.
+- Producto con precio cero.
+- Diferentes rarezas.
+- Diferentes tipos de producto.
+- Diferentes estados de pedidos.
+- Pedidos con distintas cantidades.
 
-Durante el Avance 2, el frontend Angular utiliza `json-server` para realizar las operaciones CRUD mediante HTTP.
+### Ejecución
 
-El archivo `frontend/db.json` continúa siendo la fuente de datos temporal de la aplicación.
+Desde la carpeta `backend`:
 
-El modelo MongoDB documentado aquí representa la estructura prevista para la base de datos definitiva.
+node datos/semilla.js --confirmar-semilla
 
-En una etapa posterior, una API REST desarrollada con Node.js y Express permitirá conectar Angular con MongoDB.
+El script elimina y vuelve a insertar los documentos de las tres colecciones de la base de pruebas.
 
-Por lo tanto, la implementación del modelo MongoDB no requiere modificar el CRUD existente durante el Avance 2.
+La operación se realiza mediante una transacción.
 
-## 10. Conclusión
+No debe utilizarse para reemplazar los datos de producción.
 
-El modelo de datos de PokeStock utiliza tres colecciones relacionadas: `categorias`, `productos` y `pedidos`.
+## 10. Integración con Angular
 
-Las relaciones por referencia permiten conservar la estructura de las entidades desarrolladas durante el Avance 1, reducir la duplicación de información y facilitar la evolución del sistema.
+Angular consume la API REST mediante servicios inyectables y HttpClient.
 
-El diseño documenta las colecciones, sus documentos de ejemplo, las relaciones y las decisiones de modelado necesarias para preparar la implementación de MongoDB.
+La dirección base se configura en:
+
+`frontend/src/environments/environment.ts`
+
+Los servicios principales son:
+
+- ProductoService
+- CategoriaService
+- PedidoService
+- CarritoService
+
+Las operaciones HTTP se realizan contra Express, que utiliza Mongoose para consultar y modificar MongoDB.
+
+JSON Server ya no es la fuente de datos utilizada por estos servicios.
+
+## 11. Estadísticas
+
+La API incluye:
+
+GET /api/productos/estadisticas
+
+Esta ruta utiliza agregación de MongoDB mediante `$group`.
+
+Permite consultar:
+
+- Cantidad total de productos.
+- Unidades disponibles.
+- Valor total del inventario.
+- Estadísticas agrupadas por categoría.
+
+También permite filtrar productos:
+
+GET /api/productos?categoria=CAT002
+
+## 12. Conclusión
+
+PokéStock utiliza una arquitectura de tres capas:
+
+1. Angular para la interfaz.
+2. Express y Mongoose para la lógica y las validaciones.
+3. MongoDB para la persistencia.
+
+Las relaciones entre categorías, productos y pedidos combinan referencias lógicas y documentos embebidos.
+
+El uso de transacciones permite registrar pedidos y modificar inventario de manera coordinada.
+
+El modelo está implementado y conectado con la aplicación Angular.
