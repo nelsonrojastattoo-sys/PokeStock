@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 
 import { Pedido } from '../models/Pedido';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ export class PedidoService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3001/api/pedidos';
+  private apiUrl = `${environment.apiUrl}/pedidos`;
 
   obtenerPedidos(): Observable<Pedido[]> {
     return this.http.get<Pedido[]>(this.apiUrl);

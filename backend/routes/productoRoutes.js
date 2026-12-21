@@ -2,6 +2,7 @@ const express = require('express');
 
 const {
   obtenerProductos,
+  obtenerEstadisticas,
   obtenerProductoPorId,
   crearProducto,
   actualizarProducto,
@@ -10,19 +11,22 @@ const {
 
 const router = express.Router();
 
-// Obtener todos los productos
+// Listar productos y filtrar por categoría
 router.get('/', obtenerProductos);
 
-// Obtener un producto por ID
+// Estadísticas del inventario
+router.get('/estadisticas', obtenerEstadisticas);
+
+// Consultar producto por ID
 router.get('/:id', obtenerProductoPorId);
 
-// Crear un producto
+// Crear producto
 router.post('/', crearProducto);
 
-// Actualizar un producto
+// Actualizar producto
 router.put('/:id', actualizarProducto);
 
-// Eliminar un producto
+// Eliminar producto
 router.delete('/:id', eliminarProducto);
 
 module.exports = router;

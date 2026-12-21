@@ -1,0 +1,228 @@
+# ============================================================
+# POKÉSTOCK - PRUEBAS DE API REST
+# Backend: Node.js + Express + MongoDB
+# Puerto: 3001
+#
+# Recomendado: extensión REST Client de VS Code
+#
+# IMPORTANTE:
+# Las operaciones POST, PUT, PATCH y DELETE modifican datos.
+# Ejecutarlas únicamente en un entorno de pruebas.
+# ============================================================
+
+@baseUrl = http://localhost:3001
+
+# ============================================================
+# 1. ESTADO DEL SERVIDOR
+# ============================================================
+
+### Comprobar funcionamiento de la API
+GET {{baseUrl}}/
+
+
+# ============================================================
+# 2. PRODUCTOS
+# ============================================================
+
+### Listar todos los productos
+GET {{baseUrl}}/api/productos
+
+
+### Consultar producto por ID
+GET {{baseUrl}}/api/productos/PROD012
+
+
+### Filtrar productos por categoría
+GET {{baseUrl}}/api/productos?categoria=CAT002
+
+
+### Consultar estadísticas del inventario
+GET {{baseUrl}}/api/productos/estadisticas
+
+
+### Crear producto temporal
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "id": "PROD-PRUEBA-HTTP",
+  "nombre": "Producto temporal de prueba",
+  "descripcion": "Producto para comprobar el funcionamiento de la API",
+  "precio": 2500,
+  "stock": 10,
+  "rareza": "Comun",
+  "tipoProducto": "Carta",
+  "categoriaId": "CAT002",
+  "imagen": ""
+}
+
+
+### Actualizar producto temporal
+PUT {{baseUrl}}/api/productos/PROD-PRUEBA-HTTP
+Content-Type: application/json
+
+{
+  "nombre": "Producto temporal actualizado",
+  "descripcion": "Actualización mediante API REST",
+  "precio": 3000,
+  "stock": 15,
+  "rareza": "Comun",
+  "tipoProducto": "Carta",
+  "categoriaId": "CAT002"
+}
+
+
+### Eliminar producto temporal
+DELETE {{baseUrl}}/api/productos/PROD-PRUEBA-HTTP
+
+
+# ============================================================
+# 3. CATEGORÍAS
+# ============================================================
+
+### Listar categorías
+GET {{baseUrl}}/api/categorias
+
+
+### Consultar categoría por ID
+GET {{baseUrl}}/api/categorias/CAT002
+
+
+### Crear categoría temporal
+POST {{baseUrl}}/api/categorias
+Content-Type: application/json
+
+{
+  "nombre": "Categoría temporal HTTP",
+  "descripcion": "Categoría creada para probar la API",
+  "fechaLanzamiento": "2026-12-01"
+}
+
+
+### Actualizar categoría temporal
+# Sustituir el ID por el devuelto al crear la categoría.
+PUT {{baseUrl}}/api/categorias/CAT-ID-TEMPORAL
+Content-Type: application/json
+
+{
+  "nombre": "Categoría HTTP actualizada",
+  "descripcion": "Prueba de actualización",
+  "fechaLanzamiento": "2026-12-15"
+}
+
+
+### Eliminar categoría temporal
+# Sustituir el ID por el devuelto al crear la categoría.
+DELETE {{baseUrl}}/api/categorias/CAT-ID-TEMPORAL
+
+
+# ============================================================
+# 4. PEDIDOS
+# ============================================================
+
+### Listar pedidos
+GET {{baseUrl}}/api/pedidos
+
+
+### Consultar pedido por ID
+# Utilizar un ID existente obtenido de la lista.
+GET {{baseUrl}}/api/pedidos/PEDIDO-ID-EXISTENTE
+
+
+### Crear pedido de prueba
+# ADVERTENCIA: esta operación descuenta inventario.
+# Ejecutar únicamente en una base de pruebas.
+POST {{baseUrl}}/api/pedidos
+Content-Type: application/json
+
+{
+  "id": "PEDIDO-PRUEBA-HTTP",
+  "codigoPedido": "Pedido-99999ZZZ",
+  "cliente": "Cliente de prueba HTTP",
+  "whatsapp": "88888888",
+  "fecha": "2026-12-21",
+  "productos": [
+    {
+      "productoId": "PROD-PRUEBA-HTTP",
+      "cantidad": 1
+    }
+  ],
+  "estado": "Pendiente",
+  "observaciones": "Pedido temporal para pruebas"
+}
+
+
+### Cancelar pedido temporal
+# ADVERTENCIA: la cancelación restaura inventario.
+PATCH {{baseUrl}}/api/pedidos/PEDIDO-PRUEBA-HTTP/estado
+Content-Type: application/json
+
+{
+  "estado": "Cancelado"
+}
+
+
+### Eliminar pedido temporal cancelado
+DELETE {{baseUrl}}/api/pedidos/PEDIDO-PRUEBA-HTTP
+
+
+# ============================================================
+# 5. PRUEBAS DE VALIDACIÓN
+# ============================================================
+
+### Error 400: producto con precio negativo
+POST {{baseUrl}}/api/productos
+Content-Type: application/json
+
+{
+  "id": "PROD-INVALIDO",
+  "nombre": "Producto inválido",
+  "precio": -100,
+  "stock": 5,
+  "rareza": "Comun",
+  "tipoProducto": "Carta",
+  "categoriaId": "CAT002"
+}
+
+
+### Error 400: categoría sin nombre
+POST {{baseUrl}}/api/categorias
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "descripcion": "Categoría inválida",
+  "fechaLanzamiento": "2026-12-01"
+}
+
+
+### Error 400: pedido sin productos
+POST {{baseUrl}}/api/pedidos
+Content-Type: application/json
+
+{
+  "id": "PEDIDO-INVALIDO",
+  "cliente": "Cliente de prueba",
+  "fecha": "2026-12-21",
+  "productos": []
+}
+
+
+# ============================================================
+# 6. ERRORES 404
+# ============================================================
+
+### Producto inexistente
+GET {{baseUrl}}/api/productos/NO-EXISTE
+
+
+### Categoría inexistente
+GET {{baseUrl}}/api/categorias/NO-EXISTE
+
+
+### Pedido inexistente
+GET {{baseUrl}}/api/pedidos/NO-EXISTE
+
+
+### Ruta desconocida
+GET {{baseUrl}}/api/ruta-inexistente

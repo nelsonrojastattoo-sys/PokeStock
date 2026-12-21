@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { Producto as ProductoModel } from '../models/Producto';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ export class ProductoService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3001/api/productos';
+  private apiUrl = `${environment.apiUrl}/productos`;
 
   obtenerProductos(): Observable<ProductoModel[]> {
     return this.http.get<ProductoModel[]>(this.apiUrl);

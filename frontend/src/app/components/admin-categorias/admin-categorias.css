@@ -1,0 +1,71 @@
+.admin-categorias {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.admin-categorias h2,
+.admin-categorias h3 {
+  margin-bottom: 16px;
+}
+
+.admin-categorias form {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  margin: 24px 0;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.admin-categorias input,
+.admin-categorias textarea {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.acciones button {
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.categoria {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.categoria h4 {
+  margin: 0 0 8px;
+}
+
+.mensaje-error {
+  color: #b42318;
+}
+
+.mensaje-exito {
+  color: #087443;
+}
+
+.eliminar {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .categoria {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

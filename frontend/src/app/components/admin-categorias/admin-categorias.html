@@ -1,0 +1,136 @@
+<section class="admin-categorias">
+
+  <h2>Administración de categorías</h2>
+
+  <p>
+    Registre, consulte y actualice las categorías de PokéStock.
+  </p>
+
+  @if (error()) {
+    <p class="mensaje-error" role="alert">
+      {{ error() }}
+    </p>
+  }
+
+  @if (mensaje()) {
+    <p class="mensaje-exito" role="status">
+      {{ mensaje() }}
+    </p>
+  }
+
+  <form (ngSubmit)="guardarCategoria()">
+
+    <h3>
+      {{ editando() ? 'Editar categoría' : 'Nueva categoría' }}
+    </h3>
+
+    <label for="nombre">
+      Nombre *
+    </label>
+
+    <input
+      id="nombre"
+      name="nombre"
+      type="text"
+      [(ngModel)]="nombre"
+      required
+      maxlength="100"
+    />
+
+    <label for="descripcion">
+      Descripción
+    </label>
+
+    <textarea
+      id="descripcion"
+      name="descripcion"
+      [(ngModel)]="descripcion"
+      rows="3"
+    ></textarea>
+
+    <label for="fecha">
+      Fecha de lanzamiento *
+    </label>
+
+    <input
+      id="fecha"
+      name="fecha"
+      type="date"
+      [(ngModel)]="fechaLanzamiento"
+      required
+    />
+
+    <div class="acciones">
+      <button
+        type="submit"
+        [disabled]="guardando()"
+      >
+        {{ guardando() ? 'Guardando...' : 'Guardar categoría' }}
+      </button>
+
+      @if (editando()) {
+        <button
+          type="button"
+          class="secundario"
+          (click)="cancelarEdicion()"
+        >
+          Cancelar
+        </button>
+      }
+    </div>
+
+  </form>
+
+  <h3>Categorías registradas</h3>
+
+  @if (cargando()) {
+    <p>Cargando categorías...</p>
+  } @else {
+
+    <div class="lista-categorias">
+
+      @for (categoria of categorias(); track categoria.id) {
+
+        <article class="categoria">
+
+          <div>
+            <h4>{{ categoria.nombre }}</h4>
+
+            <p>
+              {{ categoria.descripcion || 'Sin descripción' }}
+            </p>
+
+            <small>
+              Lanzamiento:
+              {{ categoria.fechaLanzamiento | date:'dd/MM/yyyy':'UTC' }}
+            </small>
+          </div>
+
+          <div class="acciones">
+            <button
+              type="button"
+              (click)="editarCategoria(categoria)"
+            >
+              Editar
+            </button>
+
+            <button
+              type="button"
+              class="eliminar"
+              (click)="eliminarCategoria(categoria)"
+            >
+              Eliminar
+            </button>
+          </div>
+
+        </article>
+
+      } @empty {
+        <p>No hay categorías registradas.</p>
+      }
+
+    </div>
+
+  }
+
+</section>
