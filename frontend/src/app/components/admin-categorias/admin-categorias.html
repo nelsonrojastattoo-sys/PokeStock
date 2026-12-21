@@ -83,53 +83,61 @@
 
   <h3>Categorías registradas</h3>
 
-  @if (cargando()) {
-    <p>Cargando categorías...</p>
-  } @else {
+  @switch (cargando()) {
 
-    <div class="lista-categorias">
+    @case (true) {
+      <p>Cargando categorías...</p>
+    }
 
-      @for (categoria of categorias(); track categoria.id) {
+    @case (false) {
 
-        <article class="categoria">
+      <div class="lista-categorias">
 
-          <div>
-            <h4>{{ categoria.nombre }}</h4>
+        @for (categoria of categorias(); track categoria.id) {
 
-            <p>
-              {{ categoria.descripcion || 'Sin descripción' }}
-            </p>
+          <article class="categoria">
 
-            <small>
-              Lanzamiento:
-              {{ categoria.fechaLanzamiento | date:'dd/MM/yyyy':'UTC' }}
-            </small>
-          </div>
+            <div>
+              <h4>{{ categoria.nombre }}</h4>
 
-          <div class="acciones">
-            <button
-              type="button"
-              (click)="editarCategoria(categoria)"
-            >
-              Editar
-            </button>
+              <p>
+                {{ categoria.descripcion || 'Sin descripción' }}
+              </p>
 
-            <button
-              type="button"
-              class="eliminar"
-              (click)="eliminarCategoria(categoria)"
-            >
-              Eliminar
-            </button>
-          </div>
+              <small>
+                Lanzamiento:
+                {{ categoria.fechaLanzamiento | date:'dd/MM/yyyy':'UTC' }}
+              </small>
+            </div>
 
-        </article>
+            <div class="acciones">
 
-      } @empty {
-        <p>No hay categorías registradas.</p>
-      }
+              <button
+                type="button"
+                (click)="editarCategoria(categoria)"
+              >
+                Editar
+              </button>
 
-    </div>
+              <button
+                type="button"
+                class="eliminar"
+                (click)="eliminarCategoria(categoria)"
+              >
+                Eliminar
+              </button>
+
+            </div>
+
+          </article>
+
+        } @empty {
+          <p>No hay categorías registradas.</p>
+        }
+
+      </div>
+
+    }
 
   }
 
