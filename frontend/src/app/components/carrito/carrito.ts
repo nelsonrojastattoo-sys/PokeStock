@@ -1,11 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
-import { firstValueFrom, forkJoin } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 
 import { CarritoService } from '../../services/carrito';
 import { PedidoService } from '../../services/pedido';
-import { ProductoService } from '../../services/producto';
 import { Pedido } from '../../models/Pedido';
-import { Producto } from '../../models/Producto';
 
 @Component({
   selector: 'app-carrito',
@@ -18,7 +16,6 @@ export class Carrito {
   carritoService = inject(CarritoService);
 
   private pedidoService = inject(PedidoService);
-  private productoService = inject(ProductoService);
 
   items = this.carritoService.items;
   cantidadTotal = this.carritoService.cantidadTotal;
@@ -73,7 +70,6 @@ export class Carrito {
       return;
     }
 
-    // Acepta números de Costa Rica con o sin código +506.
     const numeroLimpio = whatsapp.replace(/[\s()-]/g, '');
 
     if (!/^(?:\+506|506)?[2-9]\d{7}$/.test(numeroLimpio)) {
@@ -96,35 +92,7 @@ export class Carrito {
     this.procesando.set(true);
     this.mensaje.set('');
 
-    const productosModificados: Producto[] = [];
-
     try {
-
-      const productosActualizados = await firstValueFrom(
-        forkJoin(
-          itemsCompra.map(item =>
-            this.productoService.obtenerProducto(item.producto.id)
-          )
-        )
-      );
-
-      const sinStock = itemsCompra.find((item, indice) => {
-        const productoActual = productosActualizados[indice];
-
-        return (
-          !productoActual ||
-          !Number.isInteger(item.cantidad) ||
-          item.cantidad < 1 ||
-          item.cantidad > productoActual.stock
-        );
-      });
-
-      if (sinStock) {
-        this.mensaje.set(
-          `No hay suficientes existencias de ${sinStock.producto.nombre}.`
-        );
-        return;
-      }
 
       const codigoPedido = await firstValueFrom(
         this.pedidoService.generarCodigoPedido()
@@ -137,78 +105,40 @@ export class Carrito {
         whatsapp: whatsappNormalizado,
         fecha: new Date().toISOString(),
 
-        productos: itemsCompra.map((item, indice) => {
-          const productoActual = productosActualizados[indice];
-
-          return {
-            productoId: productoActual.id,
-            nombre: productoActual.nombre,
-            precio: productoActual.precio,
-            cantidad: item.cantidad,
-            subtotal: productoActual.precio * item.cantidad
-          };
-        }),
+        productos: itemsCompra.map(item => ({
+          productoId: item.producto.id,
+          nombre: item.producto.nombre,
+          precio: item.producto.precio,
+          cantidad: item.cantidad,
+          subtotal: item.producto.precio * item.cantidad
+        })),
 
         total: itemsCompra.reduce(
-          (total, item, indice) =>
-            total +
-            productosActualizados[indice].precio * item.cantidad,
+          (total, item) =>
+            total + item.producto.precio * item.cantidad,
           0
         ),
 
         estado: 'Pendiente'
       };
 
-      for (let i = 0; i < itemsCompra.length; i++) {
-
-        const producto = productosActualizados[i];
-        const cantidad = itemsCompra[i].cantidad;
-
-        const nuevoStock = producto.stock - cantidad;
-
-        await firstValueFrom(
-          this.productoService.actualizarStock(
-            producto.id,
-            nuevoStock
-          )
-        );
-
-        productosModificados.push(producto);
-      }
-
-      await firstValueFrom(
+      const pedidoGuardado = await firstValueFrom(
         this.pedidoService.crearPedido(pedido)
       );
 
       this.carritoService.vaciarCarrito();
+
       this.nombreCliente = '';
       this.whatsappCliente = '';
 
       this.mensaje.set(
-        `Pedido ${codigoPedido} registrado correctamente. Inventario actualizado. Nos comunicaremos por WhatsApp para coordinar el pago.`
+        `Pedido ${pedidoGuardado.codigoPedido || pedidoGuardado.id} registrado correctamente. Inventario actualizado. Nos comunicaremos por WhatsApp para coordinar el pago.`
       );
 
     } catch {
 
-      let restauracionCompleta = true;
-
-      for (const producto of productosModificados) {
-        try {
-          await firstValueFrom(
-            this.productoService.actualizarStock(
-              producto.id,
-              producto.stock
-            )
-          );
-        } catch {
-          restauracionCompleta = false;
-        }
-      }
-
       this.mensaje.set(
-        restauracionCompleta
-          ? 'No se pudo completar la compra. Verifique el pedido antes de intentar nuevamente.'
-          : 'Ocurrió un error al actualizar el inventario. Se requiere revisión administrativa antes de intentar nuevamente.'
+        'No se pudo completar la compra. Verifique las existencias y el estado del pedido antes de intentar nuevamente.'
       );
 
     } finally {

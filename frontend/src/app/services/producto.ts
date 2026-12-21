@@ -11,18 +11,23 @@ export class ProductoService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/productos';
+  private apiUrl = 'http://localhost:3001/api/productos';
 
   obtenerProductos(): Observable<ProductoModel[]> {
     return this.http.get<ProductoModel[]>(this.apiUrl);
   }
 
   obtenerProducto(id: string): Observable<ProductoModel> {
-    return this.http.get<ProductoModel>(`${this.apiUrl}/${id}`);
+    return this.http.get<ProductoModel>(
+      `${this.apiUrl}/${id}`
+    );
   }
 
   crearProducto(producto: ProductoModel): Observable<ProductoModel> {
-    return this.http.post<ProductoModel>(this.apiUrl, producto);
+    return this.http.post<ProductoModel>(
+      this.apiUrl,
+      producto
+    );
   }
 
   actualizarProducto(producto: ProductoModel): Observable<ProductoModel> {
@@ -32,14 +37,19 @@ export class ProductoService {
     );
   }
 
-  actualizarStock(id: string, nuevoStock: number): Observable<ProductoModel> {
-    return this.http.patch<ProductoModel>(
+  actualizarStock(
+    id: string,
+    nuevoStock: number
+  ): Observable<ProductoModel> {
+    return this.http.put<ProductoModel>(
       `${this.apiUrl}/${id}`,
       { stock: nuevoStock }
     );
   }
 
   eliminarProducto(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    return this.http.delete<void>(
+      `${this.apiUrl}/${id}`
+    );
   }
 }
