@@ -1,0 +1,462 @@
+{
+  "categorias": [
+    {
+      "id": "CAT001",
+      "nombre": "Cartas individuales",
+      "descripcion": "Cartas individuales Pokémon TCG",
+      "fechaLanzamiento": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "CAT002",
+      "nombre": "Booster Pack",
+      "descripcion": "Sobres y paquetes de refuerzo Pokémon TCG 2026",
+      "fechaLanzamiento": "2026-01-01T18:00:00.000Z"
+    },
+    {
+      "id": "CAT003",
+      "nombre": "Elite Trainer Box",
+      "descripcion": "Cajas Elite Trainer Box Pokémon TCG",
+      "fechaLanzamiento": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "CAT004",
+      "nombre": "Promo Packs",
+      "descripcion": "Cajas y colecciones promocionales Pokémon TCG",
+      "fechaLanzamiento": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "productos": [
+    {
+      "id": "PROD001",
+      "nombre": "Pikachu - 30th Celebration",
+      "descripcion": "Carta individual de Pikachu de la colección conmemorativa del 30 aniversario de Pokémon TCG.",
+      "precio": 12000,
+      "stock": 14,
+      "rareza": "Rara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://mcdn.pokemon.com/pokemon-prod/image/upload/c_limit,w_1920/f_auto/v1/live/static-assets/content-assets/cms2/img/trading-card-game/_tiles/30th/announce/inline/site_search/30th_EN_36.png"
+    },
+    {
+      "id": "PROD002",
+      "nombre": "Mewtwo ex - 30th Celebration",
+      "descripcion": "Carta individual Mewtwo ex de la expansión 30th Celebration.",
+      "precio": 18500,
+      "stock": 2,
+      "rareza": "UltraRara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_157.png"
+    },
+    {
+      "id": "PROD003",
+      "nombre": "Mew ex - 30th Celebration",
+      "descripcion": "Carta individual Mew ex de la colección conmemorativa.",
+      "precio": 22000,
+      "stock": 2,
+      "rareza": "UltraRara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_158.png"
+    },
+    {
+      "id": "PROD004",
+      "nombre": "Umbreon ex - 30th Celebration",
+      "descripcion": "Carta individual Umbreon ex de la expansión del 30 aniversario.",
+      "precio": 28000,
+      "stock": 3,
+      "rareza": "UltraRara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_92.png"
+    },
+    {
+      "id": "PROD005",
+      "nombre": "Salamence ex - 30th Celebration",
+      "descripcion": "Carta individual Salamence ex de la colección 30th Celebration.",
+      "precio": 16000,
+      "stock": 7,
+      "rareza": "UltraRara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_156.png"
+    },
+    {
+      "id": "PROD006",
+      "nombre": "Greninja ex - 30th Celebration",
+      "descripcion": "Carta individual Greninja ex de la colección conmemorativa.",
+      "precio": 19500,
+      "stock": 5,
+      "rareza": "UltraRara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://assets.pokemon.com/static-assets/content-assets/cms2/img/cards/web/30TH/30TH_EN_148.png"
+    },
+    {
+      "id": "PROD007",
+      "nombre": "Nidorina - 30th Celebration Promo",
+      "descripcion": "Carta promocional de Nidorina incluida en productos de la colección del 30 aniversario.",
+      "precio": 7500,
+      "stock": 12,
+      "rareza": "Rara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://www.pokemon.com/static-assets/content-assets/cms2/img/cards/web/MEP/MEP_EN_101.png"
+    },
+    {
+      "id": "PROD008",
+      "nombre": "Articuno - 30th Celebration promo",
+      "descripcion": "Carta promocional de Articuno de la colección con póster del 30 aniversario.",
+      "precio": 6500,
+      "stock": 10,
+      "rareza": "Rara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/cards/full/MEP/MEP_EN_97.png"
+    },
+    {
+      "id": "PROD009",
+      "nombre": "Zapdos - 30th Celebration promo",
+      "descripcion": "Carta promocional de Zapdos de la colección con póster del 30 aniversario.",
+      "precio": 6500,
+      "stock": 9,
+      "rareza": "Rara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/cards/full/MEP/MEP_EN_98.png"
+    },
+    {
+      "id": "PROD010",
+      "nombre": "Moltres - 30th Celebration Promo",
+      "descripcion": "Carta promocional de Moltres de la colección con póster del 30 aniversario.",
+      "precio": 6500,
+      "stock": 0,
+      "rareza": "Rara",
+      "tipoProducto": "Carta",
+      "categoriaId": "CAT001",
+      "imagen": "https://mcdn.pokemon.com/image/upload/c_limit,w_2000/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/cards/full/MEP/MEP_EN_96.png"
+    },
+    {
+      "id": "PROD011",
+      "nombre": "30th Celebration Booster Pack",
+      "descripcion": "Sobre de refuerzo de Pokémon TCG 30th Celebration con cartas holográficas.",
+      "precio": 4500,
+      "stock": 33,
+      "rareza": "Comun",
+      "tipoProducto": "Sobre",
+      "categoriaId": "CAT002",
+      "imagen": "https://d1i787aglh9bmb.cloudfront.net/assets/img/me-expansions/thirty/expansion_highlights/en-us/booster-packs.png"
+    },
+    {
+      "id": "PROD012",
+      "nombre": "30th Celebration Booster Bundle 2026",
+      "descripcion": "Paquete de seis sobres de refuerzo de la expansión 30th Celebration.",
+      "precio": 26000,
+      "stock": 15,
+      "rareza": "Infrecuente",
+      "tipoProducto": "Sobre",
+      "categoriaId": "CAT002",
+      "imagen": "https://mcdn.pokemon.com/image/upload/c_fit,w_1023,h_575/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/trading-card-game/tiles/30th/product-showcase/inline/booster-bundle-en.png"
+    },
+    {
+      "id": "PROD013",
+      "nombre": "30th Celebration Knock Out Collection",
+      "descripcion": "Colección con carta promocional de Eevee, moneda y dos sobres de 30th Celebration.",
+      "precio": 14500,
+      "stock": 8,
+      "rareza": "Comun",
+      "tipoProducto": "Sobre",
+      "categoriaId": "CAT002",
+      "imagen": "https://mcdn.pokemon.com/image/upload/c_fit,w_1023,h_575/f_auto/q_auto:best/v1/live/pcom-cms/static-assets/cms3/us/img/trading-card-game/tiles/30th/product-showcase/inline/knock-out-collection-en.png"
+    },
+    {
+      "id": "PROD014",
+      "nombre": "30th Celebration Elite Trainer Box",
+      "descripcion": "Caja de entrenador élite con nueve sobres, carta promocional de Nidorina y accesorios de juego.",
+      "precio": 48000,
+      "stock": 5,
+      "rareza": "Rara",
+      "tipoProducto": "ETB",
+      "categoriaId": "CAT003",
+      "imagen": "https://www.pokemon.com/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2026/30th-celebration-elite-trainer-box/30th-celebration-elite-trainer-box-169-en.png"
+    },
+    {
+      "id": "PROD016",
+      "nombre": "Mega Evolution Delta Reign Elite Trainer Box",
+      "descripcion": "Elite Trainer Box de la expansión Mega Evolution Delta Reign de 2026.",
+      "precio": 42000,
+      "stock": 7,
+      "rareza": "Rara",
+      "tipoProducto": "ETB",
+      "categoriaId": "CAT003",
+      "imagen": "https://mcdn.pokemon.com/pokemon-prod/image/upload/c_limit,w_1920/f_auto/v1/live/pcom-cms/static-assets/cms3/us/img/trading-card-game/tiles/me/me06/product-showcase/inline/elite-trainer-box-en.png"
+    },
+    {
+      "id": "PROD017",
+      "nombre": "30th Celebration Poster Collection",
+      "descripcion": "Colección con póster, tres cartas promocionales de Pokémon legendarios y tres sobres de refuerzo.",
+      "precio": 24000,
+      "stock": 10,
+      "rareza": "Rara",
+      "tipoProducto": "BoosterBox",
+      "categoriaId": "CAT004",
+      "imagen": "https://www.pokemon.com/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2026/30th-poster-collection/30th-poster-collection-169-en.png"
+    },
+    {
+      "id": "PROD018",
+      "nombre": "30th Celebration Sylveon ex Box",
+      "descripcion": "Caja especial de Sylveon ex con carta promocional, carta gigante y cuatro sobres de refuerzo.",
+      "precio": 32000,
+      "stock": 5,
+      "rareza": "UltraRara",
+      "tipoProducto": "BoosterBox",
+      "categoriaId": "CAT004",
+      "imagen": "https://www.pokemon.com/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2026/30th-celebration-sylveon-ex-box-greninja-ex-box/30th-celebration-sylveon-ex-box-greninja-ex-box-169-en.png"
+    },
+    {
+      "id": "PROD019",
+      "nombre": "30th Celebration Greninja ex Box",
+      "descripcion": "Caja especial de Greninja ex con carta promocional, carta gigante y cuatro sobres de refuerzo.",
+      "precio": 32000,
+      "stock": 0,
+      "rareza": "UltraRara",
+      "tipoProducto": "BoosterBox",
+      "categoriaId": "CAT004",
+      "imagen": "https://www.pokemon.com/static-assets/content-assets/cms2/img/trading-card-game/series/incrementals/2026/30th-celebration-sylveon-ex-box-greninja-ex-box/30th-celebration-sylveon-ex-box-greninja-ex-box-169-en.png"
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "u7P-ycZAXcM",
+      "codigoPedido": "Pedido-00001AAA",
+      "cliente": "Test",
+      "whatsapp": "+50600000000",
+      "fecha": "2026-12-20T00:26:26.933Z",
+      "productos": [
+        {
+          "productoId": "PROD001",
+          "nombre": "Pikachu - 30th Celebration",
+          "precio": 12000,
+          "cantidad": 1,
+          "subtotal": 12000
+        },
+        {
+          "productoId": "PROD002",
+          "nombre": "Mewtwo ex - 30th Celebration",
+          "precio": 18500,
+          "cantidad": 1,
+          "subtotal": 18500
+        },
+        {
+          "productoId": "PROD003",
+          "nombre": "Mew ex - 30th Celebration",
+          "precio": 22000,
+          "cantidad": 1,
+          "subtotal": 22000
+        },
+        {
+          "productoId": "PROD004",
+          "nombre": "Umbreon ex - 30th Celebration",
+          "precio": 28000,
+          "cantidad": 1,
+          "subtotal": 28000
+        }
+      ],
+      "total": 80500,
+      "estado": "Cancelado"
+    },
+    {
+      "id": "awej2Ikcd3g",
+      "codigoPedido": "Pedido-00002AAA",
+      "cliente": "Nelson Rojas",
+      "whatsapp": "+50600000000",
+      "fecha": "2026-12-20T00:38:08.654Z",
+      "productos": [
+        {
+          "productoId": "PROD002",
+          "nombre": "Mewtwo ex - 30th Celebration",
+          "precio": 18500,
+          "cantidad": 5,
+          "subtotal": 92500
+        },
+        {
+          "productoId": "PROD003",
+          "nombre": "Mew ex - 30th Celebration",
+          "precio": 22000,
+          "cantidad": 4,
+          "subtotal": 88000
+        },
+        {
+          "productoId": "PROD004",
+          "nombre": "Umbreon ex - 30th Celebration",
+          "precio": 28000,
+          "cantidad": 1,
+          "subtotal": 28000
+        }
+      ],
+      "total": 208500,
+      "estado": "Enviado"
+    },
+    {
+      "id": "fVilb_rRkOo",
+      "codigoPedido": "Pedido-00003AAA",
+      "cliente": "Prueba pagado",
+      "whatsapp": "+50600000000",
+      "fecha": "2026-12-20T00:44:32.085Z",
+      "productos": [
+        {
+          "productoId": "PROD001",
+          "nombre": "Pikachu - 30th Celebration",
+          "precio": 12000,
+          "cantidad": 1,
+          "subtotal": 12000
+        },
+        {
+          "productoId": "PROD002",
+          "nombre": "Mewtwo ex - 30th Celebration",
+          "precio": 18500,
+          "cantidad": 1,
+          "subtotal": 18500
+        }
+      ],
+      "total": 30500,
+      "estado": "Confirmado"
+    },
+    {
+      "id": "Z35NI648gLw",
+      "codigoPedido": "Pedido-00004AAA",
+      "cliente": "Prueba pendiente",
+      "whatsapp": "+50600000000",
+      "fecha": "2026-12-20T00:46:46.803Z",
+      "productos": [
+        {
+          "productoId": "PROD011",
+          "nombre": "30th Celebration Booster Pack",
+          "precio": 4500,
+          "cantidad": 2,
+          "subtotal": 9000
+        },
+        {
+          "productoId": "PROD012",
+          "nombre": "30th Celebration Booster Bundle",
+          "precio": 26000,
+          "cantidad": 1,
+          "subtotal": 26000
+        }
+      ],
+      "total": 35000,
+      "estado": "Cancelado"
+    },
+    {
+      "id": "PED1797820039376",
+      "codigoPedido": "Pedido-00005AAA",
+      "cliente": "Prueba con mongo",
+      "whatsapp": "+50688888888",
+      "fecha": "2026-12-21T02:27:19.384Z",
+      "productos": [
+        {
+          "productoId": "PROD012",
+          "nombre": "30th Celebration Booster Bundle",
+          "precio": 26000,
+          "cantidad": 1,
+          "subtotal": 26000
+        }
+      ],
+      "total": 26000,
+      "estado": "Cancelado"
+    },
+    {
+      "id": "PED1798319028719",
+      "codigoPedido": "Pedido-00006AAA",
+      "cliente": "Nelson Rojas",
+      "whatsapp": "+50688888888",
+      "fecha": "2026-12-26T21:03:48.752Z",
+      "productos": [
+        {
+          "productoId": "PROD011",
+          "nombre": "30th Celebration Booster Pack",
+          "precio": 4500,
+          "cantidad": 1,
+          "subtotal": 4500
+        },
+        {
+          "productoId": "PROD019",
+          "nombre": "30th Celebration Greninja ex Box",
+          "precio": 32000,
+          "cantidad": 1,
+          "subtotal": 32000
+        }
+      ],
+      "total": 36500,
+      "estado": "Enviado"
+    },
+    {
+      "id": "PED1798320129920",
+      "codigoPedido": "Pedido-00007AAA",
+      "cliente": "Nelson Rojas",
+      "whatsapp": "+50688888888",
+      "fecha": "2026-12-26T21:22:09.929Z",
+      "productos": [
+        {
+          "productoId": "PROD014",
+          "nombre": "30th Celebration Elite Trainer Box",
+          "precio": 48000,
+          "cantidad": 1,
+          "subtotal": 48000
+        },
+        {
+          "productoId": "PROD019",
+          "nombre": "30th Celebration Greninja ex Box",
+          "precio": 32000,
+          "cantidad": 1,
+          "subtotal": 32000
+        }
+      ],
+      "total": 80000,
+      "estado": "Pendiente"
+    },
+    {
+      "id": "PED1798320459289",
+      "codigoPedido": "Pedido-00008AAA",
+      "cliente": "Nelson Rojas",
+      "whatsapp": "+50688888888",
+      "fecha": "2026-12-26T21:27:39.295Z",
+      "productos": [
+        {
+          "productoId": "PROD011",
+          "nombre": "30th Celebration Booster Pack",
+          "precio": 4500,
+          "cantidad": 1,
+          "subtotal": 4500
+        }
+      ],
+      "total": 4500,
+      "estado": "Enviado"
+    },
+    {
+      "id": "PED1798320917181",
+      "codigoPedido": "Pedido-00009AAA",
+      "cliente": "Nelson Prueba",
+      "whatsapp": "+50688888888",
+      "fecha": "2026-12-26T21:35:17.188Z",
+      "productos": [
+        {
+          "productoId": "PROD014",
+          "nombre": "30th Celebration Elite Trainer Box",
+          "precio": 48000,
+          "cantidad": 1,
+          "subtotal": 48000
+        },
+        {
+          "productoId": "PROD011",
+          "nombre": "30th Celebration Booster Pack",
+          "precio": 4500,
+          "cantidad": 1,
+          "subtotal": 4500
+        }
+      ],
+      "total": 52500,
+      "estado": "Cancelado"
+    }
+  ]
+}

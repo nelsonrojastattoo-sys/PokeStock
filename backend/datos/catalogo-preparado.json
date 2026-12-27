@@ -1,0 +1,496 @@
+{
+  "categorias": [
+    {
+      "id": "cat-01",
+      "nombre": "Scarlet & Violet",
+      "descripcion": "Expansión Pokémon TCG Scarlet & Violet",
+      "fechaLanzamiento": "2023-01-15T00:00:00.000Z"
+    },
+    {
+      "id": "cat-02",
+      "nombre": "Paldea Evolved",
+      "descripcion": "Expansión Pokémon TCG Paldea Evolved",
+      "fechaLanzamiento": "2023-02-15T00:00:00.000Z"
+    },
+    {
+      "id": "cat-03",
+      "nombre": "Obsidian Flames",
+      "descripcion": "Expansión Pokémon TCG Obsidian Flames",
+      "fechaLanzamiento": "2023-03-15T00:00:00.000Z"
+    },
+    {
+      "id": "cat-04",
+      "nombre": "151",
+      "descripcion": "Expansión Pokémon TCG 151",
+      "fechaLanzamiento": "2023-04-15T00:00:00.000Z"
+    },
+    {
+      "id": "cat-05",
+      "nombre": "Paradox Rift",
+      "descripcion": "Expansión Pokémon TCG Paradox Rift",
+      "fechaLanzamiento": "2023-05-15T00:00:00.000Z"
+    },
+    {
+      "id": "cat-06",
+      "nombre": "Paldean Fates",
+      "descripcion": "Expansión Pokémon TCG Paldean Fates",
+      "fechaLanzamiento": "2024-06-15T00:00:00.000Z"
+    },
+    {
+      "id": "cat-07",
+      "nombre": "Temporal Forces",
+      "descripcion": "Expansión Pokémon TCG Temporal Forces",
+      "fechaLanzamiento": "2024-07-15T00:00:00.000Z"
+    },
+    {
+      "id": "cat-08",
+      "nombre": "Twilight Masquerade",
+      "descripcion": "Expansión Pokémon TCG Twilight Masquerade",
+      "fechaLanzamiento": "2024-08-15T00:00:00.000Z"
+    },
+    {
+      "id": "cat-09",
+      "nombre": "Stellar Crown",
+      "descripcion": "Expansión Pokémon TCG Stellar Crown",
+      "fechaLanzamiento": "2024-09-15T00:00:00.000Z"
+    },
+    {
+      "id": "cat-10",
+      "nombre": "Surging Sparks",
+      "descripcion": "Expansión Pokémon TCG Surging Sparks",
+      "fechaLanzamiento": "2024-10-15T00:00:00.000Z"
+    }
+  ],
+  "productos": [
+    {
+      "id": "prod-01",
+      "nombre": "Pikachu",
+      "descripcion": "Producto Pokémon TCG: Pikachu",
+      "precio": 2500,
+      "stock": 10,
+      "rareza": "Comun",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-01",
+      "imagen": ""
+    },
+    {
+      "id": "prod-02",
+      "nombre": "Charizard ex",
+      "descripcion": "Producto Pokémon TCG: Charizard ex",
+      "precio": 15000,
+      "stock": 5,
+      "rareza": "UltraRara",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-02",
+      "imagen": ""
+    },
+    {
+      "id": "prod-03",
+      "nombre": "Mew ex",
+      "descripcion": "Producto Pokémon TCG: Mew ex",
+      "precio": 12000,
+      "stock": 8,
+      "rareza": "UltraRara",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-03",
+      "imagen": ""
+    },
+    {
+      "id": "prod-04",
+      "nombre": "Gardevoir ex",
+      "descripcion": "Producto Pokémon TCG: Gardevoir ex",
+      "precio": 8500,
+      "stock": 6,
+      "rareza": "Rara",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-04",
+      "imagen": ""
+    },
+    {
+      "id": "prod-05",
+      "nombre": "Miraidon ex",
+      "descripcion": "Producto Pokémon TCG: Miraidon ex",
+      "precio": 9000,
+      "stock": 7,
+      "rareza": "Rara",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-05",
+      "imagen": ""
+    },
+    {
+      "id": "prod-06",
+      "nombre": "Koraidon ex",
+      "descripcion": "Producto Pokémon TCG: Koraidon ex",
+      "precio": 8500,
+      "stock": 4,
+      "rareza": "Rara",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-06",
+      "imagen": ""
+    },
+    {
+      "id": "prod-07",
+      "nombre": "Lucario",
+      "descripcion": "Producto Pokémon TCG: Lucario",
+      "precio": 3500,
+      "stock": 12,
+      "rareza": "Infrecuente",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-07",
+      "imagen": ""
+    },
+    {
+      "id": "prod-08",
+      "nombre": "Gengar",
+      "descripcion": "Producto Pokémon TCG: Gengar",
+      "precio": 4500,
+      "stock": 9,
+      "rareza": "Rara",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-08",
+      "imagen": ""
+    },
+    {
+      "id": "prod-09",
+      "nombre": "Umbreon",
+      "descripcion": "Producto Pokémon TCG: Umbreon",
+      "precio": 11000,
+      "stock": 3,
+      "rareza": "UltraRara",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-09",
+      "imagen": ""
+    },
+    {
+      "id": "prod-10",
+      "nombre": "Eevee",
+      "descripcion": "Producto Pokémon TCG: Eevee",
+      "precio": 2000,
+      "stock": 20,
+      "rareza": "Comun",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-10",
+      "imagen": ""
+    },
+    {
+      "id": "prod-11",
+      "nombre": "Sobre Scarlet & Violet",
+      "descripcion": "Producto Pokémon TCG: Sobre Scarlet & Violet",
+      "precio": 3000,
+      "stock": 25,
+      "rareza": "Comun",
+      "tipoProducto": "Sobre",
+      "categoriaId": "cat-01",
+      "imagen": ""
+    },
+    {
+      "id": "prod-12",
+      "nombre": "Sobre Paldea Evolved",
+      "descripcion": "Producto Pokémon TCG: Sobre Paldea Evolved",
+      "precio": 3000,
+      "stock": 18,
+      "rareza": "Comun",
+      "tipoProducto": "Sobre",
+      "categoriaId": "cat-02",
+      "imagen": ""
+    },
+    {
+      "id": "prod-13",
+      "nombre": "Sobre Obsidian Flames",
+      "descripcion": "Producto Pokémon TCG: Sobre Obsidian Flames",
+      "precio": 3500,
+      "stock": 15,
+      "rareza": "Comun",
+      "tipoProducto": "Sobre",
+      "categoriaId": "cat-03",
+      "imagen": ""
+    },
+    {
+      "id": "prod-14",
+      "nombre": "Sobre Pokémon 151",
+      "descripcion": "Producto Pokémon TCG: Sobre Pokémon 151",
+      "precio": 4500,
+      "stock": 0,
+      "rareza": "Comun",
+      "tipoProducto": "Sobre",
+      "categoriaId": "cat-04",
+      "imagen": ""
+    },
+    {
+      "id": "prod-15",
+      "nombre": "ETB Paldean Fates",
+      "descripcion": "Producto Pokémon TCG: ETB Paldean Fates",
+      "precio": 35000,
+      "stock": 4,
+      "rareza": "Rara",
+      "tipoProducto": "ETB",
+      "categoriaId": "cat-05",
+      "imagen": ""
+    },
+    {
+      "id": "prod-16",
+      "nombre": "ETB Temporal Forces",
+      "descripcion": "Producto Pokémon TCG: ETB Temporal Forces",
+      "precio": 32000,
+      "stock": 5,
+      "rareza": "Rara",
+      "tipoProducto": "ETB",
+      "categoriaId": "cat-06",
+      "imagen": ""
+    },
+    {
+      "id": "prod-17",
+      "nombre": "ETB Stellar Crown",
+      "descripcion": "Producto Pokémon TCG: ETB Stellar Crown",
+      "precio": 34000,
+      "stock": 3,
+      "rareza": "Rara",
+      "tipoProducto": "ETB",
+      "categoriaId": "cat-07",
+      "imagen": ""
+    },
+    {
+      "id": "prod-18",
+      "nombre": "Booster Box Paradox Rift",
+      "descripcion": "Producto Pokémon TCG: Booster Box Paradox Rift",
+      "precio": 85000,
+      "stock": 2,
+      "rareza": "Rara",
+      "tipoProducto": "BoosterBox",
+      "categoriaId": "cat-08",
+      "imagen": ""
+    },
+    {
+      "id": "prod-19",
+      "nombre": "Booster Box Surging Sparks",
+      "descripcion": "Producto Pokémon TCG: Booster Box Surging Sparks",
+      "precio": 95000,
+      "stock": 0,
+      "rareza": "Rara",
+      "tipoProducto": "BoosterBox",
+      "categoriaId": "cat-09",
+      "imagen": ""
+    },
+    {
+      "id": "prod-20",
+      "nombre": "Carta promocional de prueba",
+      "descripcion": "Producto Pokémon TCG: Carta promocional de prueba",
+      "precio": 0,
+      "stock": 1,
+      "rareza": "Secreta",
+      "tipoProducto": "Carta",
+      "categoriaId": "cat-10",
+      "imagen": ""
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "pedido-01",
+      "codigoPedido": "Pedido-00001AAA",
+      "cliente": "Cliente de prueba 1",
+      "whatsapp": "88880001",
+      "fecha": "2026-12-01T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-01",
+          "nombre": "Pikachu",
+          "precio": 2500,
+          "cantidad": 2,
+          "subtotal": 5000
+        }
+      ],
+      "total": 5000,
+      "estado": "Pendiente",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "pedido-02",
+      "codigoPedido": "Pedido-00002AAA",
+      "cliente": "Cliente de prueba 2",
+      "whatsapp": "88880002",
+      "fecha": "2026-12-02T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-02",
+          "nombre": "Charizard ex",
+          "precio": 15000,
+          "cantidad": 1,
+          "subtotal": 15000
+        }
+      ],
+      "total": 15000,
+      "estado": "Confirmado",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "pedido-03",
+      "codigoPedido": "Pedido-00003AAA",
+      "cliente": "Cliente de prueba 3",
+      "whatsapp": "88880003",
+      "fecha": "2026-12-03T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-03",
+          "nombre": "Mew ex",
+          "precio": 12000,
+          "cantidad": 1,
+          "subtotal": 12000
+        }
+      ],
+      "total": 12000,
+      "estado": "Preparando",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "pedido-04",
+      "codigoPedido": "Pedido-00004AAA",
+      "cliente": "Cliente de prueba 4",
+      "whatsapp": "88880004",
+      "fecha": "2026-12-04T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-04",
+          "nombre": "Gardevoir ex",
+          "precio": 8500,
+          "cantidad": 2,
+          "subtotal": 17000
+        }
+      ],
+      "total": 17000,
+      "estado": "Enviado",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "pedido-05",
+      "codigoPedido": "Pedido-00005AAA",
+      "cliente": "Cliente de prueba 5",
+      "whatsapp": "88880005",
+      "fecha": "2026-12-05T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-05",
+          "nombre": "Miraidon ex",
+          "precio": 9000,
+          "cantidad": 1,
+          "subtotal": 9000
+        }
+      ],
+      "total": 9000,
+      "estado": "Entregado",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "pedido-06",
+      "codigoPedido": "Pedido-00006AAA",
+      "cliente": "Cliente de prueba 6",
+      "whatsapp": "88880006",
+      "fecha": "2026-12-06T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-06",
+          "nombre": "Koraidon ex",
+          "precio": 8500,
+          "cantidad": 1,
+          "subtotal": 8500
+        }
+      ],
+      "total": 8500,
+      "estado": "Cancelado",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "pedido-07",
+      "codigoPedido": "Pedido-00007AAA",
+      "cliente": "Cliente de prueba 7",
+      "whatsapp": "88880007",
+      "fecha": "2026-12-07T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-07",
+          "nombre": "Lucario",
+          "precio": 3500,
+          "cantidad": 2,
+          "subtotal": 7000
+        }
+      ],
+      "total": 7000,
+      "estado": "Pendiente",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "pedido-08",
+      "codigoPedido": "Pedido-00008AAA",
+      "cliente": "Cliente de prueba 8",
+      "whatsapp": "88880008",
+      "fecha": "2026-12-08T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-08",
+          "nombre": "Gengar",
+          "precio": 4500,
+          "cantidad": 1,
+          "subtotal": 4500
+        }
+      ],
+      "total": 4500,
+      "estado": "Confirmado",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "pedido-09",
+      "codigoPedido": "Pedido-00009AAA",
+      "cliente": "Cliente de prueba 9",
+      "whatsapp": "88880009",
+      "fecha": "2026-12-09T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-09",
+          "nombre": "Umbreon",
+          "precio": 11000,
+          "cantidad": 1,
+          "subtotal": 11000
+        }
+      ],
+      "total": 11000,
+      "estado": "Preparando",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "pedido-10",
+      "codigoPedido": "Pedido-00010AAA",
+      "cliente": "Cliente de prueba 10",
+      "whatsapp": "88880010",
+      "fecha": "2026-12-10T00:00:00.000Z",
+      "productos": [
+        {
+          "productoId": "prod-10",
+          "nombre": "Eevee",
+          "precio": 2000,
+          "cantidad": 2,
+          "subtotal": 4000
+        }
+      ],
+      "total": 4000,
+      "estado": "Enviado",
+      "observaciones": "Pedido generado para pruebas académicas"
+    },
+    {
+      "id": "PED1798324236472",
+      "codigoPedido": "Pedido-00011AAA",
+      "cliente": "Nelson Rojas",
+      "whatsapp": "+50688888888",
+      "fecha": "2026-12-26T22:30:36.515Z",
+      "productos": [
+        {
+          "productoId": "prod-19",
+          "nombre": "Booster Box Surging Sparks",
+          "precio": 95000,
+          "cantidad": 2,
+          "subtotal": 190000
+        }
+      ],
+      "total": 190000,
+      "estado": "Pendiente"
+    }
+  ]
+}
